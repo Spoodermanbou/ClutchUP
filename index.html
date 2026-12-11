@@ -367,7 +367,7 @@
   </div>
 
   <!-- DETAILED BIKE & RIDER CUSTOMIZATION GARAGE MODAL -->
-  <div id="garageOverlay" class="hidden fixed inset-0 z-50 bg-black/55 backdrop-blur-sm flex items-center justify-start p-4 sm:pl-12">
+  <div id="garageOverlay" class="hidden fixed inset-0 z-50 bg-black/25 flex items-center justify-start p-4 sm:pl-12">
     <div class="glass-panel max-w-lg w-full rounded-3xl p-6 shadow-2xl border border-white/15 max-h-[92vh] overflow-y-auto">
       <div class="flex items-center justify-between mb-4">
         <div>
@@ -449,126 +449,126 @@
             </button>
           </div>
         </div>
+          // 1. Smooth Brushless E-Moto Belt/Gearbox Hum (Warm sine/triangle harmonics, low-pass filtered so it never pierces)
+          this.motorOsc1 = this.ctx.createOscillator();
+          this.motorOsc2 = this.ctx.createOscillator();
+          this.motorGain = this.ctx.createGain();
+          this.motorFilter = this.ctx.createBiquadFilter();
 
-        <!-- 6. Rider Outfit & Helmet -->
-        <div>
-          <label class="block text-xs font-bold uppercase tracking-wider text-white/70 mb-2">Rider Fit &amp; Helmet</label>
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2" id="outfitPicker">
-            <button data-outfit="beach" class="outfit-opt py-2 rounded-xl border-2 border-white bg-white/15 font-bold text-[11px]">Tee + Jorts</button>
-            <button data-outfit="hoodie" class="outfit-opt py-2 rounded-xl border border-white/20 bg-white/5 font-bold text-[11px]">Black Hoodie</button>
-            <button data-outfit="jersey" class="outfit-opt py-2 rounded-xl border border-white/20 bg-white/5 font-bold text-[11px]">Moto Jersey</button>
-            <button data-outfit="tech" class="outfit-opt py-2 rounded-xl border border-white/20 bg-white/5 font-bold text-[11px]">White Tech</button>
-          </div>
-        </div>
-      </div>
+          this.motorOsc1.type = 'triangle';
+          this.motorOsc2.type = 'sine';
+          this.motorFilter.type = 'lowpass';
+          this.motorFilter.frequency.value = 340;
+          this.motorFilter.Q.value = 1.2;
 
-      <button id="btnSaveGarage" class="mt-6 w-full py-3.5 rounded-2xl bg-gradient-to-r from-orange-500 to-amber-500 text-gray-950 font-black text-sm uppercase tracking-wide shadow-lg transition">
-        Done &amp; Save Build
-      </button>
-    </div>
-  </div>
+          this.motorGain.gain.value = 0.0;
+          this.motorOsc1.connect(this.motorFilter);
+          this.motorOsc2.connect(this.motorFilter);
+          this.motorFilter.connect(this.motorGain);
+          this.motorGain.connect(this.ctx.destination);
 
-  <!-- SETTINGS MODAL (Left-aligned so live wheelie scene stays visible on right) -->
-  <div id="settingsOverlay" class="hidden fixed inset-0 z-50 bg-black/55 backdrop-blur-sm flex items-center justify-start p-4 sm:pl-12">
-    <div class="glass-panel max-w-md w-full rounded-3xl p-6 shadow-2xl border border-white/15">
-      <div class="flex items-center justify-between mb-4">
-        <div>
-          <h2 class="text-xl sm:text-2xl font-black tracking-tight">SETTINGS</h2>
-          <p class="text-xs text-white/65">Audio, camera zoom &amp; ride-out preferences</p>
-        </div>
-        <button id="btnCloseSettings" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white font-bold">✕</button>
-      </div>
+          this.motorOsc1.start();
+          this.motorOsc2.start();
 
-      <div class="space-y-4 text-xs sm:text-sm">
-        <!-- Motor Sound Effects -->
-        <div class="flex items-center justify-between bg-white/5 p-3.5 rounded-2xl border border-white/10">
-          <div>
-            <div class="font-extrabold text-white">Brushless Motor &amp; Tire Audio</div>
-            <div class="text-[11px] text-white/60">Procedural inverter whine, brake hum &amp; scrape sparks</div>
-          </div>
-          <button id="btnSettingAudio" class="px-3.5 py-1.5 rounded-xl bg-emerald-500 text-gray-950 font-black text-xs uppercase">ON</button>
-        </div>
+          // 2. Tire-on-Asphalt Rolling Hum (Filtered Pink/White Noise)
+          const bufferSize = this.ctx.sampleRate * 2;
+          const noiseBuffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
+          const output = noiseBuffer.getChannelData(0);
+          let b0 = 0, b1 = 0, b2 = 0;
+          for (let i = 0; i < bufferSize; i++) {
+            const white = Math.random() * 2 - 1;
+            b0 = 0.99765 * b0 + white * 0.0990460;
+            b1 = 0.96300 * b1 + white * 0.2965164;
+            b2 = 0.57000 * b2 + white * 1.0526913;
+            output[i] = (b0 + b1 + b2 + white * 0.1848) * 0.15;
+          }
 
-        <!-- On-Screen Touch Pedals -->
-        <div class="flex items-center justify-between bg-white/5 p-3.5 rounded-2xl border border-white/10">
-          <div>
-            <div class="font-extrabold text-white">On-Screen Brake / Throttle Buttons</div>
-            <div class="text-[11px] text-white/60">Show bottom-right touch pedals during ride-outs</div>
-          </div>
-          <button id="btnSettingTouch" class="px-3.5 py-1.5 rounded-xl bg-emerald-500 text-gray-950 font-black text-xs uppercase">SHOWN</button>
-        </div>
+          const whiteNoise = this.ctx.createBufferSource();
+          whiteNoise.buffer = noiseBuffer;
+          whiteNoise.loop = true;
 
-        <!-- Camera Zoom Preference -->
-        <div class="bg-white/5 p-3.5 rounded-2xl border border-white/10">
-          <div class="flex items-center justify-between mb-2">
-            <span class="font-extrabold text-white">Camera Distance</span>
-            <span id="settingZoomLabel" class="text-xs font-extrabold text-amber-300">Close-Up (1.8x)</span>
-          </div>
-          <div class="grid grid-cols-3 gap-2">
-            <button data-zoom="2.05" class="zoom-opt py-2 rounded-xl border border-white/20 bg-white/5 font-bold text-xs">Tight (2.0x)</button>
-            <button data-zoom="1.84" class="zoom-opt py-2 rounded-xl border-2 border-white bg-white/15 font-bold text-xs">Close (1.8x)</button>
-            <button data-zoom="1.52" class="zoom-opt py-2 rounded-xl border border-white/20 bg-white/5 font-bold text-xs">Wide (1.5x)</button>
-          </div>
-        </div>
+          this.roadFilter = this.ctx.createBiquadFilter();
+          this.roadFilter.type = 'lowpass';
+          this.roadFilter.frequency.value = 165;
 
-        <!-- Ride-Out Crew Traffic -->
-        <div class="flex items-center justify-between bg-white/5 p-3.5 rounded-2xl border border-white/10">
-          <div>
-            <div class="font-extrabold text-white">Ride-Out Crew Riders</div>
-            <div class="text-[11px] text-white/60">AI riders pacing you down Beach Blvd</div>
-          </div>
-          <button id="btnSettingCrew" class="px-3.5 py-1.5 rounded-xl bg-emerald-500 text-gray-950 font-black text-xs uppercase">ON</button>
-        </div>
-      </div>
+          this.roadGain = this.ctx.createGain();
+          this.roadGain.gain.value = 0.0;
 
-      <button id="btnSaveSettings" class="mt-6 w-full py-3.5 rounded-2xl bg-gradient-to-r from-orange-500 to-amber-500 text-gray-950 font-black text-sm uppercase tracking-wide shadow-lg transition">
-        Apply Settings
-      </button>
-    </div>
-  </div>
+          whiteNoise.connect(this.roadFilter);
+          this.roadFilter.connect(this.roadGain);
+          this.roadGain.connect(this.ctx.destination);
+          whiteNoise.start();
 
-  <script>
-    /**
-     * ============================================================================
-     * BEACH BLVD E-MOTO — REALISTIC 2D TORQUE & WHEELIE PHYSICS ENGINE
-     * ============================================================================
-     */
+          // 3. Soft Hydraulic Disc Brake Pad Friction
+          this.brakeOsc = this.ctx.createOscillator();
+          this.brakeGain = this.ctx.createGain();
+          this.brakeOsc.type = 'triangle';
+          this.brakeOsc.frequency.value = 185;
+          this.brakeGain.gain.value = 0.0;
+          this.brakeOsc.connect(this.brakeGain);
+          this.brakeGain.connect(this.ctx.destination);
+          this.brakeOsc.start();
 
-    const canvas = document.getElementById('gameCanvas');
-    const ctx = canvas.getContext('2d');
+          // 4. Rear Fender Scrape Noise (Band-limited warm grit)
+          const scrapeNoise = this.ctx.createBufferSource();
+          scrapeNoise.buffer = noiseBuffer;
+          scrapeNoise.loop = true;
+          const scrapeFilter = this.ctx.createBiquadFilter();
+          scrapeFilter.type = 'bandpass';
+          scrapeFilter.frequency.value = 950;
+          scrapeFilter.Q.value = 1.4;
+          this.scrapeGain = this.ctx.createGain();
+          this.scrapeGain.gain.value = 0.0;
+          scrapeNoise.connect(scrapeFilter);
+          scrapeFilter.connect(this.scrapeGain);
+          this.scrapeGain.connect(this.ctx.destination);
+          scrapeNoise.start();
 
-    // High-DPI responsive canvas resize handler
-    let width = window.innerWidth;
-    let height = window.innerHeight;
-    let dpr = Math.min(window.devicePixelRatio || 1, 2);
+          this.initialized = true;
+        } catch (e) {
+          console.warn('Web Audio unavailable:', e);
+        }
+      }
 
-    function resizeCanvas() {
-      width = window.innerWidth;
-      height = window.innerHeight;
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = width * dpr;
-      canvas.height = height * dpr;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    }
-    window.addEventListener('resize', resizeCanvas);
-    resizeCanvas();
+      resume() {
+        if (!this.initialized) this.init();
+        if (this.ctx && this.ctx.state === 'suspended') {
+          this.ctx.resume();
+        }
+      }
 
-    // ============================================================================
-    // PROCEDURAL WEB AUDIO ENGINE (Electric Brushless Motor Whine, Tire Hum, Sparks)
-    // ============================================================================
-    class EMotoAudio {
-      constructor() {
-        this.ctx = null;
-        this.enabled = true;
-        this.initialized = false;
-        this.motorOsc1 = null;
-        this.motorOsc2 = null;
-        this.motorGain = null;
-        this.roadFilter = null;
-        this.roadGain = null;
-        this.brakeOsc = null;
-        this.brakeGain = null;
-        this.scrapeGain = null;
+      update(speedMph, throttleInput, brakeInput, isScraping, isPaused, isCrashed) {
+        if (!this.initialized || !this.ctx) return;
+        if (!this.enabled || isPaused || isCrashed) {
+          this.motorGain.gain.setTargetAtTime(0, this.ctx.currentTime, 0.05);
+          this.roadGain.gain.setTargetAtTime(0, this.ctx.currentTime, 0.05);
+          this.brakeGain.gain.setTargetAtTime(0, this.ctx.currentTime, 0.05);
+          this.scrapeGain.gain.setTargetAtTime(0, this.ctx.currentTime, 0.05);
+          return;
+        }
+
+        const t = this.ctx.currentTime;
+        // Deep, smooth brushless hub/belt purr (65 Hz to 235 Hz — zero high-pitched siren whine)
+        const baseFreq = 68 + speedMph * 2.1 + throttleInput * 28;
+        this.motorOsc1.frequency.setTargetAtTime(baseFreq, t, 0.04);
+        this.motorOsc2.frequency.setTargetAtTime(baseFreq * 1.5, t, 0.04);
+        this.motorFilter.frequency.setTargetAtTime(240 + speedMph * 4.5 + throttleInput * 110, t, 0.05);
+
+        const targetMotorVol = Math.min(0.065, (throttleInput * 0.045) + (speedMph / 70) * 0.02);
+        this.motorGain.gain.setTargetAtTime(targetMotorVol, t, 0.05);
+
+        // Tire road hum
+        const targetRoadVol = Math.min(0.11, (speedMph / 65) * 0.095);
+        this.roadFilter.frequency.setTargetAtTime(125 + speedMph * 4.2, t, 0.06);
+        this.roadGain.gain.setTargetAtTime(targetRoadVol, t, 0.06);
+
+        // Soft brake pad rumble
+        const targetBrakeVol = (brakeInput > 0.1 && speedMph > 2) ? 0.022 * brakeInput : 0;
+        this.brakeOsc.frequency.setTargetAtTime(140 + speedMph * 1.8, t, 0.04);
+        this.brakeGain.gain.setTargetAtTime(targetBrakeVol, t, 0.04);
+
+        // Fender scrape grit
+        this.scrapeGain.gain.setTargetAtTime(isScraping ? 0.075 : 0, t, 0.03);
       }
 
       init() {
@@ -741,6 +741,7 @@
       baseZoom: 1.84,
       cameraZoom: 1.84, // Close-up hero zoom matching reference framing
       cameraOffsetX: 0,
+      isGarageOpen: false,
       bannerTimer: 0,
       showTouchControls: true,
       showCrew: true,
@@ -876,6 +877,8 @@
       audio.resume();
       state.screen = 'playing';
       state.paused = false;
+      state.isGarageOpen = false;
+      state.cameraOffsetX = width * 0.45; // Center player bike right in the middle of the screen
       mainMenuOverlay.classList.add('hidden');
       gameplayHud.classList.remove('hidden');
       resetBike();
@@ -885,6 +888,7 @@
     function returnToMainMenu() {
       state.screen = 'menu';
       state.paused = false;
+      state.isGarageOpen = false;
       state.onFoot = false;
       state.crashed = false;
       pauseOverlay.classList.add('hidden');
@@ -1086,12 +1090,14 @@
     document.getElementById('btnResumeBottom').addEventListener('click', () => togglePause(false));
 
     function openGarage() {
+      state.isGarageOpen = true;
       if (state.screen === 'playing') state.paused = true;
       pauseOverlay.classList.add('hidden');
       settingsOverlay.classList.add('hidden');
       garageOverlay.classList.remove('hidden');
     }
     function closeGarage() {
+      state.isGarageOpen = false;
       garageOverlay.classList.add('hidden');
       if (state.screen === 'playing') state.paused = false;
     }
@@ -2742,9 +2748,10 @@
       }
 
       const roadCenterY = getRoadCenterY();
-      // Position bike on the right side during Main Menu/Garage/Settings, or hero-left during active play
-      const targetAnchorX = state.screen === 'menu' ? width * 0.67 : width * 0.38;
-      state.cameraOffsetX += (targetAnchorX - (state.cameraOffsetX || targetAnchorX)) * Math.min(1, dt * 6);
+      // Position bike on the right side during Main Menu or Garage, and dead-center during gameplay
+      const isRightShowcase = state.screen === 'menu' || state.isGarageOpen;
+      const targetAnchorX = isRightShowcase ? width * 0.67 : width * 0.45;
+      state.cameraOffsetX += (targetAnchorX - (state.cameraOffsetX || targetAnchorX)) * Math.min(1, dt * 10);
       const playerAnchorX = state.cameraOffsetX;
 
       // Apply Close-Up Camera Zoom focused on the road & player action
@@ -2753,123 +2760,121 @@
       ctx.scale(zoom, zoom);
       ctx.translate(-playerAnchorX, -roadCenterY);
 
+      // Apply cinematic Depth-of-Field blur to the background scenery & crew when customizing in the Garage
+      if (state.isGarageOpen) {
+        ctx.save();
+        ctx.filter = 'blur(6px) brightness(0.82)';
+      }
+
       drawEnvironment();
 
-      // Sort AI riders, player bike, and on-foot walker by vertical lane depth
-      const renderList = state.showCrew ? aiRiders.map((ai) => ({
-        y: roadCenterY + ai.laneY,
-        draw: () => drawEMotoAndRider({
-          x: playerAnchorX + ai.relX,
-          y: roadCenterY + ai.laneY,
-          scale: ai.laneY < 0 ? 0.94 : 1.02,
-          pitchDeg: ai.pitchDeg,
-          rearWheelRot: ai.wheelRot,
-          frontWheelRot: ai.wheelRot,
-          frontForkComp: 0,
-          rearShockComp: 0,
-          bikeColor: ai.color,
-          forkColor: '#cbd5e1',
-          rimColor: '#3f3f46',
-          seatColor: '#09090b',
-          headlightColor: '#fef08a',
-          outfit: 'beach',
-          activeStunt: 'none',
-          stuntBlend: 0,
-          leanInput: 0,
-          gamertag: ai.name,
-          isPlayer: false,
-          withoutRider: false,
-          layFlatBlend: 0
-        })
-      })) : [];
+      // Draw AI Crew Riders in background (blurred along with environment during Garage customization)
+      if (state.showCrew) {
+        const sortedAi = [...aiRiders].sort((a, b) => a.laneY - b.laneY);
+        sortedAi.forEach((ai) => {
+          drawEMotoAndRider({
+            x: playerAnchorX + ai.relX,
+            y: roadCenterY + ai.laneY,
+            scale: ai.laneY < 0 ? 0.94 : 1.02,
+            pitchDeg: ai.pitchDeg,
+            rearWheelRot: ai.wheelRot,
+            frontWheelRot: ai.wheelRot,
+            frontForkComp: 0,
+            rearShockComp: 0,
+            bikeColor: ai.color,
+            forkColor: '#cbd5e1',
+            rimColor: '#3f3f46',
+            seatColor: '#09090b',
+            headlightColor: '#fef08a',
+            outfit: 'beach',
+            activeStunt: 'none',
+            stuntBlend: 0,
+            leanInput: 0,
+            gamertag: ai.name,
+            isPlayer: false,
+            withoutRider: false,
+            layFlatBlend: 0
+          });
+        });
+      }
+
+      if (state.isGarageOpen) {
+        ctx.restore(); // End Depth-of-Field blur so the player's bike & rider stay razor-sharp!
+      }
 
       if (state.onFoot) {
         // 1. Downed e-moto lying on the street ahead of the fallen rider
         const downedBikeScreenX = playerAnchorX + (state.bike.downedWorldX - state.worldX) * 44;
-        renderList.push({
+        drawEMotoAndRider({
+          x: downedBikeScreenX,
           y: roadCenterY + 3,
-          draw: () => {
-            drawEMotoAndRider({
-              x: downedBikeScreenX,
-              y: roadCenterY + 3,
-              scale: 1.05,
-              pitchDeg: state.bike.pitchDeg,
-              rearWheelRot: state.bike.rearWheelRot,
-              frontWheelRot: state.bike.frontWheelRot,
-              frontForkComp: 0,
-              rearShockComp: 0,
-              bikeColor: state.bikeColor,
-              forkColor: state.forkColor,
-              rimColor: state.rimColor,
-              seatColor: state.seatColor,
-              headlightColor: state.headlightColor,
-              outfit: state.outfit,
-              activeStunt: 'none',
-              stuntBlend: 0,
-              leanInput: 0,
-              gamertag: null,
-              isPlayer: true,
-              withoutRider: true,
-              layFlatBlend: state.bike.layFlatBlend
-            });
-
-            // Floating pickup indicator arrow above downed bike
-            const pulse = Math.sin(performance.now() * 0.008) * 4;
-            ctx.save();
-            ctx.translate(downedBikeScreenX + 42, roadCenterY - 52 + pulse);
-            ctx.fillStyle = '#f97316';
-            ctx.beginPath();
-            ctx.moveTo(0, 8);
-            ctx.lineTo(-7, -2);
-            ctx.lineTo(7, -2);
-            ctx.closePath();
-            ctx.fill();
-            ctx.font = '800 9px Inter, sans-serif';
-            ctx.fillStyle = '#ffffff';
-            ctx.textAlign = 'center';
-            ctx.fillText('YOUR BIKE', 0, -6);
-            ctx.restore();
-          }
+          scale: 1.05,
+          pitchDeg: state.bike.pitchDeg,
+          rearWheelRot: state.bike.rearWheelRot,
+          frontWheelRot: state.bike.frontWheelRot,
+          frontForkComp: 0,
+          rearShockComp: 0,
+          bikeColor: state.bikeColor,
+          forkColor: state.forkColor,
+          rimColor: state.rimColor,
+          seatColor: state.seatColor,
+          headlightColor: state.headlightColor,
+          outfit: state.outfit,
+          activeStunt: 'none',
+          stuntBlend: 0,
+          leanInput: 0,
+          gamertag: null,
+          isPlayer: true,
+          withoutRider: true,
+          layFlatBlend: state.bike.layFlatBlend
         });
+
+        // Floating pickup indicator arrow above downed bike
+        const pulse = Math.sin(performance.now() * 0.008) * 4;
+        ctx.save();
+        ctx.translate(downedBikeScreenX + 42, roadCenterY - 52 + pulse);
+        ctx.fillStyle = '#f97316';
+        ctx.beginPath();
+        ctx.moveTo(0, 8);
+        ctx.lineTo(-7, -2);
+        ctx.lineTo(7, -2);
+        ctx.closePath();
+        ctx.fill();
+        ctx.font = '800 9px Inter, sans-serif';
+        ctx.fillStyle = '#ffffff';
+        ctx.textAlign = 'center';
+        ctx.fillText('YOUR BIKE', 0, -6);
+        ctx.restore();
 
         // 2. Player walking on foot back toward their downed bike
         const walkerScreenX = playerAnchorX + (state.walker.worldX - state.worldX) * 44;
-        renderList.push({
-          y: roadCenterY + 6,
-          draw: () => drawWalkingRider(walkerScreenX, roadCenterY + 6, 1.05, state.walker, state.outfit)
-        });
+        drawWalkingRider(walkerScreenX, roadCenterY + 6, 1.05, state.walker, state.outfit);
       } else {
-        // Normal riding state: Player mounted on e-moto
-        renderList.push({
+        // Normal riding state: Player mounted on e-moto (always sharp in foreground)
+        drawEMotoAndRider({
+          x: playerAnchorX,
           y: roadCenterY + 4,
-          draw: () => drawEMotoAndRider({
-            x: playerAnchorX,
-            y: roadCenterY + 4,
-            scale: 1.05,
-            pitchDeg: state.bike.pitchDeg,
-            rearWheelRot: state.bike.rearWheelRot,
-            frontWheelRot: state.bike.frontWheelRot,
-            frontForkComp: state.bike.frontForkComp,
-            rearShockComp: state.bike.rearShockComp,
-            bikeColor: state.bikeColor,
-            forkColor: state.forkColor,
-            rimColor: state.rimColor,
-            seatColor: state.seatColor,
-            headlightColor: state.headlightColor,
-            outfit: state.outfit,
-            activeStunt: state.bike.activeStunt,
-            stuntBlend: state.bike.stuntBlend,
-            leanInput: state.bike.leanInput,
-            gamertag: null,
-            isPlayer: true,
-            withoutRider: false,
-            layFlatBlend: 0
-          })
+          scale: 1.05,
+          pitchDeg: state.bike.pitchDeg,
+          rearWheelRot: state.bike.rearWheelRot,
+          frontWheelRot: state.bike.frontWheelRot,
+          frontForkComp: state.bike.frontForkComp,
+          rearShockComp: state.bike.rearShockComp,
+          bikeColor: state.bikeColor,
+          forkColor: state.forkColor,
+          rimColor: state.rimColor,
+          seatColor: state.seatColor,
+          headlightColor: state.headlightColor,
+          outfit: state.outfit,
+          activeStunt: state.bike.activeStunt,
+          stuntBlend: state.bike.stuntBlend,
+          leanInput: state.bike.leanInput,
+          gamertag: null,
+          isPlayer: true,
+          withoutRider: false,
+          layFlatBlend: 0
         });
       }
-
-      renderList.sort((a, b) => a.y - b.y);
-      renderList.forEach((item) => item.draw());
 
       drawParticles();
       ctx.restore();
