@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Beach Blvd E-Moto | Wheelie & Stunt Simulator</title>
+  <title>ClutchUP</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2318181b'/%3E%3Ccircle cx='16' cy='46' r='9' fill='none' stroke='%23f97316' stroke-width='4'/%3E%3Ccircle cx='16' cy='46' r='2.5' fill='%23ffffff'/%3E%3Ccircle cx='49' cy='25' r='9' fill='none' stroke='%23f97316' stroke-width='4'/%3E%3Ccircle cx='49' cy='25' r='2.5' fill='%23ffffff'/%3E%3Cpath d='M16 46 L28 36 L38 22 L49 25 M28 36 L22 25 L34 21 L41 14' fill='none' stroke='%23ffffff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M12 33 L25 32 L36 19 L44 17' fill='none' stroke='%23ef4444' stroke-width='4.5' stroke-linecap='round'/%3E%3C/svg%3E" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
   <style>
@@ -204,12 +205,25 @@
     </div>
 
     <!-- Dedicated Touch/Mouse Brake & Throttle Pedals for effortless wheelie feathering -->
-    <div class="flex items-center gap-2">
+    <div id="rideControlsRow" class="flex items-center gap-2">
       <button id="btnBrake" class="px-4 py-2.5 sm:px-5 sm:py-3 rounded-2xl bg-red-600/85 hover:bg-red-500 active:scale-95 border border-red-300/30 text-xs sm:text-sm font-black tracking-wide uppercase shadow-lg transition">
         Brake <span class="opacity-75 text-[10px] ml-1">[S / ↓]</span>
       </button>
       <button id="btnThrottle" class="px-5 py-2.5 sm:px-6 sm:py-3 rounded-2xl bg-emerald-500/85 hover:bg-emerald-400 active:scale-95 border border-emerald-200/30 text-xs sm:text-sm font-black tracking-wide uppercase shadow-lg transition">
         Throttle <span class="opacity-75 text-[10px] ml-1">[W / ↑]</span>
+      </button>
+    </div>
+
+    <!-- On-Foot Walk-Back-To-Bike Touch Controls (Visible when knocked off bike) -->
+    <div id="walkControlsRow" class="hidden flex items-center gap-2">
+      <button id="btnWalkLeft" class="px-4 py-2.5 rounded-2xl bg-zinc-800/90 hover:bg-zinc-700 active:scale-95 border border-white/20 text-xs sm:text-sm font-black uppercase shadow-lg transition">
+        ← Left
+      </button>
+      <button id="btnWalkRight" class="px-4 py-2.5 rounded-2xl bg-zinc-800/90 hover:bg-zinc-700 active:scale-95 border border-white/20 text-xs sm:text-sm font-black uppercase shadow-lg transition">
+        Right →
+      </button>
+      <button id="btnMountBike" class="px-5 py-2.5 rounded-2xl bg-gradient-to-r from-orange-500 to-amber-500 text-gray-950 active:scale-95 border border-amber-200/40 text-xs sm:text-sm font-black uppercase shadow-lg transition">
+        Hop On [E]
       </button>
     </div>
   </div>
@@ -220,35 +234,20 @@
     <div id="bannerSub" class="text-xs sm:text-sm font-bold text-white/90 hud-shadow">+250 Flow Bonus</div>
   </div>
 
-  <!-- CRASH / LOOP-OUT OVERLAY -->
-  <div id="crashOverlay" class="hidden fixed inset-0 z-30 bg-black/55 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="glass-panel max-w-md w-full rounded-3xl p-6 sm:p-7 text-center shadow-2xl border border-white/15">
-      <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-red-500/20 border border-red-400/30 text-red-400 mb-3">
-        <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
-        </svg>
+  <!-- ON-FOOT WALK-BACK HUD PROMPT (Replaces instant modal when you loop out) -->
+  <div id="onFootBanner" class="hidden pointer-events-none fixed bottom-24 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center text-center px-4 w-full max-w-lg">
+    <div class="glass-panel px-5 py-3 rounded-2xl shadow-2xl border border-orange-400/40">
+      <div id="onFootTitle" class="text-sm sm:text-base font-black uppercase tracking-wider text-red-400">LOOPED OUT!</div>
+      <div id="onFootPrompt" class="text-xs sm:text-sm font-bold text-white mt-0.5">
+        Walk to your bike <span class="text-amber-300">[A / D or ← / →]</span> &amp; press <span class="text-emerald-300">[E / W / ↑]</span> to hop back on
       </div>
-      <h2 id="crashReason" class="text-2xl sm:text-3xl font-black tracking-tight text-white">LOOPED OUT!</h2>
-      <p class="text-xs sm:text-sm text-white/70 mt-1">Feather the rear brake (<span class="text-white font-bold">S / Down Arrow</span>) near 75°–85° to save it!</p>
-
-      <div class="grid grid-cols-3 gap-2.5 my-5">
-        <div class="bg-white/5 rounded-2xl p-3 border border-white/10">
-          <div class="text-[11px] uppercase tracking-wider text-white/60 font-bold">Run Score</div>
-          <div id="crashScore" class="text-lg sm:text-xl font-black text-amber-400 mt-0.5">0</div>
-        </div>
-        <div class="bg-white/5 rounded-2xl p-3 border border-white/10">
-          <div class="text-[11px] uppercase tracking-wider text-white/60 font-bold">Wheelie</div>
-          <div id="crashDist" class="text-lg sm:text-xl font-black text-white mt-0.5">0 ft</div>
-        </div>
-        <div class="bg-white/5 rounded-2xl p-3 border border-white/10">
-          <div class="text-[11px] uppercase tracking-wider text-white/60 font-bold">Best</div>
-          <div id="crashBest" class="text-lg sm:text-xl font-black text-emerald-400 mt-0.5">0 ft</div>
-        </div>
+      <div class="mt-1.5 flex items-center justify-center gap-3 text-[11px] font-bold text-white/75">
+        <span>Run Score: <strong id="onFootScore" class="text-amber-300">0</strong></span>
+        <span>•</span>
+        <span>Wheelie: <strong id="onFootDist" class="text-white">0 ft</strong></span>
+        <span>•</span>
+        <span>Distance to Bike: <strong id="onFootBikeGap" class="text-orange-300">14 ft</strong></span>
       </div>
-
-      <button id="btnRespawn" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-400 hover:to-amber-400 text-gray-950 font-black text-sm sm:text-base tracking-wide uppercase shadow-lg transition active:scale-98">
-        Hop Back On [R / Space]
-      </button>
     </div>
   </div>
 
@@ -257,7 +256,7 @@
     <div class="glass-panel max-w-lg w-full rounded-3xl p-6 sm:p-7 shadow-2xl border border-white/15">
       <div class="flex items-center justify-between mb-4">
         <div>
-          <h2 class="text-xl sm:text-2xl font-black tracking-tight">Beach Blvd Ride-Out</h2>
+          <h2 class="text-xl sm:text-2xl font-black tracking-tight">ClutchUP — Beach Blvd Ride-Out</h2>
           <p class="text-xs text-white/70">Realistic E-Moto Torque & Balance Physics</p>
         </div>
         <button id="btnResume" class="px-4 py-2 rounded-xl bg-white text-gray-950 font-extrabold text-xs uppercase tracking-wider hover:bg-gray-200 transition">
@@ -275,16 +274,16 @@
           <span class="font-extrabold text-red-400">S / ↓ / Spacebar</span>
         </div>
         <div class="flex items-center justify-between bg-white/5 px-3.5 py-2.5 rounded-xl border border-white/10">
-          <span class="text-white/80 font-medium">Lean Body Weight</span>
+          <span class="text-white/80 font-medium">Lean Body / Walk On Foot</span>
           <span class="font-extrabold text-sky-300">A / D or ← / →</span>
+        </div>
+        <div class="flex items-center justify-between bg-white/5 px-3.5 py-2.5 rounded-xl border border-white/10">
+          <span class="text-white/80 font-medium">Pick Up &amp; Hop Back On Bike</span>
+          <span class="font-extrabold text-orange-400">E / W / ↑ (Near Bike)</span>
         </div>
         <div class="flex items-center justify-between bg-white/5 px-3.5 py-2.5 rounded-xl border border-white/10">
           <span class="text-white/80 font-medium">Wheelie Stunts</span>
           <span class="font-extrabold text-amber-300">1 (No-Hander) • 2 (Seat) • 3 (1-Hand)</span>
-        </div>
-        <div class="flex items-center justify-between bg-white/5 px-3.5 py-2.5 rounded-xl border border-white/10">
-          <span class="text-white/80 font-medium">12 O'Clock Scrape</span>
-          <span class="font-extrabold text-orange-400">Hold 82°–87° for Sparks</span>
         </div>
       </div>
 
@@ -569,6 +568,7 @@
     const state = {
       paused: false,
       crashed: false,
+      onFoot: false,
       crashReason: 'LOOPED OUT!',
       score: 0,
       bestDistFt: parseInt(localStorage.getItem('beachBlvdBestFt') || '0', 10),
@@ -577,6 +577,8 @@
       flowProgress: 0, // 0 to 100
       worldX: 0, // Distance traveled in meters
       cameraShake: 0,
+      cameraZoom: 1.82, // Close-up hero zoom matching reference framing
+      cameraOffsetX: 0,
       bannerTimer: 0,
 
       // Bike customization
@@ -587,7 +589,7 @@
 
       // Physics state of player bike (grounded around rear axle contact patch)
       bike: {
-        speedMs: 6.5,          // Forward velocity in m/s (~14.5 mph rolling start so wheelies feel natural right away)
+        speedMs: 6.5,          // Forward velocity in m/s
         pitchDeg: 0,           // 0° = level on both wheels, 90° = vertical 12 o'clock
         pitchVelDeg: 0,        // Angular velocity in deg/s
         rearWheelRot: 0,       // Wheel rotation angle in radians
@@ -601,7 +603,24 @@
         inBalanceZone: false,
         activeStunt: 'none',   // 'none' | 'nohander' | 'seatstand' | 'onehander'
         stuntBlend: 0,         // Smooth animation interpolation 0..1
-        leanInput: 0           // -1 (lean back) to +1 (lean forward)
+        leanInput: 0,          // -1 (lean back) to +1 (lean forward)
+        // Downed bike state after loop-out
+        downed: false,
+        downedWorldX: 0,
+        downedSlideVel: 0,
+        layFlatBlend: 0        // 0 = upright, 1 = tipped onto its side on asphalt
+      },
+
+      // On-foot rider physics when knocked off bike
+      walker: {
+        worldX: 0,
+        vx: 0,
+        vy: 0,
+        yOffset: 0,            // Height above road during tumble
+        tumbleTimer: 0,        // Brief tumble/get-up phase before standing
+        facing: 1,             // 1 = right, -1 = left
+        walkCycle: 0,
+        isMoving: false
       }
     };
 
@@ -728,7 +747,10 @@
     window.addEventListener('keydown', (e) => {
       audio.resume();
       const code = e.code;
-      if (code === 'KeyW' || code === 'ArrowUp') keys.throttle = true;
+      if (code === 'KeyW' || code === 'ArrowUp') {
+        keys.throttle = true;
+        if (state.onFoot) tryMountBike();
+      }
       if (code === 'KeyS' || code === 'ArrowDown' || code === 'Space') {
         e.preventDefault();
         keys.brake = true;
@@ -736,12 +758,14 @@
       if (code === 'KeyA' || code === 'ArrowLeft') keys.leanBack = true;
       if (code === 'KeyD' || code === 'ArrowRight') keys.leanForward = true;
 
+      if (code === 'KeyE' && state.onFoot) {
+        tryMountBike();
+      }
+
       if (code === 'Digit1' || code === 'KeyZ') setStunt('nohander');
       if (code === 'Digit2' || code === 'KeyX') setStunt('seatstand');
       if (code === 'Digit3' || code === 'KeyC') setStunt('onehander');
 
-      if (code === 'KeyR' && state.crashed) resetBike();
-      if (code === 'Space' && state.crashed) resetBike();
       if (code === 'Escape' || code === 'KeyP') togglePause();
     });
 
@@ -770,15 +794,18 @@
     bindHoldButton(document.getElementById('rockerUp'), () => { keys.throttle = true; }, () => { keys.throttle = false; });
     bindHoldButton(document.getElementById('rockerDown'), () => { keys.brake = true; }, () => { keys.brake = false; });
 
-    document.getElementById('btnStunt1').addEventListener('click', () => { audio.resume(); setStunt('nohander'); });
-    document.getElementById('btnStunt2').addEventListener('click', () => { audio.resume(); setStunt('seatstand'); });
-    document.getElementById('btnStunt3').addEventListener('click', () => { audio.resume(); setStunt('onehander'); });
-
-    document.getElementById('btnPowerMode').addEventListener('click', () => {
+    // On-foot touch buttons & canvas click-to-mount
+    bindHoldButton(document.getElementById('btnWalkLeft'), () => { keys.leanBack = true; }, () => { keys.leanBack = false; });
+    bindHoldButton(document.getElementById('btnWalkRight'), () => { keys.leanForward = true; }, () => { keys.leanForward = false; });
+    document.getElementById('btnMountBike').addEventListener('click', () => {
       audio.resume();
-      state.powerModeIdx = (state.powerModeIdx + 1) % POWER_MODES.length;
-      updatePowerModeUI();
-      showBanner(`POWER MODE: ${POWER_MODES[state.powerModeIdx].name}`, 'Controller Torque Updated', 'text-emerald-300');
+      tryMountBike();
+    });
+    canvas.addEventListener('click', () => {
+      if (state.onFoot) {
+        audio.resume();
+        tryMountBike();
+      }
     });
 
     // Audio toggle
@@ -792,10 +819,11 @@
     // Pause / Resume / Garage Modal Controls
     const pauseOverlay = document.getElementById('pauseOverlay');
     const garageOverlay = document.getElementById('garageOverlay');
-    const crashOverlay = document.getElementById('crashOverlay');
+    const onFootBanner = document.getElementById('onFootBanner');
+    const rideControlsRow = document.getElementById('rideControlsRow');
+    const walkControlsRow = document.getElementById('walkControlsRow');
 
     function togglePause(forceState) {
-      if (state.crashed) return;
       state.paused = typeof forceState === 'boolean' ? forceState : !state.paused;
       pauseOverlay.classList.toggle('hidden', !state.paused);
     }
@@ -864,12 +892,17 @@
     // Reset after crash
     function resetBike() {
       state.crashed = false;
-      crashOverlay.classList.add('hidden');
+      state.onFoot = false;
+      onFootBanner.classList.add('hidden');
+      walkControlsRow.classList.add('hidden');
+      rideControlsRow.classList.remove('hidden');
       state.score = 0;
       state.currentWheelieFt = 0;
       state.flowMult = 1;
       state.flowProgress = 0;
       const b = state.bike;
+      b.downed = false;
+      b.layFlatBlend = 0;
       b.speedMs = 7.5;
       b.pitchDeg = 0;
       b.pitchVelDeg = 0;
@@ -882,41 +915,202 @@
       updateStuntButtonsUI();
     }
 
-    document.getElementById('btnRespawn').addEventListener('click', resetBike);
-
     // ============================================================================
-    // REALISTIC E-MOTO TORQUE, BALANCE & SUSPENSION PHYSICS STEP
+    // REALISTIC LOOP-OUT EJECTION & WALK-BACK-TO-BIKE MECHANIC
     // ============================================================================
-    function triggerCrash(reason) {
-      if (state.crashed) return;
-      state.crashed = true;
+    function triggerLoopOut(reason) {
+      if (state.onFoot) return;
+      state.onFoot = true;
+      state.crashed = false;
       state.crashReason = reason;
-      state.cameraShake = 16;
+      state.cameraShake = 14;
       audio.playThud(1.0);
 
-      // Burst of sparks & dust
-      for (let i = 0; i < 36; i++) {
+      const b = state.bike;
+      const w = state.walker;
+
+      // Bike continues skidding forward along the asphalt while rider ejects backward!
+      b.downed = true;
+      b.downedWorldX = state.worldX + 1.2;
+      b.downedSlideVel = Math.max(4.5, b.speedMs * 0.78);
+      b.layFlatBlend = 0.15;
+      b.activeStunt = 'none';
+      b.stuntBlend = 0;
+      updateStuntButtonsUI();
+
+      // Rider tumbles off the rear fender onto the road behind the bike
+      w.worldX = state.worldX - 1.1;
+      w.vx = Math.max(1.5, b.speedMs * 0.35);
+      w.vy = -4.2; // Slight upward pop as rider falls off rear
+      w.yOffset = 0.3;
+      w.tumbleTimer = 0.75; // 0.75s tumble & get back up on feet
+      w.facing = 1;
+      w.walkCycle = 0;
+      w.isMoving = false;
+
+      // Update UI to On-Foot Walking Mode
+      document.getElementById('onFootTitle').textContent = reason;
+      document.getElementById('onFootScore').textContent = Math.floor(state.score).toLocaleString();
+      document.getElementById('onFootDist').textContent = `${Math.floor(state.currentWheelieFt).toLocaleString()} ft`;
+      onFootBanner.classList.remove('hidden');
+      rideControlsRow.classList.add('hidden');
+      walkControlsRow.classList.remove('hidden');
+
+      // Burst of sparks & dust on impact
+      const roadY = getRoadCenterY();
+      const playerScreenX = width * 0.38;
+      for (let i = 0; i < 32; i++) {
         particles.push({
-          x: width * 0.46,
-          y: getRoadCenterY() + 10,
-          vx: (Math.random() - 0.5) * 320,
-          vy: -Math.random() * 260 - 40,
-          life: 0.6 + Math.random() * 0.5,
+          x: playerScreenX + (Math.random() - 0.5) * 40,
+          y: roadY + 8,
+          vx: (Math.random() - 0.3) * 280,
+          vy: -Math.random() * 220 - 30,
+          life: 0.55 + Math.random() * 0.45,
           maxLife: 1.0,
           color: i % 2 === 0 ? '#fbbf24' : '#ef4444',
-          size: 3 + Math.random() * 3
+          size: 2.5 + Math.random() * 2.5
         });
       }
+    }
 
-      document.getElementById('crashReason').textContent = reason;
-      document.getElementById('crashScore').textContent = Math.floor(state.score).toLocaleString();
-      document.getElementById('crashDist').textContent = `${Math.floor(state.currentWheelieFt).toLocaleString()} ft`;
-      document.getElementById('crashBest').textContent = `${state.bestDistFt.toLocaleString()} ft`;
-      crashOverlay.classList.remove('hidden');
+    function tryMountBike() {
+      if (!state.onFoot) return;
+      const b = state.bike;
+      const w = state.walker;
+      if (w.tumbleTimer > 0.15) return; // Still tumbling
+
+      const distMeters = Math.abs(b.downedWorldX - w.worldX);
+      if (distMeters <= 2.3) {
+        // Pick up the e-moto and hop back on!
+        state.onFoot = false;
+        state.crashed = false;
+        state.worldX = b.downedWorldX;
+        state.score = 0;
+        state.currentWheelieFt = 0;
+        state.flowMult = 1;
+        state.flowProgress = 0;
+
+        b.downed = false;
+        b.layFlatBlend = 0;
+        b.speedMs = 5.5; // Smooth rolling launch as you hop back on
+        b.pitchDeg = 0;
+        b.pitchVelDeg = 0;
+        b.frontForkComp = 0.28;
+        b.rearShockComp = 0.24;
+        b.isWheelie = false;
+        b.isScraping = false;
+
+        onFootBanner.classList.add('hidden');
+        walkControlsRow.classList.add('hidden');
+        rideControlsRow.classList.remove('hidden');
+        audio.playThud(0.45);
+        showBanner('BACK ON THE BIKE!', 'Hold Throttle [W / ↑] to rip it!', 'text-emerald-300');
+      } else {
+        showBanner('TOO FAR FROM BIKE!', `Walk ${Math.round(distMeters * 3.28)} ft closer to hop on`, 'text-amber-300');
+      }
+    }
+
+    function updateOnFootPhysics(dt) {
+      const b = state.bike;
+      const w = state.walker;
+
+      // 1. Downed bike skids along asphalt with metal/plastic friction until stopping
+      if (b.downedSlideVel > 0.02) {
+        b.downedWorldX += b.downedSlideVel * dt;
+        b.downedSlideVel = Math.max(0, b.downedSlideVel - 9.5 * dt);
+        b.rearWheelRot += b.downedSlideVel * 4 * dt;
+
+        // Emit slide sparks while bike skids fast
+        if (b.downedSlideVel > 2.2 && Math.random() < 0.65) {
+          const bikeScreenX = width * 0.38 + (b.downedWorldX - state.worldX) * 44;
+          particles.push({
+            x: bikeScreenX + (Math.random() - 0.5) * 35,
+            y: getRoadCenterY() + 10,
+            vx: -b.downedSlideVel * 14 - Math.random() * 80,
+            vy: -Math.random() * 75 - 15,
+            life: 0.3,
+            maxLife: 0.4,
+            color: '#fbbf24',
+            size: 2.2
+          });
+        }
+      }
+      // Bike settles flat on its side on the street
+      b.layFlatBlend = Math.min(1, b.layFlatBlend + dt * 2.8);
+      b.pitchDeg = Math.max(0, b.pitchDeg - 140 * dt);
+
+      // 2. Rider tumble & stand-up phase vs player-controlled walking
+      if (w.tumbleTimer > 0) {
+        w.tumbleTimer = Math.max(0, w.tumbleTimer - dt);
+        w.worldX += w.vx * dt;
+        w.vx = Math.max(0, w.vx - 7.5 * dt);
+        w.vy += 16.0 * dt;
+        w.yOffset = Math.max(0, w.yOffset - w.vy * dt);
+        w.isMoving = false;
+      } else {
+        // Player walks/jogs along Beach Boulevard using A/D or Left/Right arrows!
+        const walkDir = (keys.leanForward ? 1 : 0) - (keys.leanBack ? 1 : 0);
+        const walkSpeedMs = 4.6; // ~10 mph brisk jog to bike
+        if (walkDir !== 0) {
+          w.facing = walkDir;
+          w.vx += (walkDir * walkSpeedMs - w.vx) * Math.min(1, dt * 14);
+          w.isMoving = true;
+          w.walkCycle += dt * 11.5;
+        } else {
+          w.vx *= Math.pow(0.001, dt);
+          if (Math.abs(w.vx) < 0.05) w.vx = 0;
+          w.isMoving = false;
+        }
+        w.worldX += w.vx * dt;
+      }
+
+      // Smoothly track camera midpoint between walking rider and downed bike
+      const targetFocusX = w.worldX * 0.65 + b.downedWorldX * 0.35;
+      state.worldX += (targetFocusX - state.worldX) * Math.min(1, dt * 6);
+
+      // Update distance-to-bike readout in on-foot prompt
+      const gapFt = Math.max(0, Math.round((Math.abs(b.downedWorldX - w.worldX) - 1.4) * 3.28084));
+      document.getElementById('onFootBikeGap').textContent = gapFt === 0 ? 'READY [Press E]' : `${gapFt} ft`;
+      const mountBtn = document.getElementById('btnMountBike');
+      if (gapFt === 0) {
+        mountBtn.classList.add('animate-pulse', 'ring-2', 'ring-white');
+      } else {
+        mountBtn.classList.remove('animate-pulse', 'ring-2', 'ring-white');
+      }
+
+      // Keep AI crew cruising smoothly past in background
+      aiRiders.forEach((ai) => {
+        ai.timer += dt * 60;
+        ai.relX += (ai.speedMs - 2.0) * 26 * dt;
+        if (ai.relX > width * 0.85) ai.relX = -width * 0.85;
+        ai.wheelRot = (ai.wheelRot + (ai.speedMs / 0.31) * dt) % (Math.PI * 2);
+      });
+
+      // Update particles & camera shake
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.x += p.vx * dt;
+        p.y += p.vy * dt;
+        p.vy += 520 * dt;
+        p.life -= dt;
+        if (p.life <= 0) particles.splice(i, 1);
+      }
+      if (state.cameraShake > 0) state.cameraShake = Math.max(0, state.cameraShake - 45 * dt);
+      if (state.bannerTimer > 0) {
+        state.bannerTimer -= dt;
+        if (state.bannerTimer <= 0) elCenterBanner.style.opacity = '0';
+      }
+
+      updateHUD(0);
+      audio.update(0, 0, 0, false, state.paused, true);
     }
 
     function updatePhysics(dt) {
-      if (state.paused || state.crashed) return;
+      if (state.paused) return;
+      if (state.onFoot) {
+        updateOnFootPhysics(dt);
+        return;
+      }
 
       const b = state.bike;
       const mode = POWER_MODES[state.powerModeIdx];
@@ -928,7 +1122,6 @@
       b.leanInput += (lean - b.leanInput) * Math.min(1, dt * 10);
 
       // 1. Longitudinal Speed Dynamics (Electric motor torque vs aero drag & braking)
-      // Instant electric torque tapers smoothly near top speed
       const speedRatio = Math.min(1, b.speedMs / maxSpeedMs);
       const motorForce = throttle * mode.accelForce * (1 - Math.pow(speedRatio, 2.2));
       const brakeForce = brake * 22.0;
@@ -940,45 +1133,37 @@
       const speedMph = b.speedMs * 2.23694;
       state.worldX += b.speedMs * dt;
 
+      // Dynamic close-up camera zoom (1.84x close hero shot, easing subtly to 1.66x at 65+ mph)
+      const targetZoom = 1.84 - speedRatio * 0.18;
+      state.cameraZoom += (targetZoom - state.cameraZoom) * Math.min(1, dt * 4);
+
       // Wheel rotation kinematics
       const wheelRadiusM = 0.31;
       const angularWheelVel = b.speedMs / wheelRadiusM;
       b.rearWheelRot = (b.rearWheelRot + angularWheelVel * dt) % (Math.PI * 2);
-      // Front wheel slows down slightly by air drag when lifted in a wheelie
       const frontWheelSpeed = b.pitchDeg > 4 ? b.speedMs * 0.88 : b.speedMs;
       b.frontWheelRot = (b.frontWheelRot + (frontWheelSpeed / wheelRadiusM) * dt) % (Math.PI * 2);
 
       // 2. Rotational Pitch Physics (Torque around rear axle vs Gravity Pendulum)
-      // Center of mass sits ~46° forward of vertical when bike is flat (pitchDeg = 0).
-      // Balance point (CoM directly over rear axle) occurs around pitchDeg = 64°!
       const balanceAngleDeg = 64.0 + b.leanInput * 3.5 + (b.activeStunt === 'seatstand' ? -3.0 : 0);
       const angleFromBalanceRad = ((balanceAngleDeg - b.pitchDeg) * Math.PI) / 180;
 
-      // Gravity torque pulls the nose down when pitch < balanceAngle, and pulls backward (loop-out) when pitch > balanceAngle!
-      const gravityGravityScale = 195.0; // deg/s^2 tuning constant
+      const gravityGravityScale = 195.0;
       const gravityPitchAccel = -Math.sin(angleFromBalanceRad) * gravityGravityScale;
 
-      // Electric motor chain-drive reaction torque lifts the nose
-      // Strongest at low-to-mid RPM; tapers slightly near top speed
       const torqueSpeedFactor = Math.max(0.32, 1.05 - speedRatio * 0.65);
       const throttlePitchAccel = throttle * mode.wheelieTorque * 19.5 * torqueSpeedFactor;
 
-      // Rear brake applies strong counter-torque (rotational inertia of rear wheel stops suddenly, slamming nose down)
-      // Even at very low speed, rear brake + rider weight shift helps bring nose down
       const brakeAuthority = b.speedMs > 1.0 ? 1.0 : 0.55;
       const brakePitchAccel = -brake * 355.0 * brakeAuthority;
 
-      // Rider body weight shift torque
       const riderShiftAccel = -b.leanInput * 48.0;
 
-      // Angular damping (gyroscopic wheel stability + air resistance)
       const stuntInstability = b.activeStunt !== 'none' ? 0.65 : 1.0;
       const pitchDamping = -b.pitchVelDeg * (3.1 * stuntInstability + speedRatio * 0.8);
 
-      // Combine angular accelerations
       let totalPitchAccel = gravityPitchAccel + throttlePitchAccel + brakePitchAccel + riderShiftAccel + pitchDamping;
 
-      // Ground reaction when both wheels are on asphalt (pitchDeg <= 0)
       if (b.pitchDeg <= 0 && totalPitchAccel < 0) {
         totalPitchAccel = 0;
       }
@@ -986,10 +1171,8 @@
       b.pitchVelDeg += totalPitchAccel * dt;
       b.pitchDeg += b.pitchVelDeg * dt;
 
-      // Ground contact & front fork slam physics
       if (b.pitchDeg <= 0) {
         if (b.pitchVelDeg < -35) {
-          // Front wheel slammed down onto asphalt! Compress front forks & play thud
           const impact = Math.min(1, Math.abs(b.pitchVelDeg) / 240);
           b.frontForkVel += impact * 14;
           state.cameraShake = Math.max(state.cameraShake, impact * 6);
@@ -999,14 +1182,12 @@
         b.pitchVelDeg = 0;
       }
 
-      // 3. Suspension Spring-Damper Physics (Front Inverted Forks & Rear Monoshock)
-      // Front forks also dive slightly under braking on flat ground
+      // 3. Suspension Spring-Damper Physics
       const brakeDiveTarget = (b.pitchDeg < 2 && brake > 0) ? 0.38 : 0;
       const forkSpringForce = (brakeDiveTarget - b.frontForkComp) * 140 - b.frontForkVel * 16;
       b.frontForkVel += forkSpringForce * dt;
       b.frontForkComp = Math.max(0, Math.min(1, b.frontForkComp + b.frontForkVel * dt));
 
-      // Rear shock compresses under initial wheelie launch torque
       const squatTarget = (throttle > 0 && b.pitchDeg < 25) ? 0.34 : 0;
       const shockSpringForce = (squatTarget - b.rearShockComp) * 130 - b.rearShockVel * 15;
       b.rearShockVel += shockSpringForce * dt;
@@ -1018,23 +1199,20 @@
       b.inBalanceZone = b.isWheelie && b.pitchDeg >= 55 && b.pitchDeg <= 77;
       b.isScraping = b.isWheelie && b.pitchDeg >= 81.5 && b.pitchDeg < 91.5;
 
-      // Loop-out check (> 91.5 degrees)
+      // Loop-out check (> 91.5 degrees) -> Physically ejects rider onto the road!
       if (b.pitchDeg >= 91.5) {
-        triggerCrash('LOOPED OUT PAST 12 O\'CLOCK!');
+        triggerLoopOut('LOOPED OUT PAST 12 O\'CLOCK!');
         return;
       }
 
-      // Reset stunt if front wheel touches down
       if (!b.isWheelie && b.activeStunt !== 'none') {
         b.activeStunt = 'none';
         updateStuntButtonsUI();
       }
 
-      // Smoothly interpolate rider stunt pose
       const targetBlend = b.activeStunt !== 'none' ? 1 : 0;
       b.stuntBlend += (targetBlend - b.stuntBlend) * Math.min(1, dt * 10);
 
-      // Accumulate wheelie distance, Flow meter, and Score
       if (b.isWheelie) {
         const distFtDelta = b.speedMs * 3.28084 * dt;
         state.currentWheelieFt += distFtDelta;
@@ -1044,7 +1222,6 @@
           localStorage.setItem('beachBlvdBestFt', String(state.bestDistFt));
         }
 
-        // Flow builds faster in the balance point, during stunts, or during a fender scrape
         let flowRate = 14;
         let scoreRate = 55;
         if (b.inBalanceZone) {
@@ -1054,12 +1231,11 @@
         if (b.isScraping) {
           flowRate += 38;
           scoreRate += 220;
-          // Emit rear fender sparks!
           const roadY = getRoadCenterY();
-          const bikeX = width * 0.46;
+          const bikeX = width * 0.38;
           for (let s = 0; s < 3; s++) {
             particles.push({
-              x: bikeX - 58,
+              x: bikeX - 42,
               y: roadY + 12,
               vx: -b.speedMs * 18 - Math.random() * 140,
               vy: -Math.random() * 110 - 20,
@@ -1084,7 +1260,6 @@
 
         state.score += scoreRate * state.flowMult * dt;
       } else {
-        // Landed cleanly from a wheelie
         if (wasWheelie && state.currentWheelieFt > 15) {
           const landingBonus = Math.floor(state.currentWheelieFt * 2 * state.flowMult);
           state.score += landingBonus;
@@ -1101,16 +1276,13 @@
       // 5. Update AI Ride-Out Crew Riders
       aiRiders.forEach((ai) => {
         ai.timer += dt * 60;
-        // Gently rubber-band AI riders so the ride-out feels alive around the player
         const desiredSpeed = Math.max(8.5, Math.min(18.5, b.speedMs * 0.92 + Math.sin(ai.timer * 0.015) * 2.4));
         ai.speedMs += (desiredSpeed - ai.speedMs) * dt * 1.5;
         ai.relX += (ai.speedMs - b.speedMs) * 26 * dt;
 
-        // Wrap AI riders smoothly when far off-screen so ride-out never empties
         if (ai.relX < -width * 0.85) ai.relX = width * 0.85;
         if (ai.relX > width * 0.85) ai.relX = -width * 0.85;
 
-        // AI periodic wheelies
         if (Math.random() < ai.wheelieFreq) {
           ai.targetPitch = ai.targetPitch > 10 ? 0 : (46 + Math.random() * 18);
         }
@@ -1123,7 +1295,7 @@
         const p = particles[i];
         p.x += p.vx * dt;
         p.y += p.vy * dt;
-        p.vy += 520 * dt; // Gravity on sparks
+        p.vy += 520 * dt;
         p.life -= dt;
         if (p.life <= 0) particles.splice(i, 1);
       }
@@ -1140,7 +1312,7 @@
 
       // 7. Update DOM HUD Elements & Web Audio
       updateHUD(speedMph);
-      audio.update(speedMph, throttle, brake, b.isScraping, state.paused, state.crashed);
+      audio.update(speedMph, throttle, brake, b.isScraping, state.paused, state.onFoot);
     }
 
     function updateHUD(speedMph) {
@@ -1159,7 +1331,10 @@
       elGaugeNeedle.setAttribute('transform', `rotate(${needleDeg} 90 88)`);
 
       // Live status text (matches "No-hander on" in reference screenshot)
-      if (b.isScraping) {
+      if (state.onFoot) {
+        elHudTrickStatus.textContent = 'Walk back to your bike!';
+        elHudTrickStatus.className = 'text-red-400 font-extrabold';
+      } else if (b.isScraping) {
         elHudTrickStatus.textContent = '12 O\'Clock Scrape! 🔥';
         elHudTrickStatus.className = 'text-orange-400 font-extrabold';
       } else if (b.activeStunt === 'nohander') {
@@ -1184,474 +1359,589 @@
     }
 
     // ============================================================================
-    // VECTOR-ART RENDERING PIPELINE (Matching Reference Sunset Beach Ride-Out)
+    // SUNSET BEACH BOULEVARD ENVIRONMENT RENDERER
     // ============================================================================
     function getRoadCenterY() {
-      return height * 0.72;
+      return height * 0.69;
     }
 
     function drawEnvironment() {
       const horizonY = height * 0.40;
-      const beachTopY = height * 0.468;
-      const curbTopY = height * 0.568;
-      const roadTopY = height * 0.625;
-      const roadBottomY = height * 0.795;
+      const beachTopY = height * 0.465;
+      const curbY = height * 0.565;
+      const roadTopY = height * 0.585;
+      const roadBotY = height * 0.795;
 
-      // 1. Golden-Hour Sunset Sky Gradient
+      // 1. Golden Sunset Sky Gradient
       const skyGrad = ctx.createLinearGradient(0, 0, 0, horizonY);
-      skyGrad.addColorStop(0.0, '#4c5e74');
-      skyGrad.addColorStop(0.35, '#9d9589');
-      skyGrad.addColorStop(0.72, '#dfae74');
-      skyGrad.addColorStop(1.0, '#f3ca8c');
+      skyGrad.addColorStop(0, '#5a636a');
+      skyGrad.addColorStop(0.32, '#9e8f75');
+      skyGrad.addColorStop(0.68, '#d9a468');
+      skyGrad.addColorStop(1, '#f0be7a');
       ctx.fillStyle = skyGrad;
-      ctx.fillRect(0, 0, width, horizonY + 2);
+      ctx.fillRect(-width, -height, width * 3, horizonY + height + 2);
 
-      // 2. Stylized Glowing Sun & Halo (Left-Center Sky)
-      const sunX = width * 0.215;
-      const sunY = height * 0.275;
-      ctx.fillStyle = 'rgba(253, 236, 195, 0.26)';
+      // 2. Glowing Low Sunset Sun & Soft Halo
+      const sunX = width * 0.21;
+      const sunY = height * 0.285;
+      const haloGrad = ctx.createRadialGradient(sunX, sunY, 16, sunX, sunY, 95);
+      haloGrad.addColorStop(0, 'rgba(255, 248, 220, 0.85)');
+      haloGrad.addColorStop(0.45, 'rgba(253, 224, 155, 0.32)');
+      haloGrad.addColorStop(1, 'rgba(253, 224, 155, 0)');
+      ctx.fillStyle = haloGrad;
       ctx.beginPath();
-      ctx.arc(sunX, sunY, 68, 0, Math.PI * 2);
+      ctx.arc(sunX, sunY, 95, 0, Math.PI * 2);
       ctx.fill();
 
-      ctx.fillStyle = '#f8e6c2';
+      ctx.fillStyle = 'rgba(255, 250, 232, 0.72)';
       ctx.beginPath();
-      ctx.arc(sunX, sunY, 44, 0, Math.PI * 2);
+      ctx.arc(sunX, sunY, 32, 0, Math.PI * 2);
       ctx.fill();
 
-      // 3. Stylized Vector Layered Clouds (Matching Reference Art)
-      drawStylizedClouds(horizonY);
+      // 3. Stylized Flat-Bottomed Sunset Clouds
+      drawSunsetClouds(horizonY);
 
-      // 4. Teal Ocean Band & Horizon Shimmer
-      const seaGrad = ctx.createLinearGradient(0, horizonY, 0, beachTopY);
-      seaGrad.addColorStop(0, '#1f7a85');
-      seaGrad.addColorStop(0.65, '#33999e');
-      seaGrad.addColorStop(1, '#58b3b2');
-      ctx.fillStyle = seaGrad;
-      ctx.fillRect(0, horizonY, width, beachTopY - horizonY + 2);
+      // 4. Turquoise-Teal Ocean Band
+      const oceanGrad = ctx.createLinearGradient(0, horizonY, 0, beachTopY);
+      oceanGrad.addColorStop(0, '#1f7a7c');
+      oceanGrad.addColorStop(0.6, '#2a8f8e');
+      oceanGrad.addColorStop(1, '#3aa39e');
+      ctx.fillStyle = oceanGrad;
+      ctx.fillRect(-width, horizonY, width * 3, beachTopY - horizonY + 2);
 
-      // Sun sparkles on ocean surface beneath sunX
-      ctx.fillStyle = 'rgba(254, 243, 199, 0.68)';
-      for (let i = 0; i < 16; i++) {
-        const wy = horizonY + 5 + i * ((beachTopY - horizonY - 8) / 16);
-        const spread = 14 + Math.sin(i * 1.7 + state.worldX * 0.1) * 18 + (i % 3) * 12;
-        const offset = Math.cos(i * 2.3) * 14;
-        ctx.fillRect(sunX - spread / 2 + offset, wy, spread, 2.2);
+      // Sun shimmer reflections on ocean ripples
+      ctx.fillStyle = 'rgba(254, 243, 199, 0.65)';
+      const shimmerShift = Math.sin(state.worldX * 0.35) * 4;
+      for (let r = 0; r < 14; r++) {
+        const ry = horizonY + 4 + r * ((beachTopY - horizonY - 8) / 14);
+        const rw = 28 - r * 1.1 + Math.sin(r * 2.1 + state.worldX * 0.6) * 8;
+        ctx.fillRect(sunX - rw / 2 + shimmerShift * ((r % 3) - 1), ry, Math.max(6, rw), 1.8);
       }
 
-      // Thin white shoreline foam strip
-      ctx.fillStyle = 'rgba(255, 255, 255, 0.65)';
-      ctx.fillRect(0, beachTopY - 2, width, 3.5);
+      // Gentle shoreline foam wave line
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.45)';
+      ctx.fillRect(-width, beachTopY - 2, width * 3, 2.5);
 
-      // 5. Warm Sandy Beach
-      const sandGrad = ctx.createLinearGradient(0, beachTopY, 0, curbTopY);
-      sandGrad.addColorStop(0, '#e8cfa9');
-      sandGrad.addColorStop(1, '#dcc098');
+      // 5. Warm Golden Sand Beach
+      const sandGrad = ctx.createLinearGradient(0, beachTopY, 0, curbY);
+      sandGrad.addColorStop(0, '#e8cfa6');
+      sandGrad.addColorStop(1, '#dec094');
       ctx.fillStyle = sandGrad;
-      ctx.fillRect(0, beachTopY, width, curbTopY - beachTopY);
+      ctx.fillRect(-width, beachTopY, width * 3, curbY - beachTopY);
 
-      // Beach Umbrellas (Parallax layer)
-      const umbrellaScroll = (state.worldX * 14) % (18 * 260);
-      beachUmbrellas.forEach((umb) => {
-        let ux = ((umb.x - umbrellaScroll) % (18 * 260));
-        if (ux < -80) ux += 18 * 260;
-        const uy = beachTopY + umb.yOffset;
-        drawBeachUmbrella(ux, uy, umb.color, umb.tilt);
-      });
-
-      // 6. Concrete Boardwalk / Seawall Curb with Expansion Joints
-      ctx.fillStyle = '#ddd6ca';
-      ctx.fillRect(0, curbTopY, width, roadTopY - curbTopY);
-      ctx.fillStyle = '#c4bcb0';
-      ctx.fillRect(0, curbTopY + (roadTopY - curbTopY) * 0.62, width, (roadTopY - curbTopY) * 0.38);
-
-      // Vertical sidewalk joints
-      const curbScroll = (state.worldX * 22) % 160;
-      ctx.strokeStyle = 'rgba(120, 113, 108, 0.35)';
-      ctx.lineWidth = 1.5;
-      for (let x = -curbScroll; x < width + 160; x += 160) {
-        ctx.beginPath();
-        ctx.moveTo(x, curbTopY);
-        ctx.lineTo(x, roadTopY);
-        ctx.stroke();
-      }
-
-      // 7. Tall Curved Palm Trees (Parallax along the boardwalk)
-      const palmSpan = 14 * 340;
-      const palmScroll = (state.worldX * 22) % palmSpan;
-      palmTrees.forEach((tree) => {
-        let px = (tree.x - palmScroll) % palmSpan;
-        if (px < -150) px += palmSpan;
-        drawPalmTree(px, curbTopY + (roadTopY - curbTopY) * 0.62, tree.height, tree.lean, tree.scale);
-      });
-
-      // 8. Multi-Lane Asphalt Road (Beach Boulevard)
-      const roadGrad = ctx.createLinearGradient(0, roadTopY, 0, roadBottomY);
-      roadGrad.addColorStop(0, '#575553');
-      roadGrad.addColorStop(0.5, '#6b6865');
-      roadGrad.addColorStop(1, '#585552');
-      ctx.fillStyle = roadGrad;
-      ctx.fillRect(0, roadTopY, width, roadBottomY - roadTopY);
-
-      // Subtle asphalt texture grain lines
-      const roadScroll = (state.worldX * 42) % 240;
-      ctx.fillStyle = 'rgba(255,255,255,0.03)';
-      for (let gx = -roadScroll; gx < width + 240; gx += 120) {
-        ctx.fillRect(gx, roadTopY + 18, 55, 2);
-        ctx.fillRect(gx + 60, roadBottomY - 26, 48, 2);
-      }
-
-      // Dashed Yellow Center Line
-      const yellowSpan = 260;
-      const yellowScroll = (state.worldX * 42) % yellowSpan;
-      ctx.fillStyle = '#eab308';
-      const centerLineY = (roadTopY + roadBottomY) * 0.49;
-      for (let x = -yellowScroll; x < width + yellowSpan; x += yellowSpan) {
-        ctx.beginPath();
-        ctx.roundRect(x, centerLineY, 135, 5, 2);
-        ctx.fill();
-      }
-
-      // White Shoulder Lines & Curb Edge
-      ctx.fillStyle = '#f3f4f6';
-      ctx.fillRect(0, roadTopY + 3, width, 4);
-      ctx.fillRect(0, roadBottomY - 6, width, 5);
-
-      // 9. Foreground Grassy Verge
-      const grassGrad = ctx.createLinearGradient(0, roadBottomY, 0, height);
-      grassGrad.addColorStop(0, '#7c874a');
-      grassGrad.addColorStop(0.35, '#6c793e');
-      grassGrad.addColorStop(1, '#515c2d');
-      ctx.fillStyle = grassGrad;
-      ctx.fillRect(0, roadBottomY, width, height - roadBottomY);
-
-      // Subtle vertical grass blades / motion streaks in foreground
-      const fgScroll = (state.worldX * 56) % 180;
-      ctx.fillStyle = 'rgba(42, 50, 20, 0.22)';
-      for (let x = -fgScroll; x < width + 180; x += 90) {
-        ctx.fillRect(x, roadBottomY + 12, 3, 22);
-        ctx.fillRect(x + 42, roadBottomY + 28, 3, 28);
-      }
-    }
-
-    function drawStylizedClouds(horizonY) {
-      const cloudScroll = (state.worldX * 2.5) % 1400;
-      const clouds = [
-        { x: 120, y: horizonY * 0.28, w: 220, h: 32 },
-        { x: 320, y: horizonY * 0.62, w: 310, h: 38 },
-        { x: 640, y: horizonY * 0.26, w: 260, h: 34 },
-        { x: 1020, y: horizonY * 0.34, w: 230, h: 30 }
-      ];
-
-      clouds.forEach((c) => {
-        let cx = (c.x - cloudScroll) % 1400;
-        if (cx < -350) cx += 1400;
-
-        ctx.fillStyle = 'rgba(243, 214, 174, 0.42)';
-        ctx.beginPath();
-        ctx.roundRect(cx, c.y, c.w, c.h, c.h / 2);
-        ctx.arc(cx + c.w * 0.28, c.y, c.h * 0.65, 0, Math.PI * 2);
-        ctx.arc(cx + c.w * 0.62, c.y - 4, c.h * 0.85, 0, Math.PI * 2);
-        ctx.fill();
-
-        // Subtle horizontal cloud base line matching reference illustration
-        ctx.strokeStyle = 'rgba(175, 134, 92, 0.35)';
-        ctx.lineWidth = 1.5;
-        ctx.beginPath();
-        ctx.moveTo(cx + 12, c.y + c.h - 4);
-        ctx.lineTo(cx + c.w - 12, c.y + c.h - 4);
-        ctx.stroke();
-      });
-    }
-
-    function drawBeachUmbrella(x, y, color, tilt) {
-      ctx.save();
-      ctx.translate(x, y);
-      ctx.rotate(tilt);
-      // Pole
-      ctx.strokeStyle = '#78716c';
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.moveTo(0, 0);
-      ctx.lineTo(0, -18);
-      ctx.stroke();
-      // Canopy
-      ctx.fillStyle = color;
-      ctx.beginPath();
-      ctx.arc(0, -15, 13, Math.PI, 0);
-      ctx.closePath();
-      ctx.fill();
-      ctx.restore();
-    }
-
-    function drawPalmTree(baseX, baseY, treeH, lean, scale) {
-      ctx.save();
-      ctx.translate(baseX, baseY);
-      ctx.scale(scale, scale);
-
-      const topX = lean;
-      const topY = -treeH;
-
-      // Tapered curved trunk
-      ctx.fillStyle = '#5c4b3b';
-      ctx.beginPath();
-      ctx.moveTo(-7, 0);
-      ctx.quadraticCurveTo(lean * 0.35 - 5, -treeH * 0.5, topX - 3.5, topY);
-      ctx.lineTo(topX + 3.5, topY);
-      ctx.quadraticCurveTo(lean * 0.35 + 5, -treeH * 0.5, 7, 0);
-      ctx.closePath();
-      ctx.fill();
-
-      // Trunk ring segments
-      ctx.strokeStyle = 'rgba(40, 31, 23, 0.35)';
-      ctx.lineWidth = 1.5;
-      for (let i = 1; i < 11; i++) {
-        const t = i / 11;
-        const rx = lean * (t * t * 0.65 + t * 0.35);
-        const ry = -treeH * t;
-        ctx.beginPath();
-        ctx.moveTo(rx - 5 * (1 - t * 0.4), ry);
-        ctx.lineTo(rx + 5 * (1 - t * 0.4), ry);
-        ctx.stroke();
-      }
-
-      // Palm Fronds Crown
-      ctx.translate(topX, topY);
-      const fronds = [
-        { ang: -2.7, len: 74, curve: 26 },
-        { ang: -2.2, len: 82, curve: 22 },
-        { ang: -1.65, len: 68, curve: 16 },
-        { ang: -0.95, len: 72, curve: 18 },
-        { ang: -0.45, len: 84, curve: 24 },
-        { ang: 0.08, len: 76, curve: 28 }
-      ];
-
-      fronds.forEach((f, idx) => {
+      // Parallax Beach Umbrellas
+      const umbrellaSpan = 260 * beachUmbrellas.length;
+      const umbrellaScroll = (state.worldX * 14) % umbrellaSpan;
+      beachUmbrellas.forEach((u) => {
+        let ux = ((u.x - umbrellaScroll) % umbrellaSpan + umbrellaSpan) % umbrellaSpan - 200;
+        const uy = beachTopY + u.yOffset;
         ctx.save();
-        ctx.rotate(f.ang);
-        ctx.fillStyle = idx % 2 === 0 ? '#365338' : '#283f2a';
+        ctx.translate(ux, uy);
+        ctx.rotate(u.tilt);
+        ctx.strokeStyle = '#78350f';
+        ctx.lineWidth = 1.6;
         ctx.beginPath();
         ctx.moveTo(0, 0);
-        ctx.quadraticCurveTo(f.len * 0.5, -14, f.len, f.curve);
-        ctx.quadraticCurveTo(f.len * 0.52, -2, 0, 4);
+        ctx.lineTo(0, 14);
+        ctx.stroke();
+        ctx.fillStyle = u.color;
+        ctx.beginPath();
+        ctx.arc(0, 2, 13, Math.PI, 0);
         ctx.closePath();
         ctx.fill();
         ctx.restore();
       });
 
+      // 6. Concrete Boardwalk Retaining Wall / Curb
+      ctx.fillStyle = '#d6c8b4';
+      ctx.fillRect(-width, curbY, width * 3, roadTopY - curbY);
+      ctx.fillStyle = '#b8a894';
+      ctx.fillRect(-width, curbY, width * 3, 3);
+      ctx.fillStyle = '#8c7f70';
+      ctx.fillRect(-width, roadTopY - 2, width * 3, 2);
+
+      // Vertical concrete expansion joints along boardwalk wall
+      const jointSpacing = 120;
+      const jointOffset = (state.worldX * 28) % jointSpacing;
+      ctx.strokeStyle = 'rgba(120, 110, 98, 0.45)';
+      ctx.lineWidth = 1.5;
+      for (let jx = -jointOffset - jointSpacing; jx < width * 2; jx += jointSpacing) {
+        ctx.beginPath();
+        ctx.moveTo(jx, curbY + 2);
+        ctx.lineTo(jx, roadTopY - 2);
+        ctx.stroke();
+      }
+
+      // 7. Coastal Palm Trees along Boardwalk
+      const palmSpan = 340 * palmTrees.length;
+      const palmScroll = (state.worldX * 28) % palmSpan;
+      palmTrees.forEach((p) => {
+        let px = ((p.x - palmScroll) % palmSpan + palmSpan) % palmSpan - 220;
+        drawPalmTree(px, curbY + 2, p.height * p.scale, p.lean * p.scale);
+      });
+
+      // 8. Multi-Lane Asphalt Boulevard
+      const roadGrad = ctx.createLinearGradient(0, roadTopY, 0, roadBotY);
+      roadGrad.addColorStop(0, '#57534e');
+      roadGrad.addColorStop(0.5, '#64605b');
+      roadGrad.addColorStop(1, '#524e4a');
+      ctx.fillStyle = roadGrad;
+      ctx.fillRect(-width, roadTopY, width * 3, roadBotY - roadTopY);
+
+      // Subtle asphalt aggregate texture & expansion seams
+      const seamSpacing = 220;
+      const seamOffset = (state.worldX * 44) % seamSpacing;
+      ctx.strokeStyle = 'rgba(38, 36, 34, 0.35)';
+      ctx.lineWidth = 1.5;
+      for (let sx = -seamOffset - seamSpacing; sx < width * 2; sx += seamSpacing) {
+        ctx.beginPath();
+        ctx.moveTo(sx, roadTopY);
+        ctx.lineTo(sx - 12, roadBotY);
+        ctx.stroke();
+      }
+
+      // Dashed Yellow Centerline
+      const dashCycle = 170;
+      const dashOffset = (state.worldX * 44) % dashCycle;
+      const centerLineY = (roadTopY + roadBotY) * 0.5;
+      ctx.fillStyle = '#eab308';
+      for (let dx = -dashOffset - dashCycle; dx < width * 2; dx += dashCycle) {
+        ctx.beginPath();
+        ctx.roundRect(dx, centerLineY - 2.5, 95, 5, 2);
+        ctx.fill();
+      }
+
+      // Crisp White Shoulder Stripe & Concrete Curb Edge
+      ctx.fillStyle = '#e7e5e4';
+      ctx.fillRect(-width, roadBotY - 6, width * 3, 4);
+      ctx.fillStyle = '#a8a29e';
+      ctx.fillRect(-width, roadBotY, width * 3, 10);
+
+      // 9. Foreground Park Grass Lawn
+      const grassTopY = roadBotY + 10;
+      const grassGrad = ctx.createLinearGradient(0, grassTopY, 0, height);
+      grassGrad.addColorStop(0, '#6a7248');
+      grassGrad.addColorStop(0.4, '#5c643d');
+      grassGrad.addColorStop(1, '#4a5131');
+      ctx.fillStyle = grassGrad;
+      ctx.fillRect(-width, grassTopY, width * 3, height * 2 - grassTopY);
+
+      // Subtle vertical grass blades scrolling fast in foreground
+      const bladeSpacing = 48;
+      const bladeOffset = (state.worldX * 56) % bladeSpacing;
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.06)';
+      ctx.lineWidth = 1.5;
+      for (let gx = -bladeOffset - bladeSpacing; gx < width * 2; gx += bladeSpacing) {
+        ctx.beginPath();
+        ctx.moveTo(gx, grassTopY + 6);
+        ctx.lineTo(gx - 4, grassTopY + 26);
+        ctx.stroke();
+      }
+    }
+
+    function drawSunsetClouds(horizonY) {
+      const cloudSpan = 1600;
+      const scroll = (state.worldX * 4.5) % cloudSpan;
+      const clouds = [
+        { x: 180, y: horizonY * 0.28, w: 230, r: 32 },
+        { x: 460, y: horizonY * 0.62, w: 320, r: 38 },
+        { x: 760, y: horizonY * 0.30, w: 260, r: 34 },
+        { x: 1180, y: horizonY * 0.22, w: 290, r: 36 },
+        { x: 1440, y: horizonY * 0.36, w: 180, r: 28 }
+      ];
+
+      ctx.fillStyle = 'rgba(245, 217, 178, 0.34)';
+      clouds.forEach((c) => {
+        const cx = ((c.x - scroll) % cloudSpan + cloudSpan) % cloudSpan - 250;
+        ctx.beginPath();
+        ctx.roundRect(cx, c.y - c.r * 0.55, c.w, c.r * 0.6, 12);
+        ctx.arc(cx + c.w * 0.25, c.y - c.r * 0.45, c.r * 0.65, Math.PI, 0);
+        ctx.arc(cx + c.w * 0.58, c.y - c.r * 0.55, c.r * 0.85, Math.PI, 0);
+        ctx.arc(cx + c.w * 0.82, c.y - c.r * 0.38, c.r * 0.52, Math.PI, 0);
+        ctx.fill();
+      });
+    }
+
+    function drawPalmTree(baseX, baseY, treeHeight, leanX) {
+      const topX = baseX + leanX;
+      const topY = baseY - treeHeight;
+
+      ctx.save();
+      // Tapered curved palm trunk
+      ctx.fillStyle = '#4a3525';
+      ctx.beginPath();
+      ctx.moveTo(baseX - 7, baseY);
+      ctx.quadraticCurveTo(baseX + leanX * 0.45 - 5, baseY - treeHeight * 0.5, topX - 3, topY);
+      ctx.lineTo(topX + 3, topY);
+      ctx.quadraticCurveTo(baseX + leanX * 0.45 + 5, baseY - treeHeight * 0.5, baseX + 7, baseY);
+      ctx.closePath();
+      ctx.fill();
+
+      // Palm Fronds radiating from crown
+      const frondAngles = [-2.75, -2.25, -1.75, -1.25, -0.75, -0.35, 0.25, 2.85];
+      frondAngles.forEach((ang, idx) => {
+        const len = 62 + (idx % 3) * 12;
+        const endX = topX + Math.cos(ang) * len;
+        const endY = topY + Math.sin(ang) * len * 0.68 + 18;
+        const ctrlX = topX + Math.cos(ang) * (len * 0.55);
+        const ctrlY = topY + Math.sin(ang) * (len * 0.35) - 10;
+
+        ctx.strokeStyle = idx % 2 === 0 ? '#2b4736' : '#355641';
+        ctx.lineWidth = 4.5;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(topX, topY);
+        ctx.quadraticCurveTo(ctrlX, ctrlY, endX, endY);
+        ctx.stroke();
+
+        ctx.strokeStyle = '#1f3628';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(topX, topY + 2);
+        ctx.quadraticCurveTo(ctrlX, ctrlY + 4, endX, endY + 5);
+        ctx.stroke();
+      });
       ctx.restore();
     }
 
     // ============================================================================
-    // DETAILED E-MOTO & ARTICULATED RIDER RENDERER
+    // HIGH-DETAIL E-MOTO & ARTICULATED RIDER RENDERER
     // ============================================================================
     function drawEMotoAndRider(options) {
       const {
         x, y, scale, pitchDeg, rearWheelRot, frontWheelRot,
         frontForkComp, rearShockComp, bikeColor, forkColor,
-        outfit, activeStunt, stuntBlend, leanInput, gamertag, isPlayer
+        outfit, activeStunt, stuntBlend, leanInput, gamertag, isPlayer,
+        withoutRider, layFlatBlend
       } = options;
 
       ctx.save();
       ctx.translate(x, y);
       ctx.scale(scale, scale);
 
-      // Ground contact shadow beneath bike
-      const shadowSpread = 68 + Math.min(25, pitchDeg * 0.25);
-      ctx.fillStyle = 'rgba(0, 0, 0, 0.32)';
+      const flat = layFlatBlend || 0;
+
+      // Ground contact shadow beneath bike (widens when bike is laid down on its side)
+      const shadowSpread = 72 + Math.min(28, pitchDeg * 0.28) + flat * 24;
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.36)';
       ctx.beginPath();
-      ctx.ellipse(38 - pitchDeg * 0.35, 16, shadowSpread, 9, 0, 0, Math.PI * 2);
+      ctx.ellipse(42 - pitchDeg * 0.35, 16, shadowSpread, 9 + flat * 5, 0, 0, Math.PI * 2);
       ctx.fill();
 
       // Rotate entire bike & rider smoothly around the REAR AXLE CONTACT PATCH (0, 0)
-      // Rear axle center sits at (0, -24) above ground contact (0, 16) -> wheel radius = 24px (scaled)
-      const wheelR = 23;
+      const wheelR = 24;
       const rearAxleX = 0;
-      const rearAxleY = -wheelR + 14;
+      const rearAxleY = -wheelR + 14 + flat * 9;
 
       ctx.translate(rearAxleX, rearAxleY);
+      // Perspective squash + slight tilt when bike is tipped onto its side on asphalt
+      if (flat > 0.01) {
+        ctx.rotate((flat * 8) * Math.PI / 180);
+        ctx.scale(1, 1 - flat * 0.42);
+      }
       ctx.rotate((-pitchDeg * Math.PI) / 180);
 
       // Bike geometry coordinates relative to rear axle (0, 0)
-      const wheelbase = 94;
+      const wheelbase = 98;
       const forkTravel = frontForkComp * 11;
       const shockTravel = rearShockComp * 7;
 
       const frontAxleX = wheelbase - forkTravel * 0.36;
       const frontAxleY = forkTravel * 0.92;
 
-      const swingarmPivotX = 28;
+      const swingarmPivotX = 30;
       const swingarmPivotY = -6 + shockTravel;
 
-      const headTubeTopX = 72;
-      const headTubeTopY = -56 + shockTravel * 0.5;
-      const headTubeBotX = 78;
-      const headTubeBotY = -36 + shockTravel * 0.5;
+      const headTubeTopX = 75;
+      const headTubeTopY = -58 + shockTravel * 0.5;
+      const headTubeBotX = 81;
+      const headTubeBotY = -37 + shockTravel * 0.5;
 
-      const seatRearX = -22;
-      const seatRearY = -44 + shockTravel * 0.4;
-      const seatMidX = 24;
-      const seatMidY = -43 + shockTravel * 0.7;
+      const seatRearX = -24;
+      const seatRearY = -46 + shockTravel * 0.4;
+      const seatMidX = 25;
+      const seatMidY = -45 + shockTravel * 0.7;
 
-      // 1. Rear & Front Spoke Wheels with Brake Rotors
+      // 1. Rear & Front Spoke Wheels with Wave Brake Rotors, Calipers & Tire Tread
       drawSpokeWheel(0, 0, wheelR, rearWheelRot, true);
       drawSpokeWheel(frontAxleX, frontAxleY, wheelR, frontWheelRot, false);
 
-      // 2. Rear Aluminum Swingarm & Chain Drive
-      ctx.strokeStyle = '#d4d4d8';
-      ctx.lineWidth = 6.5;
+      // 2. Hydroformed Aluminum Swingarm, Chain Guard & Drive Chain
+      const swingGrad = ctx.createLinearGradient(0, -8, swingarmPivotX, 8);
+      swingGrad.addColorStop(0, '#f4f4f5');
+      swingGrad.addColorStop(0.5, '#d4d4d8');
+      swingGrad.addColorStop(1, '#71717a');
+      ctx.strokeStyle = swingGrad;
+      ctx.lineWidth = 7.5;
       ctx.lineCap = 'round';
       ctx.beginPath();
       ctx.moveTo(0, 0);
       ctx.lineTo(swingarmPivotX, swingarmPivotY);
       ctx.stroke();
 
-      // Chain line
-      ctx.strokeStyle = '#27272a';
+      // Swingarm inner recess highlight
+      ctx.strokeStyle = '#52525b';
       ctx.lineWidth = 2;
       ctx.beginPath();
-      ctx.moveTo(0, -7);
-      ctx.lineTo(swingarmPivotX, swingarmPivotY - 5);
-      ctx.moveTo(0, 7);
-      ctx.lineTo(swingarmPivotX, swingarmPivotY + 5);
+      ctx.moveTo(7, -1);
+      ctx.lineTo(swingarmPivotX - 5, swingarmPivotY - 1);
       ctx.stroke();
 
-      // Rear Monoshock Coil
-      ctx.strokeStyle = '#f59e0b';
-      ctx.lineWidth = 4.5;
-      ctx.beginPath();
-      ctx.moveTo(swingarmPivotX - 3, swingarmPivotY - 3);
-      ctx.lineTo(swingarmPivotX - 8, seatMidY + 6);
-      ctx.stroke();
-
-      // 3. E-Moto Frame, Large Battery Pack & Mid-Drive Motor Housing (Sur-Ron / Stark Varg silhouette)
-      // Main perimeter frame spars
+      // Top & bottom drive chain + chain guide
       ctx.strokeStyle = '#18181b';
-      ctx.lineWidth = 6;
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      ctx.moveTo(0, -8.5);
+      ctx.lineTo(swingarmPivotX + 2, swingarmPivotY - 5);
+      ctx.moveTo(0, 8.5);
+      ctx.lineTo(swingarmPivotX + 2, swingarmPivotY + 5);
+      ctx.stroke();
+
+      // Rear Piggyback Monoshock (Gold reservoir + progressive coil spring)
+      ctx.strokeStyle = '#27272a';
+      ctx.lineWidth = 5;
+      ctx.beginPath();
+      ctx.moveTo(swingarmPivotX - 2, swingarmPivotY - 2);
+      ctx.lineTo(swingarmPivotX - 9, seatMidY + 6);
+      ctx.stroke();
+      ctx.strokeStyle = '#f59e0b';
+      ctx.lineWidth = 3.5;
+      ctx.setLineDash([2.5, 2]);
+      ctx.beginPath();
+      ctx.moveTo(swingarmPivotX - 3, swingarmPivotY - 4);
+      ctx.lineTo(swingarmPivotX - 8, seatMidY + 8);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // 3. E-Moto Perimeter Frame, High-Voltage Battery Pack, Phase Cables & Brushless Motor
+      // Main twin-spar aluminum perimeter frame
+      ctx.strokeStyle = '#18181b';
+      ctx.lineWidth = 6.5;
       ctx.beginPath();
       ctx.moveTo(swingarmPivotX, swingarmPivotY);
-      ctx.lineTo(headTubeTopX, headTubeTopY + 4);
-      ctx.moveTo(swingarmPivotX + 4, swingarmPivotY + 4);
-      ctx.lineTo(54, -10);
+      ctx.lineTo(headTubeTopX, headTubeTopY + 5);
+      ctx.moveTo(swingarmPivotX + 3, swingarmPivotY + 4);
+      ctx.lineTo(56, -9);
       ctx.lineTo(headTubeBotX, headTubeBotY);
       ctx.stroke();
 
-      // Heavy 72V/80HP Battery & Controller Block
-      ctx.fillStyle = '#1f2937';
-      ctx.beginPath();
-      ctx.roundRect(33, -42 + shockTravel * 0.6, 28, 32, 4);
-      ctx.fill();
-      ctx.strokeStyle = '#374151';
+      // Frame metallic edge highlight
+      ctx.strokeStyle = '#3f3f46';
       ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(swingarmPivotX + 2, swingarmPivotY - 1);
+      ctx.lineTo(headTubeTopX - 2, headTubeTopY + 4);
       ctx.stroke();
 
-      // Bash guard / Mid-drive electric motor casing
-      ctx.fillStyle = '#3f3f46';
+      // 72V / 80HP Removable Lithium Battery Pack with Top Lid & Straps
+      const battY = -44 + shockTravel * 0.6;
+      const battGrad = ctx.createLinearGradient(34, battY, 64, battY + 34);
+      battGrad.addColorStop(0, '#27272a');
+      battGrad.addColorStop(1, '#09090b');
+      ctx.fillStyle = battGrad;
       ctx.beginPath();
-      ctx.arc(36, -8 + shockTravel * 0.7, 10, 0, Math.PI * 2);
+      ctx.roundRect(34, battY, 30, 33, 4);
       ctx.fill();
+      ctx.strokeStyle = '#52525b';
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
 
-      // 4. Bodywork Plastics (Rear Fender, Shrouds, Gripper Seat, Front Fender & Number Plate)
-      // Rear fender & tail plastics
+      // Orange High-Voltage Phase Cables & Controller Fins
+      ctx.strokeStyle = '#f97316';
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      ctx.moveTo(58, battY + 26);
+      ctx.quadraticCurveTo(64, -14, 46, -9 + shockTravel * 0.7);
+      ctx.stroke();
+
+      // Mid-Drive Brushless Motor Housing with Cooling Fins & Skid Plate
+      const motorX = 38;
+      const motorY = -8 + shockTravel * 0.7;
+      ctx.fillStyle = '#27272a';
+      ctx.beginPath();
+      ctx.arc(motorX, motorY, 11, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = '#71717a';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+      // Cooling fins
+      ctx.strokeStyle = '#52525b';
+      ctx.lineWidth = 1.2;
+      for (let f = -5; f <= 5; f += 3.3) {
+        ctx.beginPath();
+        ctx.moveTo(motorX - 7, motorY + f);
+        ctx.lineTo(motorX + 7, motorY + f);
+        ctx.stroke();
+      }
+      // Aluminum Bash / Skid Plate underneath motor
+      ctx.strokeStyle = '#d4d4d8';
+      ctx.lineWidth = 3.5;
+      ctx.beginPath();
+      ctx.moveTo(28, 3 + shockTravel * 0.6);
+      ctx.lineTo(54, 3 + shockTravel * 0.6);
+      ctx.lineTo(66, -12 + shockTravel * 0.5);
+      ctx.stroke();
+
+      // 4. Motocross Bodywork Plastics (Rear Fender, Side Number Panels, Shrouds, Gripper Seat)
+      // Rear fender with tail light tip
       ctx.fillStyle = bikeColor;
       ctx.beginPath();
-      ctx.moveTo(-36, -42 + shockTravel * 0.3);
-      ctx.lineTo(14, -44 + shockTravel * 0.6);
+      ctx.moveTo(-39, -43 + shockTravel * 0.3);
+      ctx.quadraticCurveTo(-12, -47 + shockTravel * 0.45, 16, -46 + shockTravel * 0.6);
+      ctx.lineTo(24, -34 + shockTravel * 0.6);
+      ctx.lineTo(-15, -34 + shockTravel * 0.4);
+      ctx.closePath();
+      ctx.fill();
+
+      // LED Tail light on rear fender tip
+      ctx.fillStyle = '#ef4444';
+      ctx.fillRect(-39, -43 + shockTravel * 0.3, 4, 2.5);
+
+      // Side Number Plate Panel (White/Contrast accent)
+      ctx.fillStyle = '#f4f4f5';
+      ctx.beginPath();
+      ctx.moveTo(-8, -42 + shockTravel * 0.5);
+      ctx.lineTo(18, -43 + shockTravel * 0.6);
       ctx.lineTo(22, -33 + shockTravel * 0.6);
-      ctx.lineTo(-16, -33 + shockTravel * 0.4);
+      ctx.lineTo(-4, -34 + shockTravel * 0.5);
       ctx.closePath();
       ctx.fill();
 
-      // Tank / Radiator Shroud
+      // Front Shroud / Tank Cowling with sharp MX angles
       ctx.fillStyle = bikeColor;
       ctx.beginPath();
-      ctx.moveTo(34, -45 + shockTravel * 0.6);
-      ctx.lineTo(74, -55 + shockTravel * 0.5);
-      ctx.lineTo(72, -30 + shockTravel * 0.5);
-      ctx.lineTo(44, -24 + shockTravel * 0.6);
+      ctx.moveTo(35, -47 + shockTravel * 0.6);
+      ctx.lineTo(77, -57 + shockTravel * 0.5);
+      ctx.lineTo(74, -29 + shockTravel * 0.5);
+      ctx.lineTo(46, -23 + shockTravel * 0.6);
       ctx.closePath();
       ctx.fill();
 
-      // Black Gripper Seat
-      ctx.fillStyle = '#111827';
+      // Subtle glossy highlight stripe on shroud
+      ctx.fillStyle = 'rgba(255,255,255,0.22)';
+      ctx.beginPath();
+      ctx.moveTo(41, -46 + shockTravel * 0.6);
+      ctx.lineTo(73, -54 + shockTravel * 0.5);
+      ctx.lineTo(72, -49 + shockTravel * 0.5);
+      ctx.lineTo(42, -42 + shockTravel * 0.6);
+      ctx.closePath();
+      ctx.fill();
+
+      // Ribbed Black Gripper Seat
+      ctx.fillStyle = '#09090b';
       ctx.beginPath();
       ctx.moveTo(seatRearX, seatRearY);
-      ctx.quadraticCurveTo(10, seatMidY - 2, 44, -46 + shockTravel * 0.6);
-      ctx.lineTo(42, -40 + shockTravel * 0.6);
+      ctx.quadraticCurveTo(10, seatMidY - 2, 46, -48 + shockTravel * 0.6);
+      ctx.lineTo(44, -41 + shockTravel * 0.6);
       ctx.lineTo(seatRearX + 2, seatRearY + 5);
       ctx.closePath();
       ctx.fill();
+      // Seat ribs
+      ctx.strokeStyle = '#27272a';
+      ctx.lineWidth = 1.5;
+      for (let sr = -10; sr <= 26; sr += 7) {
+        ctx.beginPath();
+        ctx.moveTo(sr, seatMidY - 1);
+        ctx.lineTo(sr + 2, seatMidY + 3);
+        ctx.stroke();
+      }
 
-      // 5. Inverted Telescopic Front Forks (Visibly compresses!)
-      // Lower stanchions (chrome)
-      ctx.strokeStyle = '#e4e4e7';
-      ctx.lineWidth = 4;
+      // 5. Dual-Crown Inverted Telescopic Front Forks + Axle Lug + Front Brake Caliper
+      // Lower chrome stanchions
+      ctx.strokeStyle = '#f4f4f5';
+      ctx.lineWidth = 4.2;
       ctx.beginPath();
       ctx.moveTo(frontAxleX, frontAxleY);
       ctx.lineTo(headTubeBotX, headTubeBotY);
       ctx.stroke();
 
-      // Upper fork tubes (Anodized Gold / Black / Silver)
-      ctx.strokeStyle = forkColor;
-      ctx.lineWidth = 6.5;
+      // Fork guard on lower leg
+      ctx.strokeStyle = '#18181b';
+      ctx.lineWidth = 5.2;
       ctx.beginPath();
-      ctx.moveTo(headTubeBotX - 2, headTubeBotY - 5);
-      ctx.lineTo(headTubeTopX - 2, headTubeTopY - 8);
+      ctx.moveTo(frontAxleX - 1, frontAxleY - 3);
+      ctx.lineTo(frontAxleX + (headTubeBotX - frontAxleX) * 0.45, frontAxleY + (headTubeBotY - frontAxleY) * 0.45);
       ctx.stroke();
 
-      // High-mount front motocross fender
+      // Upper anodized fork tubes (Kashima Gold / Stealth Black / Silver)
+      ctx.strokeStyle = forkColor;
+      ctx.lineWidth = 7;
+      ctx.beginPath();
+      ctx.moveTo(headTubeBotX - 2, headTubeBotY - 4);
+      ctx.lineTo(headTubeTopX - 2, headTubeTopY - 10);
+      ctx.stroke();
+
+      // Triple clamps (Upper & Lower CNC crowns)
+      ctx.fillStyle = '#18181b';
+      ctx.fillRect(headTubeTopX - 6, headTubeTopY - 3, 10, 4);
+      ctx.fillRect(headTubeBotX - 6, headTubeBotY - 3, 10, 4);
+
+      // High-mount sculpted MX front fender
       ctx.fillStyle = bikeColor;
       ctx.beginPath();
-      ctx.moveTo(headTubeBotX - 4, headTubeBotY - 3);
-      ctx.quadraticCurveTo(headTubeBotX + 20, headTubeBotY - 8, headTubeBotX + 36, headTubeBotY + 3);
-      ctx.quadraticCurveTo(headTubeBotX + 18, headTubeBotY - 1, headTubeBotX - 4, headTubeBotY + 2);
+      ctx.moveTo(headTubeBotX - 5, headTubeBotY - 4);
+      ctx.quadraticCurveTo(headTubeBotX + 22, headTubeBotY - 10, headTubeBotX + 39, headTubeBotY + 3);
+      ctx.quadraticCurveTo(headTubeBotX + 19, headTubeBotY - 1, headTubeBotX - 5, headTubeBotY + 2);
       ctx.closePath();
       ctx.fill();
 
-      // Front LED Headlight / Number Plate
+      // Front MX Number Plate & Baja LED Light Bar
       ctx.fillStyle = bikeColor;
       ctx.beginPath();
-      ctx.roundRect(headTubeTopX - 1, headTubeTopY - 6, 8, 18, 2);
+      ctx.roundRect(headTubeTopX - 1, headTubeTopY - 7, 9, 20, 2.5);
       ctx.fill();
-      ctx.fillStyle = '#fef9c3';
-      ctx.fillRect(headTubeTopX + 5, headTubeTopY - 2, 3, 10);
+      ctx.fillStyle = '#fef08a';
+      ctx.fillRect(headTubeTopX + 6, headTubeTopY - 2, 3.5, 10);
 
-      // Handlebars & Grips
+      // Tapered Pro-Taper Handlebars, Crossbar Pad & Lever
       const barX = headTubeTopX - 5;
-      const barY = headTubeTopY - 13;
+      const barY = headTubeTopY - 14;
       ctx.strokeStyle = '#18181b';
-      ctx.lineWidth = 4;
+      ctx.lineWidth = 4.2;
       ctx.beginPath();
-      ctx.moveTo(headTubeTopX - 2, headTubeTopY - 7);
+      ctx.moveTo(headTubeTopX - 2, headTubeTopY - 8);
       ctx.lineTo(barX, barY);
       ctx.stroke();
+      // Grip & Handguard
+      ctx.fillStyle = '#27272a';
+      ctx.beginPath();
+      ctx.arc(barX, barY, 3.5, 0, Math.PI * 2);
+      ctx.fill();
 
-      // 6. ARTICULATED RIDER (Dynamic posture for wheelies, No-Hander, Seat Stand, One-Hander)
-      drawRider({
-        pegX: swingarmPivotX + 2,
-        pegY: swingarmPivotY + 8,
-        seatX: 12,
-        seatY: seatMidY - 1,
-        barX,
-        barY,
-        pitchDeg,
-        outfit,
-        activeStunt,
-        stuntBlend,
-        leanInput
-      });
+      // Footpeg bracket & serrated peg
+      const pegX = swingarmPivotX + 2;
+      const pegY = swingarmPivotY + 9;
+      ctx.fillStyle = '#52525b';
+      ctx.fillRect(pegX - 4, pegY - 2, 9, 3.5);
+
+      // 6. ARTICULATED RIDER (Omitted if knocked off bike in On-Foot mode!)
+      if (!withoutRider) {
+        drawRider({
+          pegX,
+          pegY,
+          seatX: 12,
+          seatY: seatMidY - 1,
+          barX,
+          barY,
+          pitchDeg,
+          outfit,
+          activeStunt,
+          stuntBlend,
+          leanInput
+        });
+      }
 
       ctx.restore();
 
       // 7. Floating Gamertag above AI Crew Riders (e.g., "maya_hype")
       if (!isPlayer && gamertag) {
-        const tagY = y - 102 - Math.min(28, pitchDeg * 0.35);
-        ctx.font = '700 12px Inter, sans-serif';
+        const tagY = y - 108 - Math.min(30, pitchDeg * 0.35);
+        ctx.font = '700 11px Inter, sans-serif';
         const textW = ctx.measureText(gamertag).width;
-        const padX = 8;
-        ctx.fillStyle = 'rgba(24, 24, 27, 0.58)';
+        const padX = 7;
+        ctx.fillStyle = 'rgba(24, 24, 27, 0.62)';
         ctx.beginPath();
-        ctx.roundRect(x - textW / 2 - padX + 18, tagY - 13, textW + padX * 2, 19, 5);
+        ctx.roundRect(x - textW / 2 - padX + 18, tagY - 12, textW + padX * 2, 18, 5);
         ctx.fill();
 
         ctx.fillStyle = '#ffffff';
@@ -1664,56 +1954,177 @@
       ctx.save();
       ctx.translate(cx, cy);
 
-      // Knobby tire outer ring
-      ctx.strokeStyle = '#18181b';
-      ctx.lineWidth = 6.5;
+      // Outer chunky street/knobby tire profile
+      ctx.strokeStyle = '#141416';
+      ctx.lineWidth = 7;
       ctx.beginPath();
       ctx.arc(0, 0, r - 2.5, 0, Math.PI * 2);
       ctx.stroke();
 
-      // Inner rim
-      ctx.strokeStyle = '#3f3f46';
-      ctx.lineWidth = 2;
+      // Tire sidewall subtle rim highlight
+      ctx.strokeStyle = '#27272a';
+      ctx.lineWidth = 1.5;
       ctx.beginPath();
-      ctx.arc(0, 0, r - 6.5, 0, Math.PI * 2);
+      ctx.arc(0, 0, r - 5, 0, Math.PI * 2);
       ctx.stroke();
 
-      // Rotating spokes & wave brake rotor
+      // Gloss black anodized aluminum rim
+      ctx.strokeStyle = '#3f3f46';
+      ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      ctx.arc(0, 0, r - 7, 0, Math.PI * 2);
+      ctx.stroke();
+
+      // Rotating tire tread blocks, spokes, wave brake rotor & sprocket
       ctx.save();
       ctx.rotate(rot);
 
-      // Brake disc rotor
-      ctx.strokeStyle = '#a1a1aa';
-      ctx.lineWidth = 2.2;
-      ctx.beginPath();
-      ctx.arc(0, 0, r * 0.54, 0, Math.PI * 2);
-      ctx.stroke();
+      // Tire tread knobs around perimeter
+      ctx.fillStyle = '#09090b';
+      for (let t = 0; t < 16; t++) {
+        const ta = (t / 16) * Math.PI * 2;
+        ctx.save();
+        ctx.rotate(ta);
+        ctx.fillRect(r - 0.8, -1.8, 2.2, 3.6);
+        ctx.restore();
+      }
 
-      // Rear gold sprocket
-      if (isRear) {
-        ctx.strokeStyle = '#d97706';
-        ctx.lineWidth = 2.5;
+      // Cross-laced stainless steel wire spokes (14 spokes)
+      ctx.strokeStyle = 'rgba(228, 228, 231, 0.72)';
+      ctx.lineWidth = 1.1;
+      for (let i = 0; i < 14; i++) {
+        const a = (i / 14) * Math.PI * 2;
+        const tangent = (i % 2 === 0 ? 0.18 : -0.18);
         ctx.beginPath();
-        ctx.arc(0, 0, r * 0.44, 0, Math.PI * 2);
+        ctx.moveTo(Math.cos(a + tangent) * 4.5, Math.sin(a + tangent) * 4.5);
+        ctx.lineTo(Math.cos(a) * (r - 7), Math.sin(a) * (r - 7));
         ctx.stroke();
       }
 
-      // Wire spokes
-      ctx.strokeStyle = 'rgba(228, 228, 231, 0.65)';
-      ctx.lineWidth = 1;
-      for (let i = 0; i < 10; i++) {
-        const a = (i / 10) * Math.PI * 2;
+      // Wave disc brake rotor with drilled vents
+      ctx.strokeStyle = '#cbd5e1';
+      ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      ctx.arc(0, 0, r * 0.56, 0, Math.PI * 2);
+      ctx.stroke();
+
+      // Rear CNC anodized gold/orange sprocket
+      if (isRear) {
+        ctx.strokeStyle = '#ea580c';
+        ctx.lineWidth = 3;
         ctx.beginPath();
-        ctx.moveTo(Math.cos(a) * 4, Math.sin(a) * 4);
-        ctx.lineTo(Math.cos(a) * (r - 6.5), Math.sin(a) * (r - 6.5));
+        ctx.arc(0, 0, r * 0.45, 0, Math.PI * 2);
         ctx.stroke();
       }
       ctx.restore();
 
-      // Center hub
-      ctx.fillStyle = '#d4d4d8';
+      // Stationary Brake Caliper
+      ctx.fillStyle = '#3f3f46';
       ctx.beginPath();
-      ctx.arc(0, 0, 4.5, 0, Math.PI * 2);
+      ctx.roundRect(isRear ? -8 : 3, -r * 0.62, 6, 7, 2);
+      ctx.fill();
+
+      // CNC Billet Hub & Axle Bolt
+      ctx.fillStyle = '#18181b';
+      ctx.beginPath();
+      ctx.arc(0, 0, 5.2, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#e4e4e7';
+      ctx.beginPath();
+      ctx.arc(0, 0, 2.2, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.restore();
+    }
+
+    function getOutfitColors(outfit) {
+      if (outfit === 'hoodie') {
+        return {
+          shirt: '#18181b',
+          shirtShadow: '#09090b',
+          pants: '#27272a',
+          skin: '#d99b72',
+          helmet: '#18181b',
+          goggle: '#f97316',
+          logo: '#f97316',
+          shoe: '#111827',
+          isLongSleeve: true
+        };
+      }
+      if (outfit === 'jersey') {
+        return {
+          shirt: '#dc2626',
+          shirtShadow: '#991b1b',
+          pants: '#111827',
+          skin: '#d99b72',
+          helmet: '#f8fafc',
+          goggle: '#38bdf8',
+          logo: '#facc15',
+          shoe: '#dc2626',
+          isLongSleeve: true
+        };
+      }
+      // Default 'beach': White oversized streetwear tee + light blue denim jorts
+      return {
+        shirt: '#ffffff',
+        shirtShadow: '#e4e4e7',
+        pants: '#7dd3fc',
+        skin: '#d99b72',
+        helmet: '#111827',
+        goggle: '#38bdf8',
+        logo: '#f472b6',
+        shoe: '#18181b',
+        isLongSleeve: false
+      };
+    }
+
+    function drawRiderHead(headX, headY, pal, facing = 1) {
+      ctx.save();
+      ctx.translate(headX, headY);
+      ctx.scale(facing, 1);
+
+      // Balaclava / Ski mask neck & lower face
+      ctx.fillStyle = '#09090b';
+      ctx.beginPath();
+      ctx.arc(0, 1.5, 9, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Full-Face Motocross Helmet Shell with sculpted chin bar
+      ctx.fillStyle = pal.helmet;
+      ctx.beginPath();
+      ctx.arc(-1, -1, 10.5, Math.PI * 0.68, Math.PI * 2.12);
+      ctx.lineTo(10, 4.5);
+      ctx.lineTo(2, 6.5);
+      ctx.closePath();
+      ctx.fill();
+
+      // Helmet graphic racing stripe
+      ctx.strokeStyle = pal.goggle;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(-1, -1, 8.8, Math.PI * 1.15, Math.PI * 1.75);
+      ctx.stroke();
+
+      // Tinted / Mirrored MX Goggles
+      ctx.fillStyle = pal.goggle;
+      ctx.beginPath();
+      ctx.roundRect(2.5, -3.5, 7.2, 4.5, 1.5);
+      ctx.fill();
+      // Goggle strap
+      ctx.strokeStyle = '#18181b';
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      ctx.moveTo(-9.5, -1.5);
+      ctx.lineTo(2.5, -1.5);
+      ctx.stroke();
+
+      // Aggressive MX Helmet Peak Visor
+      ctx.fillStyle = pal.helmet;
+      ctx.beginPath();
+      ctx.moveTo(3, -8.5);
+      ctx.lineTo(17.5, -6);
+      ctx.lineTo(6.5, -3.5);
+      ctx.closePath();
       ctx.fill();
 
       ctx.restore();
@@ -1725,27 +2136,11 @@
         pitchDeg, outfit, activeStunt, stuntBlend, leanInput
       } = cfg;
 
-      // Outfit palettes
-      let shirtCol = '#ffffff';
-      let pantsCol = '#93c5fd'; // Light blue denim shorts like reference screenshot
-      let helmetCol = '#111827';
-      let logoCol = '#f472b6';
-
-      if (outfit === 'hoodie') {
-        shirtCol = '#18181b';
-        pantsCol = '#27272a';
-        helmetCol = '#18181b';
-        logoCol = '#f97316';
-      } else if (outfit === 'jersey') {
-        shirtCol = '#ef4444';
-        pantsCol = '#111827';
-        helmetCol = '#ffffff';
-        logoCol = '#facc15';
-      }
+      const pal = getOutfitColors(outfit);
 
       // Stunt offsets (Seat Stand lifts hips up onto the seat!)
       const isSeatStand = activeStunt === 'seatstand';
-      const standLift = isSeatStand ? 22 * stuntBlend : 0;
+      const standLift = isSeatStand ? 23 * stuntBlend : 0;
 
       // Counter-lean torso forward slightly as bike pitches up so rider looks balanced
       const counterPitchRad = ((pitchDeg * 0.42 + leanInput * 10) * Math.PI) / 180;
@@ -1753,114 +2148,237 @@
       const hipX = seatX - 2 + (isSeatStand ? 4 * stuntBlend : 0);
       const hipY = seatY - 3 - standLift;
 
-      const shoulderX = hipX + Math.sin(counterPitchRad) * 28 + 5;
-      const shoulderY = hipY - Math.cos(counterPitchRad) * 28;
+      const shoulderX = hipX + Math.sin(counterPitchRad) * 30 + 5;
+      const shoulderY = hipY - Math.cos(counterPitchRad) * 30;
 
-      const kneeX = isSeatStand ? hipX + 4 : pegX + 12;
-      const kneeY = isSeatStand ? hipY + 14 : pegY - 16;
+      const kneeX = isSeatStand ? hipX + 5 : pegX + 13;
+      const kneeY = isSeatStand ? hipY + 15 : pegY - 17;
 
       const footX = isSeatStand ? seatX + 4 : pegX;
       const footY = isSeatStand ? seatY - 2 : pegY;
 
-      // 1. Leg (Shorts/Pants + Calf + Sneaker)
+      // 1. Leg (Baggy Denim Jorts/Moto Pants + Shin + High-Top Skate Sneaker)
       // Thigh
-      ctx.strokeStyle = pantsCol;
-      ctx.lineWidth = 9.5;
+      ctx.strokeStyle = pal.pants;
+      ctx.lineWidth = 10.5;
       ctx.lineCap = 'round';
       ctx.beginPath();
       ctx.moveTo(hipX, hipY);
       ctx.lineTo(kneeX, kneeY);
       ctx.stroke();
 
-      // Lower leg (skin/sock or pants)
-      ctx.strokeStyle = outfit === 'beach' ? '#d99b72' : pantsCol;
-      ctx.lineWidth = 6.5;
+      // Lower leg (skin/crew sock or full moto pants)
+      ctx.strokeStyle = outfit === 'beach' ? pal.skin : pal.pants;
+      ctx.lineWidth = 6.8;
       ctx.beginPath();
       ctx.moveTo(kneeX, kneeY);
       ctx.lineTo(footX, footY - 3);
       ctx.stroke();
 
-      // Sneaker (Black/White skate shoe)
-      ctx.fillStyle = '#18181b';
+      // Crew sock cuff if wearing shorts
+      if (outfit === 'beach') {
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 6.8;
+        ctx.beginPath();
+        ctx.moveTo(footX, footY - 7);
+        ctx.lineTo(footX, footY - 3);
+        ctx.stroke();
+      }
+
+      // High-Top Skate / Moto Sneaker with white midsole
+      ctx.fillStyle = pal.shoe;
       ctx.beginPath();
-      ctx.roundRect(footX - 4, footY - 5, 13, 6, 2.5);
+      ctx.roundRect(footX - 4.5, footY - 6, 14, 6.5, 2.5);
       ctx.fill();
       ctx.fillStyle = '#ffffff';
-      ctx.fillRect(footX - 4, footY - 1, 13, 2);
+      ctx.fillRect(footX - 4.5, footY - 1.5, 14, 2);
 
-      // 2. Torso (Streetwear Tee / Hoodie)
-      ctx.strokeStyle = shirtCol;
-      ctx.lineWidth = 14;
+      // 2. Boxy Streetwear Torso + Backpack Strap + Back Graphic
+      ctx.strokeStyle = pal.shirt;
+      ctx.lineWidth = 15.5;
       ctx.lineCap = 'round';
       ctx.beginPath();
       ctx.moveTo(hipX, hipY - 2);
       ctx.lineTo(shoulderX, shoulderY);
       ctx.stroke();
 
-      // Subtle back graphic print on tee
-      ctx.fillStyle = logoCol;
+      // Tee hem drape at waist
+      ctx.fillStyle = pal.shirt;
       ctx.beginPath();
-      ctx.arc((hipX + shoulderX) * 0.5 - 3, (hipY + shoulderY) * 0.5, 3, 0, Math.PI * 2);
+      ctx.roundRect(hipX - 8, hipY - 5, 15, 7, 3);
       ctx.fill();
 
-      // 3. Head with Motocross Helmet & Balaclava
-      const headX = shoulderX + 2;
-      const headY = shoulderY - 13;
-
-      // Balaclava neck & face
-      ctx.fillStyle = '#09090b';
+      // Crossbody / Backpack shoulder strap
+      ctx.strokeStyle = '#18181b';
+      ctx.lineWidth = 2.6;
       ctx.beginPath();
-      ctx.arc(headX, headY + 1, 8.5, 0, Math.PI * 2);
+      ctx.moveTo(shoulderX - 1, shoulderY - 1);
+      ctx.lineTo(hipX + 3, hipY - 1);
+      ctx.stroke();
+
+      // Graphic emblem print on back of shirt
+      ctx.fillStyle = pal.logo;
+      ctx.beginPath();
+      ctx.arc((hipX + shoulderX) * 0.5 - 3.5, (hipY + shoulderY) * 0.5, 3.2, 0, Math.PI * 2);
       ctx.fill();
 
-      // Skin eye slit
-      ctx.fillStyle = '#d99b72';
-      ctx.fillRect(headX + 2, headY - 2, 6, 3.2);
+      // 3. Detailed Full-Face MX Helmet & Goggles
+      drawRiderHead(shoulderX + 2.5, shoulderY - 14, pal, 1);
 
-      // Motocross Helmet Shell & Peak Visor
-      ctx.fillStyle = helmetCol;
-      ctx.beginPath();
-      ctx.arc(headX - 1, headY - 1, 9.5, Math.PI * 0.72, Math.PI * 2.08);
-      ctx.closePath();
-      ctx.fill();
-
-      // Helmet Visor Peak pointing forward
-      ctx.beginPath();
-      ctx.moveTo(headX + 4, headY - 7);
-      ctx.lineTo(headX + 15, headY - 5);
-      ctx.lineTo(headX + 6, headY - 3);
-      ctx.closePath();
-      ctx.fill();
-
-      // 4. Arms (Articulate dynamically for No-Hander / One-Hander!)
+      // 4. Two-Joint Articulated Arms + Gloved Hands (Dynamic for No-Hander / One-Hander!)
       let handX = barX;
       let handY = barY;
 
       if (activeStunt === 'nohander') {
-        // Arms thrown back/up in celebration!
-        handX = shoulderX - 18 * stuntBlend + barX * (1 - stuntBlend);
-        handY = (shoulderY - 14) * stuntBlend + barY * (1 - stuntBlend);
+        handX = shoulderX - 20 * stuntBlend + barX * (1 - stuntBlend);
+        handY = (shoulderY - 15) * stuntBlend + barY * (1 - stuntBlend);
       } else if (activeStunt === 'onehander') {
-        // Left arm extended out/back while right stays on throttle
-        handX = shoulderX - 16 * stuntBlend + barX * (1 - stuntBlend);
-        handY = (shoulderY - 6) * stuntBlend + barY * (1 - stuntBlend);
+        handX = shoulderX - 18 * stuntBlend + barX * (1 - stuntBlend);
+        handY = (shoulderY - 7) * stuntBlend + barY * (1 - stuntBlend);
       }
 
-      // Short sleeve
-      ctx.strokeStyle = shirtCol;
+      const elbowX = (shoulderX + handX) * 0.5 - 2;
+      const elbowY = (shoulderY + handY) * 0.5 + 4;
+
+      // Upper arm / sleeve
+      ctx.strokeStyle = pal.shirt;
+      ctx.lineWidth = 8;
+      ctx.beginPath();
+      ctx.moveTo(shoulderX, shoulderY + 1);
+      ctx.lineTo(elbowX, elbowY);
+      ctx.stroke();
+
+      // Forearm
+      ctx.strokeStyle = pal.isLongSleeve ? pal.shirt : pal.skin;
+      ctx.lineWidth = 5.8;
+      ctx.beginPath();
+      ctx.moveTo(elbowX, elbowY);
+      ctx.lineTo(handX, handY);
+      ctx.stroke();
+
+      // MX Riding Glove
+      ctx.fillStyle = '#18181b';
+      ctx.beginPath();
+      ctx.arc(handX, handY, 3.6, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // ============================================================================
+    // ON-FOOT WALKING / TUMBLING RIDER RENDERER (Walk back to bike after loop-out)
+    // ============================================================================
+    function drawWalkingRider(x, y, scale, walker, outfit) {
+      const pal = getOutfitColors(outfit);
+      const { facing, walkCycle, isMoving, tumbleTimer, yOffset } = walker;
+
+      ctx.save();
+      ctx.translate(x, y - yOffset * 44);
+      ctx.scale(scale, scale);
+
+      // Ground shadow
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.34)';
+      ctx.beginPath();
+      ctx.ellipse(0, 16 + yOffset * 44, 18, 5, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // If still in brief tumble/get-up animation right after falling off bike
+      if (tumbleTimer > 0.25) {
+        ctx.translate(0, 8);
+        ctx.rotate(-0.95);
+      } else if (tumbleTimer > 0) {
+        // Getting up onto feet
+        ctx.translate(0, tumbleTimer * 24);
+        ctx.rotate(-tumbleTimer * 2.2);
+      }
+
+      ctx.scale(facing, 1);
+
+      const stride = isMoving ? Math.sin(walkCycle) * 0.62 : 0.08;
+      const bob = isMoving ? Math.abs(Math.cos(walkCycle)) * 2.5 : 0;
+
+      const hipX = 0;
+      const hipY = -24 + bob;
+      const shoulderX = 2;
+      const shoulderY = -54 + bob;
+
+      // Helper to draw a walking leg
+      const drawLeg = (angle, isBack) => {
+        const thighLen = 19;
+        const shinLen = 19;
+        const kneeX = hipX + Math.sin(angle) * thighLen;
+        const kneeY = hipY + Math.cos(angle) * thighLen;
+        const kneeBend = Math.max(0.08, -angle * 0.55 + 0.18);
+        const footX = kneeX + Math.sin(angle - kneeBend) * shinLen;
+        const footY = kneeY + Math.cos(angle - kneeBend) * shinLen;
+
+        ctx.strokeStyle = isBack ? '#38bdf8' : pal.pants;
+        if (outfit !== 'beach') ctx.strokeStyle = pal.pants;
+        ctx.lineWidth = 9.5;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(hipX, hipY);
+        ctx.lineTo(kneeX, kneeY);
+        ctx.stroke();
+
+        ctx.strokeStyle = outfit === 'beach' ? pal.skin : pal.pants;
+        ctx.lineWidth = 6.5;
+        ctx.beginPath();
+        ctx.moveTo(kneeX, kneeY);
+        ctx.lineTo(footX, footY);
+        ctx.stroke();
+
+        ctx.fillStyle = pal.shoe;
+        ctx.beginPath();
+        ctx.roundRect(footX - 4, footY - 3, 13, 6, 2.5);
+        ctx.fill();
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(footX - 4, footY + 1.5, 13, 1.8);
+      };
+
+      // Back Leg & Back Arm
+      drawLeg(-stride, true);
+
+      // Torso
+      ctx.strokeStyle = pal.shirt;
+      ctx.lineWidth = 15;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(hipX, hipY - 2);
+      ctx.lineTo(shoulderX, shoulderY);
+      ctx.stroke();
+
+      // Head with Helmet
+      drawRiderHead(shoulderX + 1, shoulderY - 14, pal, 1);
+
+      // Front Leg
+      drawLeg(stride, false);
+
+      // Front Swinging Arm
+      const armSwing = -stride * 0.85;
+      const elbowX = shoulderX + Math.sin(armSwing) * 13;
+      const elbowY = shoulderY + Math.cos(armSwing) * 13;
+      const handX = elbowX + Math.sin(armSwing + 0.35) * 12;
+      const handY = elbowY + Math.cos(armSwing + 0.35) * 12;
+
+      ctx.strokeStyle = pal.shirt;
       ctx.lineWidth = 7.5;
       ctx.beginPath();
       ctx.moveTo(shoulderX, shoulderY + 1);
-      ctx.lineTo((shoulderX + handX) * 0.5, (shoulderY + handY) * 0.5 + 2);
+      ctx.lineTo(elbowX, elbowY);
       ctx.stroke();
 
-      // Forearm & Hand
-      ctx.strokeStyle = outfit === 'beach' ? '#d99b72' : shirtCol;
+      ctx.strokeStyle = pal.isLongSleeve ? pal.shirt : pal.skin;
       ctx.lineWidth = 5.5;
       ctx.beginPath();
-      ctx.moveTo((shoulderX + handX) * 0.5, (shoulderY + handY) * 0.5 + 2);
+      ctx.moveTo(elbowX, elbowY);
       ctx.lineTo(handX, handY);
       ctx.stroke();
+
+      ctx.fillStyle = '#18181b';
+      ctx.beginPath();
+      ctx.arc(handX, handY, 3.4, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.restore();
     }
 
     function drawParticles() {
@@ -1876,14 +2394,13 @@
     }
 
     // ============================================================================
-    // MAIN ANIMATION LOOP
+    // MAIN ANIMATION LOOP (With Close-Up Camera Zoom & On-Foot Walk-Back)
     // ============================================================================
     let lastTime = performance.now();
 
     function gameLoop(now) {
       const rawDt = (now - lastTime) / 1000;
       lastTime = now;
-      // Clamp dt for rock-solid physics stability across tab switches
       const dt = Math.min(rawDt, 0.05);
 
       updatePhysics(dt);
@@ -1896,17 +2413,22 @@
         ctx.translate(sx, sy);
       }
 
+      const roadCenterY = getRoadCenterY();
+      const playerAnchorX = width * 0.38;
+
+      // Apply Close-Up Camera Zoom focused on the road & player action
+      const zoom = state.cameraZoom;
+      ctx.translate(playerAnchorX, roadCenterY);
+      ctx.scale(zoom, zoom);
+      ctx.translate(-playerAnchorX, -roadCenterY);
+
       drawEnvironment();
 
-      const roadCenterY = getRoadCenterY();
-      const playerX = width * 0.46;
-
-      // Sort AI riders & player by vertical lane depth (painter's algorithm)
+      // Sort AI riders, player bike, and on-foot walker by vertical lane depth
       const renderList = aiRiders.map((ai) => ({
-        isPlayer: false,
         y: roadCenterY + ai.laneY,
         draw: () => drawEMotoAndRider({
-          x: playerX + ai.relX,
+          x: playerAnchorX + ai.relX,
           y: roadCenterY + ai.laneY,
           scale: ai.laneY < 0 ? 0.94 : 1.02,
           pitchDeg: ai.pitchDeg,
@@ -1921,32 +2443,90 @@
           stuntBlend: 0,
           leanInput: 0,
           gamertag: ai.name,
-          isPlayer: false
+          isPlayer: false,
+          withoutRider: false,
+          layFlatBlend: 0
         })
       }));
 
-      renderList.push({
-        isPlayer: true,
-        y: roadCenterY + 4,
-        draw: () => drawEMotoAndRider({
-          x: playerX,
+      if (state.onFoot) {
+        // 1. Downed e-moto lying on the street ahead of the fallen rider
+        const downedBikeScreenX = playerAnchorX + (state.bike.downedWorldX - state.worldX) * 44;
+        renderList.push({
+          y: roadCenterY + 3,
+          draw: () => {
+            drawEMotoAndRider({
+              x: downedBikeScreenX,
+              y: roadCenterY + 3,
+              scale: 1.05,
+              pitchDeg: state.bike.pitchDeg,
+              rearWheelRot: state.bike.rearWheelRot,
+              frontWheelRot: state.bike.frontWheelRot,
+              frontForkComp: 0,
+              rearShockComp: 0,
+              bikeColor: state.bikeColor,
+              forkColor: state.forkColor,
+              outfit: state.outfit,
+              activeStunt: 'none',
+              stuntBlend: 0,
+              leanInput: 0,
+              gamertag: null,
+              isPlayer: true,
+              withoutRider: true,
+              layFlatBlend: state.bike.layFlatBlend
+            });
+
+            // Floating pickup indicator arrow above downed bike
+            const pulse = Math.sin(performance.now() * 0.008) * 4;
+            ctx.save();
+            ctx.translate(downedBikeScreenX + 42, roadCenterY - 52 + pulse);
+            ctx.fillStyle = '#f97316';
+            ctx.beginPath();
+            ctx.moveTo(0, 8);
+            ctx.lineTo(-7, -2);
+            ctx.lineTo(7, -2);
+            ctx.closePath();
+            ctx.fill();
+            ctx.font = '800 9px Inter, sans-serif';
+            ctx.fillStyle = '#ffffff';
+            ctx.textAlign = 'center';
+            ctx.fillText('YOUR BIKE', 0, -6);
+            ctx.restore();
+          }
+        });
+
+        // 2. Player walking on foot back toward their downed bike
+        const walkerScreenX = playerAnchorX + (state.walker.worldX - state.worldX) * 44;
+        renderList.push({
+          y: roadCenterY + 6,
+          draw: () => drawWalkingRider(walkerScreenX, roadCenterY + 6, 1.05, state.walker, state.outfit)
+        });
+      } else {
+        // Normal riding state: Player mounted on e-moto
+        renderList.push({
           y: roadCenterY + 4,
-          scale: 1.05,
-          pitchDeg: state.bike.pitchDeg,
-          rearWheelRot: state.bike.rearWheelRot,
-          frontWheelRot: state.bike.frontWheelRot,
-          frontForkComp: state.bike.frontForkComp,
-          rearShockComp: state.bike.rearShockComp,
-          bikeColor: state.bikeColor,
-          forkColor: state.forkColor,
-          outfit: state.outfit,
-          activeStunt: state.bike.activeStunt,
-          stuntBlend: state.bike.stuntBlend,
-          leanInput: state.bike.leanInput,
-          gamertag: null,
-          isPlayer: true
-        })
-      });
+          draw: () => drawEMotoAndRider({
+            x: playerAnchorX,
+            y: roadCenterY + 4,
+            scale: 1.05,
+            pitchDeg: state.bike.pitchDeg,
+            rearWheelRot: state.bike.rearWheelRot,
+            frontWheelRot: state.bike.frontWheelRot,
+            frontForkComp: state.bike.frontForkComp,
+            rearShockComp: state.bike.rearShockComp,
+            bikeColor: state.bikeColor,
+            forkColor: state.forkColor,
+            outfit: state.outfit,
+            activeStunt: state.bike.activeStunt,
+            stuntBlend: state.bike.stuntBlend,
+            leanInput: state.bike.leanInput,
+            gamertag: null,
+            isPlayer: true,
+            withoutRider: false,
+            layFlatBlend: 0
+          })
+        });
+      }
 
       renderList.sort((a, b) => a.y - b.y);
       renderList.forEach((item) => item.draw());
