@@ -15,7 +15,7 @@
       touch-action: none;
     }
     html, body {
-      margin: 0;
+      margin: 0;i
       padding: 0;
       width: 100%;
       height: 100%;
@@ -449,6 +449,122 @@
             </button>
           </div>
         </div>
+
+        <!-- 6. Rider Outfit & Helmet -->
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-white/70 mb-2">Rider Fit &amp; Helmet</label>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2" id="outfitPicker">
+            <button data-outfit="beach" class="outfit-opt py-2.5 px-2 rounded-xl border-2 border-white bg-white/15 font-bold text-center text-[11px]">White Tee + Jorts</button>
+            <button data-outfit="hoodie" class="outfit-opt py-2.5 px-2 rounded-xl border border-white/20 bg-white/5 font-bold text-center text-[11px]">Stealth Hoodie</button>
+            <button data-outfit="jersey" class="outfit-opt py-2.5 px-2 rounded-xl border border-white/20 bg-white/5 font-bold text-center text-[11px]">Red MX Jersey</button>
+            <button data-outfit="tech" class="outfit-opt py-2.5 px-2 rounded-xl border border-white/20 bg-white/5 font-bold text-center text-[11px]">White MX Kit</button>
+          </div>
+        </div>
+      </div>
+
+      <button id="btnSaveGarage" class="mt-6 w-full py-3 rounded-2xl bg-gradient-to-r from-orange-500 to-amber-500 text-gray-950 font-black text-xs sm:text-sm uppercase tracking-wider shadow-lg">
+        Done &amp; Save Build
+      </button>
+    </div>
+  </div>
+
+  <!-- SETTINGS MODAL -->
+  <div id="settingsOverlay" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="glass-panel max-w-md w-full rounded-3xl p-6 shadow-2xl border border-white/15">
+      <div class="flex items-center justify-between mb-4">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-black tracking-tight">SETTINGS</h2>
+          <p class="text-xs text-white/65">Audio, Camera &amp; Ride-Out Preferences</p>
+        </div>
+        <button id="btnCloseSettings" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white font-bold">✕</button>
+      </div>
+
+      <div class="space-y-3 text-xs sm:text-sm">
+        <!-- Audio Toggle -->
+        <div class="flex items-center justify-between bg-white/5 px-4 py-3 rounded-2xl border border-white/10">
+          <div>
+            <div class="font-bold text-white">Motor &amp; Tire Sound Effects</div>
+            <div class="text-[11px] text-white/60">Smooth brushless hub hum &amp; asphalt roll</div>
+          </div>
+          <button id="btnSettingAudio" class="px-3.5 py-1.5 rounded-xl bg-emerald-500 text-gray-950 font-black text-xs uppercase">ON</button>
+        </div>
+
+        <!-- On-Screen Touch Pedals -->
+        <div class="flex items-center justify-between bg-white/5 px-4 py-3 rounded-2xl border border-white/10">
+          <div>
+            <div class="font-bold text-white">On-Screen Throttle &amp; Brake Pedals</div>
+            <div class="text-[11px] text-white/60">Show bottom-right touch buttons</div>
+          </div>
+          <button id="btnSettingTouch" class="px-3.5 py-1.5 rounded-xl bg-emerald-500 text-gray-950 font-black text-xs uppercase">SHOWN</button>
+        </div>
+
+        <!-- AI Ride-Out Crew -->
+        <div class="flex items-center justify-between bg-white/5 px-4 py-3 rounded-2xl border border-white/10">
+          <div>
+            <div class="font-bold text-white">Beach Blvd Crew Traffic</div>
+            <div class="text-[11px] text-white/60">Other riders wheelieing beside you</div>
+          </div>
+          <button id="btnSettingCrew" class="px-3.5 py-1.5 rounded-xl bg-emerald-500 text-gray-950 font-black text-xs uppercase">ON</button>
+        </div>
+
+        <!-- Camera Zoom Preset -->
+        <div class="bg-white/5 px-4 py-3 rounded-2xl border border-white/10">
+          <div class="flex items-center justify-between mb-2">
+            <span class="font-bold text-white">Camera Zoom Distance</span>
+            <span id="settingZoomLabel" class="text-xs font-extrabold text-amber-300">Close (1.8x)</span>
+          </div>
+          <div class="grid grid-cols-3 gap-2">
+            <button data-zoom="2.05" class="zoom-opt py-1.5 rounded-xl border border-white/20 bg-white/5 font-bold text-xs">Tight (2.0x)</button>
+            <button data-zoom="1.84" class="zoom-opt py-1.5 rounded-xl border-2 border-white bg-white/15 font-bold text-xs">Close (1.8x)</button>
+            <button data-zoom="1.52" class="zoom-opt py-1.5 rounded-xl border border-white/20 bg-white/5 font-bold text-xs">Wide (1.5x)</button>
+          </div>
+        </div>
+      </div>
+
+      <button id="btnSaveSettings" class="mt-6 w-full py-3 rounded-2xl bg-white text-gray-950 font-black text-xs sm:text-sm uppercase tracking-wider hover:bg-gray-200 transition">
+        Apply Settings
+      </button>
+    </div>
+  </div>
+
+  <script>
+    // ============================================================================
+    // CANVAS SETUP & RESPONSIVE RESIZING
+    // ============================================================================
+    const canvas = document.getElementById('gameCanvas');
+    const ctx = canvas.getContext('2d');
+
+    let width = window.innerWidth;
+    let height = window.innerHeight;
+    let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    function resizeCanvas() {
+      width = window.innerWidth;
+      height = window.innerHeight;
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    // ============================================================================
+    // PROCEDURAL WEB AUDIO ENGINE (Smooth Brushless E-Moto Hum & Tire Roll)
+    // ============================================================================
+    class EMotoAudio {
+      constructor() {
+        this.ctx = null;
+        this.enabled = true;
+        this.initialized = false;
+      }
+
+      init() {
+        if (this.initialized) return;
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          this.ctx = new AudioCtx();
+
           // 1. Smooth Brushless E-Moto Belt/Gearbox Hum (Warm sine/triangle harmonics, low-pass filtered so it never pierces)
           this.motorOsc1 = this.ctx.createOscillator();
           this.motorOsc2 = this.ctx.createOscillator();
@@ -548,7 +664,7 @@
         }
 
         const t = this.ctx.currentTime;
-        // Deep, smooth brushless hub/belt purr (65 Hz to 235 Hz — zero high-pitched siren whine)
+        // Deep, smooth brushless hub/belt purr (68 Hz to 235 Hz — zero high-pitched siren whine)
         const baseFreq = 68 + speedMph * 2.1 + throttleInput * 28;
         this.motorOsc1.frequency.setTargetAtTime(baseFreq, t, 0.04);
         this.motorOsc2.frequency.setTargetAtTime(baseFreq * 1.5, t, 0.04);
@@ -569,132 +685,6 @@
 
         // Fender scrape grit
         this.scrapeGain.gain.setTargetAtTime(isScraping ? 0.075 : 0, t, 0.03);
-      }
-
-      init() {
-        if (this.initialized) return;
-        try {
-          const AudioCtx = window.AudioContext || window.webkitAudioContext;
-          this.ctx = new AudioCtx();
-
-          // 1. Brushless Electric Motor Harmonic Whine (Gearbox + Inverter PWM carrier)
-          this.motorOsc1 = this.ctx.createOscillator();
-          this.motorOsc2 = this.ctx.createOscillator();
-          this.motorGain = this.ctx.createGain();
-          const motorFilter = this.ctx.createBiquadFilter();
-
-          this.motorOsc1.type = 'sawtooth';
-          this.motorOsc2.type = 'triangle';
-          motorFilter.type = 'bandpass';
-          motorFilter.frequency.value = 950;
-          motorFilter.Q.value = 2.4;
-
-          this.motorGain.gain.value = 0.0;
-          this.motorOsc1.connect(motorFilter);
-          this.motorOsc2.connect(motorFilter);
-          motorFilter.connect(this.motorGain);
-          this.motorGain.connect(this.ctx.destination);
-
-          this.motorOsc1.start();
-          this.motorOsc2.start();
-
-          // 2. Tire-on-Asphalt Rolling Hum (Filtered Pink/White Noise)
-          const bufferSize = this.ctx.sampleRate * 2;
-          const noiseBuffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
-          const output = noiseBuffer.getChannelData(0);
-          let b0 = 0, b1 = 0, b2 = 0;
-          for (let i = 0; i < bufferSize; i++) {
-            const white = Math.random() * 2 - 1;
-            b0 = 0.99765 * b0 + white * 0.0990460;
-            b1 = 0.96300 * b1 + white * 0.2965164;
-            b2 = 0.57000 * b2 + white * 1.0526913;
-            output[i] = (b0 + b1 + b2 + white * 0.1848) * 0.15;
-          }
-
-          const whiteNoise = this.ctx.createBufferSource();
-          whiteNoise.buffer = noiseBuffer;
-          whiteNoise.loop = true;
-
-          this.roadFilter = this.ctx.createBiquadFilter();
-          this.roadFilter.type = 'lowpass';
-          this.roadFilter.frequency.value = 180;
-
-          this.roadGain = this.ctx.createGain();
-          this.roadGain.gain.value = 0.0;
-
-          whiteNoise.connect(this.roadFilter);
-          this.roadFilter.connect(this.roadGain);
-          this.roadGain.connect(this.ctx.destination);
-          whiteNoise.start();
-
-          // 3. Rear Disc Brake Bite / Rotor Hum
-          this.brakeOsc = this.ctx.createOscillator();
-          this.brakeGain = this.ctx.createGain();
-          this.brakeOsc.type = 'sine';
-          this.brakeOsc.frequency.value = 540;
-          this.brakeGain.gain.value = 0.0;
-          this.brakeOsc.connect(this.brakeGain);
-          this.brakeGain.connect(this.ctx.destination);
-          this.brakeOsc.start();
-
-          // 4. Rear Fender Scrape Noise
-          const scrapeNoise = this.ctx.createBufferSource();
-          scrapeNoise.buffer = noiseBuffer;
-          scrapeNoise.loop = true;
-          const scrapeFilter = this.ctx.createBiquadFilter();
-          scrapeFilter.type = 'highpass';
-          scrapeFilter.frequency.value = 1800;
-          this.scrapeGain = this.ctx.createGain();
-          this.scrapeGain.gain.value = 0.0;
-          scrapeNoise.connect(scrapeFilter);
-          scrapeFilter.connect(this.scrapeGain);
-          this.scrapeGain.connect(this.ctx.destination);
-          scrapeNoise.start();
-
-          this.initialized = true;
-        } catch (e) {
-          console.warn('Web Audio unavailable:', e);
-        }
-      }
-
-      resume() {
-        if (!this.initialized) this.init();
-        if (this.ctx && this.ctx.state === 'suspended') {
-          this.ctx.resume();
-        }
-      }
-
-      update(speedMph, throttleInput, brakeInput, isScraping, isPaused, isCrashed) {
-        if (!this.initialized || !this.ctx) return;
-        if (!this.enabled || isPaused || isCrashed) {
-          this.motorGain.gain.setTargetAtTime(0, this.ctx.currentTime, 0.05);
-          this.roadGain.gain.setTargetAtTime(0, this.ctx.currentTime, 0.05);
-          this.brakeGain.gain.setTargetAtTime(0, this.ctx.currentTime, 0.05);
-          this.scrapeGain.gain.setTargetAtTime(0, this.ctx.currentTime, 0.05);
-          return;
-        }
-
-        const t = this.ctx.currentTime;
-        // Electric motor frequency scales smoothly with wheel RPM + load surge
-        const baseFreq = 110 + speedMph * 14.5 + throttleInput * 95;
-        this.motorOsc1.frequency.setTargetAtTime(baseFreq, t, 0.03);
-        this.motorOsc2.frequency.setTargetAtTime(baseFreq * 2.01, t, 0.03);
-
-        const targetMotorVol = Math.min(0.09, (throttleInput * 0.065) + (speedMph / 65) * 0.025);
-        this.motorGain.gain.setTargetAtTime(targetMotorVol, t, 0.04);
-
-        // Tire road hum
-        const targetRoadVol = Math.min(0.14, (speedMph / 60) * 0.12);
-        this.roadFilter.frequency.setTargetAtTime(140 + speedMph * 8, t, 0.05);
-        this.roadGain.gain.setTargetAtTime(targetRoadVol, t, 0.05);
-
-        // Brake bite
-        const targetBrakeVol = (brakeInput > 0.1 && speedMph > 2) ? 0.035 * brakeInput : 0;
-        this.brakeOsc.frequency.setTargetAtTime(420 + speedMph * 6, t, 0.03);
-        this.brakeGain.gain.setTargetAtTime(targetBrakeVol, t, 0.03);
-
-        // Fender scrape hiss
-        this.scrapeGain.gain.setTargetAtTime(isScraping ? 0.14 : 0, t, 0.02);
       }
 
       playThud(intensity = 0.5) {
@@ -1072,6 +1062,17 @@
       document.getElementById('iconAudioOn').classList.toggle('hidden', !audio.enabled);
       document.getElementById('iconAudioOff').classList.toggle('hidden', audio.enabled);
     });
+
+    // Power mode cycle button & Stunt action buttons
+    document.getElementById('btnPowerMode').addEventListener('click', () => {
+      audio.resume();
+      state.powerModeIdx = (state.powerModeIdx + 1) % POWER_MODES.length;
+      updatePowerModeUI();
+      showBanner(`TUNE: ${POWER_MODES[state.powerModeIdx].name}`, 'Power curve updated', 'text-amber-300');
+    });
+    document.getElementById('btnStunt1').addEventListener('click', () => setStunt('nohander'));
+    document.getElementById('btnStunt2').addEventListener('click', () => setStunt('seatstand'));
+    document.getElementById('btnStunt3').addEventListener('click', () => setStunt('onehander'));
 
     // Pause / Resume / Garage Modal Controls
     const pauseOverlay = document.getElementById('pauseOverlay');
