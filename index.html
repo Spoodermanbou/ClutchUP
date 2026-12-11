@@ -1,200 +1,286 @@
-<!-- ... existing code ... -->
-  <!-- DETAILED BIKE & RIDER CUSTOMIZATION GARAGE MODAL (Showroom Stage Left + Dark Sidebar Right) -->
-  <div id="garageOverlay" class="hidden fixed inset-0 z-50 bg-[#121212] flex flex-col md:flex-row overflow-hidden">
-    
-    <!-- LEFT SHOWROOM STAGE (Spotlight, Model Title & Subtitle, Reflective Floor, Live E-Moto Preview) -->
-    <div class="relative flex-1 h-1/2 md:h-full bg-[#141416] flex flex-col justify-between p-6 sm:p-10 overflow-hidden select-none">
-      <!-- Overhead Spotlight Cone -->
-      <div class="pointer-events-none absolute inset-0 flex justify-center">
-        <div class="w-[520px] h-full bg-gradient-to-b from-white/[0.08] via-white/[0.03] to-transparent" style="clip-path: polygon(34% 0%, 66% 0%, 96% 100%, 4% 100%);"></div>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ClutchUP</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2318181b'/%3E%3Ccircle cx='16' cy='46' r='9' fill='none' stroke='%23f97316' stroke-width='4'/%3E%3Ccircle cx='16' cy='46' r='2.5' fill='%23ffffff'/%3E%3Ccircle cx='49' cy='25' r='9' fill='none' stroke='%23f97316' stroke-width='4'/%3E%3Ccircle cx='49' cy='25' r='2.5' fill='%23ffffff'/%3E%3Cpath d='M16 46 L28 36 L38 22 L49 25 M28 36 L22 25 L34 21 L41 14' fill='none' stroke='%23ffffff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M12 33 L25 32 L36 19 L44 17' fill='none' stroke='%23ef4444' stroke-width='4.5' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #1c1917;
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+    .hud-shadow {
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.55);
+    }
+    .silver-rocker {
+      background: linear-gradient(180deg, #f3f4f6 0%, #d1d5db 48%, #9ca3af 52%, #e5e7eb 100%);
+      box-shadow: inset 0 2px 4px rgba(255,255,255,0.9), inset 0 -3px 6px rgba(0,0,0,0.4), 0 6px 14px rgba(0,0,0,0.45);
+    }
+    .glass-panel {
+      background: rgba(18, 22, 29, 0.78);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    /* Custom scrollbar for garage modal if small screen */
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.2); border-radius: 9999px; }
+  </style>
+</head>
+<body class="relative w-full h-full overflow-hidden text-white">
+
+  <!-- Main Game Canvas -->
+  <canvas id="gameCanvas"></canvas>
+
+  <!-- MAIN MENU OVERLAY (Left-Aligned Title & 3 Main Buttons + Live Wheelie Scene on Right) -->
+  <div id="mainMenuOverlay" class="fixed inset-0 z-40 flex items-center pointer-events-none">
+    <!-- Subtle dark gradient on left for crisp typography while keeping right wheelie scene vibrant -->
+    <div class="absolute inset-0 bg-gradient-to-r from-black/80 via-black/45 to-transparent"></div>
+
+    <div class="relative z-10 w-full max-w-xl px-7 sm:px-14 flex flex-col items-start pointer-events-auto">
+      <!-- Ride-out Location Badge -->
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-500/20 border border-orange-400/40 text-orange-300 text-xs font-extrabold uppercase tracking-widest mb-3 backdrop-blur-md">
+        <span class="w-2 h-2 rounded-full bg-orange-400 animate-pulse"></span>
+        Beach Blvd Ride-Out • Live
       </div>
 
-      <!-- Top-Left Active Bike Title & Tagline + Back Button -->
-      <div class="relative z-10 flex items-start justify-between">
-        <div>
-          <h2 id="garageStageTitle" class="text-3xl sm:text-5xl font-black italic uppercase tracking-tight text-white drop-shadow-[0_4px_16px_rgba(0,0,0,0.85)]">
-            STARK VARG EX
-          </h2>
-          <p id="garageStageSub" class="text-xs sm:text-sm font-semibold text-white/60 mt-1">
-            80 HP • Hardest, fastest electric MX
-          </p>
-        </div>
+      <!-- Big Hero Title -->
+      <h1 class="text-5xl sm:text-7xl font-black italic tracking-tighter leading-none text-white drop-shadow-[0_6px_24px_rgba(0,0,0,0.85)]">
+        CLUTCH<span class="text-transparent bg-clip-text bg-gradient-to-r from-orange-400 via-amber-400 to-yellow-300">UP</span>
+      </h1>
+      <p class="mt-2.5 text-xs sm:text-sm font-semibold text-white/80 max-w-md hud-shadow">
+        Master realistic electric motor torque, hit the 12 o'clock balance point, and throw stunts down Beach Boulevard.
+      </p>
 
-        <button id="btnCloseGarage" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-extrabold uppercase tracking-wider text-white transition active:scale-95">
-          ← Back
+      <!-- 3 Main Menu Buttons -->
+      <div class="mt-7 w-full max-w-xs flex flex-col gap-3">
+        <button id="btnMenuPlay" class="group w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-orange-500 via-amber-500 to-yellow-400 hover:brightness-110 text-gray-950 font-black text-base sm:text-lg uppercase tracking-wider shadow-[0_10px_28px_rgba(249,115,22,0.45)] flex items-center justify-between transition active:scale-95">
+          <span>Play</span>
+          <svg class="w-5 h-5 transform group-hover:translate-x-1 transition" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 5l7 7-7 7"/>
+          </svg>
+        </button>
+
+        <button id="btnMenuGarage" class="group w-full py-3.5 px-6 rounded-2xl glass-panel hover:bg-white/15 text-white font-extrabold text-sm sm:text-base uppercase tracking-wider shadow-xl flex items-center justify-between transition active:scale-95">
+          <span class="flex items-center gap-2.5">
+            <svg class="w-5 h-5 text-amber-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+            <span>Garage</span>
+          </span>
+          <span class="text-xs font-bold text-amber-300/90">Customize →</span>
+        </button>
+
+        <button id="btnMenuSettings" class="group w-full py-3.5 px-6 rounded-2xl glass-panel hover:bg-white/15 text-white font-extrabold text-sm sm:text-base uppercase tracking-wider shadow-xl flex items-center justify-between transition active:scale-95">
+          <span class="flex items-center gap-2.5">
+            <svg class="w-5 h-5 text-sky-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/>
+            </svg>
+            <span>Settings</span>
+          </span>
+          <span class="text-xs font-bold text-white/60">Physics &amp; Controls →</span>
         </button>
       </div>
 
-      <!-- Center Showroom Canvas for Live E-Moto Preview -->
-      <canvas id="garagePreviewCanvas" class="relative z-10 w-full h-full pointer-events-none"></canvas>
+      <!-- Quick Best Record Footer -->
+      <div class="mt-6 flex items-center gap-4 text-xs font-bold text-white/75 hud-shadow">
+        <div>Best Wheelie: <span id="menuBestDist" class="text-amber-300 font-black">0 ft</span></div>
+        <span>•</span>
+        <div>[W/↑] Gas • [Space] Wheelie • [S/↓] Brake</div>
+      </div>
+    </div>
+  </div>
 
-      <!-- Subtle Showroom Floor Horizon Line -->
-      <div class="pointer-events-none absolute bottom-[18%] inset-x-0 h-px bg-gradient-to-r from-transparent via-white/15 to-transparent"></div>
-      <div class="pointer-events-none absolute bottom-0 inset-x-0 h-[18%] bg-gradient-to-b from-black/40 to-black/80"></div>
+  <!-- GAMEPLAY HUD WRAPPER (Hidden on Main Menu until Play is clicked) -->
+  <div id="gameplayHud" class="hidden">
+
+  <!-- TOP-LEFT HUD: Score, Flow Multiplier, Ride-out Feed -->
+  <div class="pointer-events-none fixed top-4 left-5 z-20 flex flex-col items-start">
+    <div id="hudScore" class="text-4xl sm:text-5xl font-black tracking-tight leading-none hud-shadow">0</div>
+    
+    <!-- Flow Multiplier & Progress Bar -->
+    <div class="flex items-center gap-2.5 mt-1.5">
+      <span id="hudFlowMult" class="text-sm sm:text-base font-extrabold text-orange-400 hud-shadow">x1</span>
+      <div class="w-28 sm:w-36 h-1.5 bg-black/35 rounded-full overflow-hidden backdrop-blur-sm border border-white/10">
+        <div id="hudFlowBar" class="h-full bg-gradient-to-r from-orange-500 to-amber-300 rounded-full transition-all duration-75" style="width: 0%;"></div>
+      </div>
+      <span class="text-xs font-semibold text-white/80 hud-shadow">Flow</span>
     </div>
 
-    <!-- RIGHT GARAGE SIDEBAR (Builds Slots, Tabs: Bikes | Mods | Paint | Rider, Bottom Action Bar) -->
-    <div class="w-full md:w-[390px] lg:w-[420px] h-1/2 md:h-full bg-[#0d0d0f] border-t md:border-t-0 md:border-l border-white/10 flex flex-col justify-between">
-      
-      <!-- Top Header & Build Slots (1, 2, 3, Save, Load) -->
-      <div class="p-5 pb-3 border-b border-white/10">
-        <div class="flex items-center justify-between">
-          <div class="flex items-baseline gap-2.5">
-            <h3 class="text-xl sm:text-2xl font-black tracking-tight text-white uppercase">GARAGE</h3>
-            <span class="text-xs font-extrabold text-emerald-400 tracking-tight">UNLOCKED</span>
-          </div>
-          <span id="garageActivePowerBadge" class="px-2.5 py-0.5 rounded-md bg-red-500/20 border border-red-500/40 text-red-400 text-[11px] font-extrabold">
-            80 HP
-          </span>
-        </div>
+    <!-- Live Ride-Out Status Feed -->
+    <div class="mt-2.5 flex flex-col gap-0.5 text-xs sm:text-sm font-bold leading-snug hud-shadow">
+      <div class="text-white/95">Joined a ride out: <span id="hudRiderCount">12</span> riders</div>
+      <div class="text-white/90">Beach Boulevard</div>
+      <div id="hudTrickStatus" class="text-amber-300 font-extrabold transition-opacity duration-150">Ready to wheelie</div>
+    </div>
+  </div>
 
-        <!-- Build Presets Row -->
-        <div class="mt-3.5 flex items-center gap-1.5 text-[11px]">
-          <span class="text-white/50 font-semibold mr-1">Builds</span>
-          <button data-slot="0" class="build-slot-btn flex-1 py-1.5 px-2 rounded-lg border border-red-500 bg-red-500/10 text-white font-bold truncate">
-            1 • Varg
-          </button>
-          <button data-slot="1" class="build-slot-btn flex-1 py-1.5 px-2 rounded-lg border border-white/15 bg-white/5 text-white/60 font-semibold truncate">
-            2 empty
-          </button>
-          <button data-slot="2" class="build-slot-btn flex-1 py-1.5 px-2 rounded-lg border border-white/15 bg-white/5 text-white/60 font-semibold truncate">
-            3 empty
-          </button>
-          <button id="btnSlotSave" class="py-1.5 px-2.5 rounded-lg bg-white/10 hover:bg-white/20 text-white font-bold transition">
-            Save
-          </button>
-          <button id="btnSlotLoad" class="py-1.5 px-2.5 rounded-lg bg-white/10 hover:bg-white/20 text-white font-bold transition">
-            Load
-          </button>
-        </div>
-
-        <!-- Category Tabs: Bikes | Mods | Paint | Rider -->
-        <div class="mt-4 flex items-center gap-5 text-xs sm:text-sm font-bold border-b border-white/10 -mb-3">
-          <button data-tab="bikes" class="garage-tab pb-2.5 border-b-2 border-red-500 text-white transition">Bikes</button>
-          <button data-tab="mods" class="garage-tab pb-2.5 border-b-2 border-transparent text-white/50 hover:text-white transition">Mods</button>
-          <button data-tab="paint" class="garage-tab pb-2.5 border-b-2 border-transparent text-white/50 hover:text-white transition">Paint</button>
-          <button data-tab="rider" class="garage-tab pb-2.5 border-b-2 border-transparent text-white/50 hover:text-white transition">Rider</button>
-        </div>
+  <!-- TOP-CENTER HUD: Semicircular Wheelie Angle Gauge -->
+  <div class="pointer-events-none fixed top-3 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center">
+    <div class="relative w-36 h-20 sm:w-44 sm:h-24 flex items-end justify-center">
+      <svg viewBox="0 0 180 96" class="w-full h-full overflow-visible drop-shadow-lg">
+        <!-- Dark semicircular dial background -->
+        <path d="M 12 88 A 78 78 0 0 1 168 88 L 138 88 A 48 48 0 0 0 42 88 Z" fill="rgba(20, 23, 28, 0.84)" stroke="rgba(255,255,255,0.16)" stroke-width="1.5"/>
+        <!-- Sweet spot / Balance Zone Arc (55° to 76°) -->
+        <path id="gaugeBalanceArc" d="M 118 24 A 66 66 0 0 1 146 52" fill="none" stroke="#f59e0b" stroke-width="8" stroke-linecap="butt" opacity="0.85"/>
+        <!-- Danger / Loop-Out Zone Arc (78° to 90°) -->
+        <path d="M 148 55 A 66 66 0 0 1 156 86" fill="none" stroke="#ef4444" stroke-width="10" stroke-linecap="butt"/>
+        <!-- Tick marks around arc -->
+        <g stroke="rgba(255,255,255,0.45)" stroke-width="1.5">
+          <line x1="18" y1="86" x2="26" y2="86" />
+          <line x1="28" y1="48" x2="35" y2="52" />
+          <line x1="54" y1="22" x2="58" y2="29" />
+          <line x1="90" y1="12" x2="90" y2="20" />
+          <line x1="126" y1="22" x2="122" y2="29" />
+          <line x1="152" y1="48" x2="145" y2="52" />
+        </g>
+        <!-- Top center white indicator notch -->
+        <path d="M 79 14 L 101 14 L 98 22 L 82 22 Z" fill="#ffffff"/>
+        <!-- Bottom baseline -->
+        <line x1="10" y1="88" x2="170" y2="88" stroke="rgba(255,255,255,0.25)" stroke-width="1.5"/>
+        <!-- Dynamic Angle Needle / Pip -->
+        <g id="gaugeNeedle" transform="rotate(-90 90 88)">
+          <line x1="90" y1="88" x2="90" y2="16" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="90" cy="88" r="5" fill="#ef4444" stroke="#ffffff" stroke-width="1.5"/>
+        </g>
+      </svg>
+      <!-- Center Pitch Angle Readout -->
+      <div class="absolute bottom-2.5 inset-x-0 text-center">
+        <span id="hudAngle" class="text-base sm:text-lg font-extrabold tracking-tight text-white">0°</span>
       </div>
+    </div>
+  </div>
 
-      <!-- Scrollable Tab Content Area -->
-      <div class="flex-1 overflow-y-auto p-5 space-y-4">
-        
-        <!-- TAB 1: BIKES (Our E-Motos Only) -->
-        <div id="tabPanelBikes" class="space-y-2.5">
-          <div class="text-[10px] font-extrabold uppercase tracking-widest text-white/40 mb-1">ELECTRIC MOTOCROSS &amp; E-MOTOS</div>
+  <!-- TOP-RIGHT HUD: Distance, Best Record, Garage & Pause Buttons -->
+  <div class="fixed top-4 right-5 z-20 flex items-start gap-3">
+    <div class="pointer-events-none flex flex-col items-end">
+      <div class="flex items-baseline gap-1 hud-shadow">
+        <span id="hudDist" class="text-3xl sm:text-4xl font-black tracking-tight leading-none">0</span>
+        <span class="text-xs sm:text-sm font-bold text-white/85">ft</span>
+      </div>
+      <div class="text-[11px] sm:text-xs font-semibold text-white/80 mt-1 hud-shadow">
+        Best <span id="hudBest">0</span> ft
+      </div>
+    </div>
 
-          <button data-bike-id="varg" class="bike-select-card w-full text-left p-3.5 rounded-xl border border-red-500 bg-white/[0.06] flex items-center justify-between transition">
-            <div>
-              <div class="font-extrabold text-sm text-white">Stark Varg EX</div>
-              <div class="text-[11px] text-white/55">Hardest, fastest • Custom Cutout</div>
-            </div>
-            <div class="text-right">
-              <div class="text-xs font-extrabold text-white">68 mph</div>
-              <div class="text-[10px] font-bold text-red-400">80 HP</div>
-            </div>
-          </button>
+    <!-- Action Buttons (Sound, Garage/Tune, Pause) -->
+    <div class="flex items-center gap-2">
+      <button id="btnAudio" title="Toggle Motor Audio" class="w-9 h-9 rounded-full bg-black/45 hover:bg-black/65 border border-white/15 flex items-center justify-center transition active:scale-95 shadow-md">
+        <svg id="iconAudioOn" class="w-4 h-4 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14"/>
+        </svg>
+        <svg id="iconAudioOff" class="w-4 h-4 text-red-400 hidden" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM23 9l-6 6M17 9l6 6"/>
+        </svg>
+      </button>
 
-          <button data-bike-id="lightbee" class="bike-select-card w-full text-left p-3.5 rounded-xl border border-white/10 bg-white/[0.02] hover:bg-white/[0.05] flex items-center justify-between transition">
-            <div>
-              <div class="font-extrabold text-sm text-white">Sur-Ron Light Bee X</div>
-              <div class="text-[11px] text-white/55">The one everybody learns on</div>
-            </div>
-            <div class="text-right">
-              <div class="text-xs font-extrabold text-white">48 mph</div>
-              <div class="text-[10px] font-bold text-white/50">45 HP</div>
-            </div>
-          </button>
+      <button id="btnGarage" title="Customize Bike & Tune" class="px-3 h-9 rounded-full bg-black/45 hover:bg-black/65 border border-white/15 text-xs font-bold tracking-wide flex items-center gap-1.5 transition active:scale-95 shadow-md">
+        <svg class="w-3.5 h-3.5 text-amber-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+          <circle cx="12" cy="12" r="3"/>
+        </svg>
+        <span class="hidden sm:inline">Tune</span>
+      </button>
 
-          <button data-bike-id="ultrabee" class="bike-select-card w-full text-left p-3.5 rounded-xl border border-white/10 bg-white/[0.02] hover:bg-white/[0.05] flex items-center justify-between transition">
-            <div>
-              <div class="font-extrabold text-sm text-white">Sur-Ron Ultra Bee</div>
-              <div class="text-[11px] text-white/55">Big brother to the Light Bee</div>
-            </div>
-            <div class="text-right">
-              <div class="text-xs font-extrabold text-white">58 mph</div>
-              <div class="text-[10px] font-bold text-amber-400">65 HP</div>
-            </div>
-          </button>
+      <button id="btnPause" title="Pause Game" class="w-9 h-9 rounded-full bg-black/55 hover:bg-black/75 border border-white/15 flex items-center justify-center transition active:scale-95 shadow-md">
+        <span class="font-black text-xs tracking-widest">II</span>
+      </button>
+    </div>
+  </div>
 
-          <button data-bike-id="talaria" class="bike-select-card w-full text-left p-3.5 rounded-xl border border-white/10 bg-white/[0.02] hover:bg-white/[0.05] flex items-center justify-between transition">
-            <div>
-              <div class="font-extrabold text-sm text-white">Talaria Sting R MX4</div>
-              <div class="text-[11px] text-white/55">Gearbox torque &amp; snappy pop</div>
-            </div>
-            <div class="text-right">
-              <div class="text-xs font-extrabold text-white">58 mph</div>
-              <div class="text-[10px] font-bold text-amber-400">65 HP</div>
-            </div>
-          </button>
-        </div>
+  <!-- MIDDLE-LEFT HUD: Silver Thumbwheel Rocker & Power Mode Selector (80 HP) -->
+  <div class="fixed left-4 top-1/2 -translate-y-1/2 z-20 flex flex-col items-center">
+    <div class="relative w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-black/80 border border-white/15 shadow-2xl flex items-center justify-center">
+      <!-- Metallic vertical pill rocker switch -->
+      <div class="silver-rocker w-8 h-16 sm:w-9 sm:h-20 rounded-full flex flex-col justify-between items-center py-1.5 px-1 border border-gray-400">
+        <button id="btnRockerUp" aria-label="Wheelie Up" class="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-gray-100 hover:bg-white active:bg-gray-300 shadow flex items-center justify-center text-gray-800 transition">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/></svg>
+        </button>
+        <button id="btnRockerDown" aria-label="Brake Down" class="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-gray-100 hover:bg-white active:bg-gray-300 shadow flex items-center justify-center text-gray-800 transition">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+        </button>
+      </div>
+    </div>
+    <!-- Power Mode Indicator Dots + 80 HP Label -->
+    <button id="btnPowerMode" class="mt-1.5 flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-black/35 hover:bg-black/55 transition cursor-pointer">
+      <span id="powerDots" class="flex items-center gap-0.5">
+        <span class="w-1.5 h-1.5 rounded-full bg-white"></span>
+        <span class="w-1.5 h-1.5 rounded-full bg-white"></span>
+        <span class="w-1.5 h-1.5 rounded-full bg-white"></span>
+      </span>
+      <span id="hudPowerLabel" class="text-[11px] font-extrabold text-white hud-shadow">80 HP</span>
+    </button>
+  </div>
 
-        <!-- TAB 2: MODS (Battery, Controller & Forks) -->
-        <div id="tabPanelMods" class="hidden space-y-4">
-          <div>
-            <div class="text-[10px] font-extrabold uppercase tracking-widest text-white/40 mb-2">BATTERY &amp; CONTROLLER TUNE</div>
-            <div class="space-y-2" id="tunePicker">
-              <button data-tune="0" class="tune-opt w-full p-3 rounded-xl border border-white/15 bg-white/[0.03] text-left flex items-center justify-between">
-                <div>
-                  <div class="font-extrabold text-xs sm:text-sm text-white">60V Stock Controller</div>
-                  <div class="text-[11px] text-white/55">Smooth throttle curve for learning balance</div>
-                </div>
-                <span class="text-xs font-black text-white/75">45 HP</span>
-              </button>
-              <button data-tune="1" class="tune-opt w-full p-3 rounded-xl border border-white/15 bg-white/[0.03] text-left flex items-center justify-between">
-                <div>
-                  <div class="font-extrabold text-xs sm:text-sm text-amber-300">72V BAC8000 Upgrade</div>
-                  <div class="text-[11px] text-white/55">Snappy mid-range clutch-up torque</div>
-                </div>
-                <span class="text-xs font-black text-amber-300">65 HP</span>
-              </button>
-              <button data-tune="2" class="tune-opt w-full p-3 rounded-xl border border-red-500 bg-white/[0.08] text-left flex items-center justify-between">
-                <div>
-                  <div class="font-extrabold text-xs sm:text-sm text-red-400">80HP Varg Factory Tune</div>
-                  <div class="text-[11px] text-white/65">Instant 12 o'clock lift &amp; top speed</div>
-                </div>
-                <span class="text-xs font-black text-red-400">80 HP</span>
-              </button>
-            </div>
-          </div>
+  <!-- BOTTOM-LEFT HUD: Digital Speedometer (mph) -->
+  <div class="pointer-events-none fixed bottom-4 left-6 z-20 flex items-baseline gap-1.5 hud-shadow">
+    <span id="hudSpeed" class="text-4xl sm:text-5xl font-black tracking-tight leading-none">0</span>
+    <span class="text-xs sm:text-sm font-bold text-white/85">mph</span>
+  </div>
 
-          <div>
-            <div class="text-[10px] font-extrabold uppercase tracking-widest text-white/40 mb-2">INVERTED FRONT FORKS</div>
-            <div class="grid grid-cols-2 gap-2" id="forkColorPicker">
-              <button data-fork="#b47b38" class="fork-opt py-2.5 px-3 rounded-xl border border-red-500 bg-white/[0.08] font-bold text-xs flex items-center gap-2">
-                <span class="w-3 h-3 rounded-full bg-amber-600"></span> Kashima Gold
-              </button>
-              <button data-fork="#27272a" class="fork-opt py-2.5 px-3 rounded-xl border border-white/15 bg-white/[0.03] font-bold text-xs flex items-center gap-2">
-                <span class="w-3 h-3 rounded-full bg-zinc-800 border border-white/30"></span> Stealth Black
-              </button>
-              <button data-fork="#cbd5e1" class="fork-opt py-2.5 px-3 rounded-xl border border-white/15 bg-white/[0.03] font-bold text-xs flex items-center gap-2">
-                <span class="w-3 h-3 rounded-full bg-slate-300"></span> Chrome WP
-              </button>
-              <button data-fork="#ef4444" class="fork-opt py-2.5 px-3 rounded-xl border border-white/15 bg-white/[0.03] font-bold text-xs flex items-center gap-2">
-                <span class="w-3 h-3 rounded-full bg-red-600"></span> Marzocchi Red
-              </button>
-            </div>
-          </div>
-        </div>
+  <!-- BOTTOM-CENTER / RIGHT: Stunt & Touch Controls -->
+  <div class="fixed bottom-4 right-4 z-20 flex flex-col items-end gap-2">
+    <!-- Trick / Stunt Triggers -->
+    <div id="stuntButtonsRow" class="flex items-center gap-1.5">
+      <button id="btnStunt1" data-stunt="nohander" class="px-2.5 py-1.5 rounded-xl bg-black/50 hover:bg-black/70 border border-white/15 text-[11px] font-bold transition active:scale-95">
+        [1] No-Hander
+      </button>
+      <button id="btnStunt2" data-stunt="seatstand" class="px-2.5 py-1.5 rounded-xl bg-black/50 hover:bg-black/70 border border-white/15 text-[11px] font-bold transition active:scale-95">
+        [2] Seat Stand
+      </button>
+      <button id="btnStunt3" data-stunt="onehander" class="px-2.5 py-1.5 rounded-xl bg-black/50 hover:bg-black/70 border border-white/15 text-[11px] font-bold transition active:scale-95">
+        [3] One-Hander
+      </button>
+    </div>
 
-        <!-- TAB 3: PAINT (Plastics, Rims, Seat, Headlight) -->
-        <div id="tabPanelPaint" class="hidden space-y-4">
-          <div>
-            <div class="text-[10px] font-extrabold uppercase tracking-widest text-white/40 mb-2">PLASTICS &amp; BODYWORK</div>
-            <div class="grid grid-cols-3 gap-2" id="frameColorPicker">
-              <button data-color="#dc2626" class="color-opt py-2.5 rounded-xl border border-red-500 bg-red-600 font-bold text-white text-xs">Stark Red</button>
-              <button data-color="#18181b" class="color-opt py-2.5 rounded-xl border border-white/15 bg-zinc-900 font-bold text-white text-xs">Stealth</button>
-              <button data-color="#0284c7" class="color-opt py-2.5 rounded-xl border border-white/15 bg-sky-600 font-bold text-white text-xs">Sur-Blue</button>
-              <button data-color="#65a30d" class="color-opt py-2.5 rounded-xl border border-white/15 bg-lime-600 font-bold text-white text-xs">Volt Lime</button>
-              <button data-color="#f97316" class="color-opt py-2.5 rounded-xl border border-white/15 bg-orange-500 font-bold text-white text-xs">KTM Blaze</button>
-              <button data-color="#f8fafc" class="color-opt py-2.5 rounded-xl border border-white/15 bg-slate-100 font-bold text-gray-950 text-xs">Arctic White</button>
-            </div>
-          </div>
+    <!-- Riding Throttle / Wheelie Pop / Rear Brake Touch Pedals -->
+    <div id="rideControlsRow" class="flex items-center gap-2">
+      <button id="btnBrake" class="px-3.5 py-3 rounded-2xl bg-red-600/80 hover:bg-red-500 active:bg-red-400 border border-white/25 font-extrabold text-xs tracking-wider uppercase shadow-lg transition">
+        Brake [S/↓]
+      </button>
+      <button id="btnWheeliePop" class="px-3.5 py-3 rounded-2xl bg-amber-500/85 hover:bg-amber-400 active:bg-amber-300 text-gray-950 border border-white/25 font-black text-xs tracking-wider uppercase shadow-lg transition">
+        Wheelie [Space]
+      </button>
+      <button id="btnThrottle" class="px-4 py-3 rounded-2xl bg-emerald-500/85 hover:bg-emerald-400 active:bg-emerald-300 text-gray-950 border border-white/25 font-black text-xs tracking-wider uppercase shadow-lg transition">
+        Gas [W/↑]
+      </button>
+    </div>
 
-          <div>
-            <div class="text-[10px] font-extrabold uppercase tracking-widest text-white/40 mb-2">SUPERMOTO RIMS &amp; SPROCKET</div>
-            <div class="grid grid-cols-2 gap-2" id="rimColorPicker">
-              <button data-rim="#3f3f46" class="rim-opt py-2.5 px-3 rounded-xl border border-red-500 bg-white/[0.08] font-bold text-xs">Satin Black</button>
-              <button data-rim="#eab308" class="rim-opt py-2.5 px-3 rounded-xl border border-white/15 bg-white/[0.03] font-bold text-xs">Excel Gold</button>
-              <button data-rim="#38bdf8" class="rim-opt py-2.5 px-3 rounded-xl border border-white/15 bg-white/[0.03] font-bold text-xs">Ice Blue</button>
-              <button data-rim="#f97316" class="rim-opt py-2.5 px-3
+    <!-- On-Foot Walk-Back Touch Controls (Shown only when knocked off bike) -->
+    <div id="walkControlsRow" class="hidden flex items-center gap-2">
+      <button id="btnWalkLeft" class="px-4 py-3 rounded-2xl bg-zinc-800/90 hover:bg-zinc-700 active:bg-zinc-600 border border-white/25 font-extrabold text-xs tracking-wider uppercase shadow-lg transition">
+        ← Walk [A]
+      </button>
+      <button id="btnWalkRight" class="px-4 py-3 rounded-2xl bg-zinc-800/90 hover:bg-zinc-700 active:bg-zinc-600 border border-white/25 font-extrabold text-xs tracking-wider uppercase shadow-lg transition">
+        Walk [D] →
+      </button>
+      <button id="btnMountBike" class="px-5 py-3 rounded-2xl bg-orange-500 hover:bg-orange-400 active:bg-orange-300 text-gray-950 border border-white/30 font-black text-xs tracking-wider uppercase shadow-lg transition">
+        Hop On [E]
+      </button>
+    </div>
+  </div>
+
+  <!-- DYNAMIC CENTER FEEDBACK TOAST (Stunt Callouts / Balance Lock) -->
+  <div id="centerBanner" class="pointer-events-none fixed top-28 left-1/2 -translate-x-1/2 z-20 text-center opacity-0 transition-opacity duration-200">
+    <div id="bannerTitle" class="text
