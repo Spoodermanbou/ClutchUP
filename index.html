@@ -52,6 +52,69 @@
   <!-- Main Game Canvas -->
   <canvas id="gameCanvas"></canvas>
 
+  <!-- MAIN MENU OVERLAY (Left-Aligned Title & 3 Main Buttons + Live Wheelie Scene on Right) -->
+  <div id="mainMenuOverlay" class="fixed inset-0 z-40 flex items-center pointer-events-none">
+    <!-- Subtle dark gradient on left for crisp typography while keeping right wheelie scene vibrant -->
+    <div class="absolute inset-0 bg-gradient-to-r from-black/80 via-black/45 to-transparent"></div>
+
+    <div class="relative z-10 w-full max-w-xl px-7 sm:px-14 flex flex-col items-start pointer-events-auto">
+      <!-- Ride-out Location Badge -->
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-500/20 border border-orange-400/40 text-orange-300 text-xs font-extrabold uppercase tracking-widest mb-3 backdrop-blur-md">
+        <span class="w-2 h-2 rounded-full bg-orange-400 animate-pulse"></span>
+        Beach Blvd Ride-Out • Live
+      </div>
+
+      <!-- Big Hero Title -->
+      <h1 class="text-5xl sm:text-7xl font-black italic tracking-tighter leading-none text-white drop-shadow-[0_6px_24px_rgba(0,0,0,0.85)]">
+        CLUTCH<span class="text-transparent bg-clip-text bg-gradient-to-r from-orange-400 via-amber-400 to-yellow-300">UP</span>
+      </h1>
+      <p class="mt-2.5 text-xs sm:text-sm font-semibold text-white/80 max-w-md hud-shadow">
+        Master realistic electric motor torque, hit the 12 o'clock balance point, and throw stunts down Beach Boulevard.
+      </p>
+
+      <!-- 3 Main Menu Buttons -->
+      <div class="mt-7 w-full max-w-xs flex flex-col gap-3">
+        <button id="btnMenuPlay" class="group w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-orange-500 via-amber-500 to-yellow-400 hover:brightness-110 text-gray-950 font-black text-base sm:text-lg uppercase tracking-wider shadow-[0_10px_28px_rgba(249,115,22,0.45)] flex items-center justify-between transition active:scale-95">
+          <span>Play</span>
+          <svg class="w-5 h-5 transform group-hover:translate-x-1 transition" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 5l7 7-7 7"/>
+          </svg>
+        </button>
+
+        <button id="btnMenuGarage" class="group w-full py-3.5 px-6 rounded-2xl glass-panel hover:bg-white/15 text-white font-extrabold text-sm sm:text-base uppercase tracking-wider shadow-xl flex items-center justify-between transition active:scale-95">
+          <span class="flex items-center gap-2.5">
+            <svg class="w-5 h-5 text-amber-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+            <span>Garage</span>
+          </span>
+          <span class="text-xs font-bold text-amber-300/90">Customize →</span>
+        </button>
+
+        <button id="btnMenuSettings" class="group w-full py-3.5 px-6 rounded-2xl glass-panel hover:bg-white/15 text-white font-extrabold text-sm sm:text-base uppercase tracking-wider shadow-xl flex items-center justify-between transition active:scale-95">
+          <span class="flex items-center gap-2.5">
+            <svg class="w-5 h-5 text-sky-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/>
+            </svg>
+            <span>Settings</span>
+          </span>
+          <span class="text-xs font-bold text-white/60">Physics &amp; Controls →</span>
+        </button>
+      </div>
+
+      <!-- Quick Best Record Footer -->
+      <div class="mt-6 flex items-center gap-4 text-xs font-bold text-white/75 hud-shadow">
+        <div>Best Wheelie: <span id="menuBestDist" class="text-amber-300 font-black">0 ft</span></div>
+        <span>•</span>
+        <div>[W/↑] Throttle • [S/↓] Brake</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GAMEPLAY HUD WRAPPER (Hidden on Main Menu until Play is clicked) -->
+  <div id="gameplayHud" class="hidden">
+
   <!-- TOP-LEFT HUD: Score, Flow Multiplier, Ride-out Feed -->
   <div class="pointer-events-none fixed top-4 left-5 z-20 flex flex-col items-start">
     <div id="hudScore" class="text-4xl sm:text-5xl font-black tracking-tight leading-none hud-shadow">0</div>
@@ -228,6 +291,8 @@
     </div>
   </div>
 
+  </div><!-- END GAMEPLAY HUD WRAPPER -->
+
   <!-- FLOATING CENTER BANNER: Trick / Combo / Warning Toast -->
   <div id="centerBanner" class="pointer-events-none fixed top-28 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center opacity-0 transition-opacity duration-200">
     <div id="bannerTitle" class="text-lg sm:text-2xl font-black uppercase tracking-wider text-amber-300 hud-shadow">BALANCE POINT!</div>
@@ -288,8 +353,11 @@
       </div>
 
       <div class="mt-5 flex gap-3">
+        <button id="btnBackToMainMenu" class="py-3 px-4 rounded-2xl bg-red-500/20 hover:bg-red-500/30 border border-red-400/30 text-red-200 font-bold text-xs sm:text-sm transition">
+          Main Menu
+        </button>
         <button id="btnOpenGarageFromPause" class="flex-1 py-3 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 font-bold text-xs sm:text-sm transition">
-          Customize E-Moto
+          Garage
         </button>
         <button id="btnResumeBottom" class="flex-1 py-3 rounded-2xl bg-gradient-to-r from-orange-500 to-amber-500 text-gray-950 font-black text-xs sm:text-sm uppercase tracking-wide transition">
           Ride Out
@@ -298,42 +366,74 @@
     </div>
   </div>
 
-  <!-- BIKE & RIDER CUSTOMIZATION GARAGE MODAL -->
-  <div id="garageOverlay" class="hidden fixed inset-0 z-30 bg-black/65 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="glass-panel max-w-lg w-full rounded-3xl p-6 shadow-2xl border border-white/15 max-h-[90vh] overflow-y-auto">
+  <!-- DETAILED BIKE & RIDER CUSTOMIZATION GARAGE MODAL -->
+  <div id="garageOverlay" class="hidden fixed inset-0 z-50 bg-black/55 backdrop-blur-sm flex items-center justify-start p-4 sm:pl-12">
+    <div class="glass-panel max-w-lg w-full rounded-3xl p-6 shadow-2xl border border-white/15 max-h-[92vh] overflow-y-auto">
       <div class="flex items-center justify-between mb-4">
         <div>
-          <h2 class="text-xl font-black tracking-tight">E-Moto Garage & Controller Tune</h2>
-          <p class="text-xs text-white/65">Customize your build for the Beach Blvd ride-out</p>
+          <h2 class="text-xl sm:text-2xl font-black tracking-tight">CLUTCHUP GARAGE</h2>
+          <p class="text-xs text-white/65">Live preview updates on the right as you build</p>
         </div>
         <button id="btnCloseGarage" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white font-bold">✕</button>
       </div>
 
       <div class="space-y-4 text-xs sm:text-sm">
-        <!-- Frame / Plastics Color -->
+        <!-- 1. Frame / Plastics Color -->
         <div>
-          <label class="block text-xs font-bold uppercase tracking-wider text-white/70 mb-2">Plastics & Frame Color</label>
-          <div class="grid grid-cols-4 gap-2" id="frameColorPicker">
-            <button data-color="#dc2626" class="color-opt py-2 rounded-xl border-2 border-white bg-red-600 font-bold text-white shadow">Stark Red</button>
-            <button data-color="#18181b" class="color-opt py-2 rounded-xl border border-white/20 bg-zinc-900 font-bold text-white">Stealth</button>
-            <button data-color="#0284c7" class="color-opt py-2 rounded-xl border border-white/20 bg-sky-600 font-bold text-white">Sur-Blue</button>
-            <button data-color="#65a30d" class="color-opt py-2 rounded-xl border border-white/20 bg-lime-600 font-bold text-white">Volt Lime</button>
+          <label class="block text-xs font-bold uppercase tracking-wider text-white/70 mb-2">Plastics &amp; Bodywork Color</label>
+          <div class="grid grid-cols-3 sm:grid-cols-6 gap-2" id="frameColorPicker">
+            <button data-color="#dc2626" class="color-opt py-2 rounded-xl border-2 border-white bg-red-600 font-bold text-white shadow text-[11px]">Stark Red</button>
+            <button data-color="#18181b" class="color-opt py-2 rounded-xl border border-white/20 bg-zinc-900 font-bold text-white text-[11px]">Stealth</button>
+            <button data-color="#0284c7" class="color-opt py-2 rounded-xl border border-white/20 bg-sky-600 font-bold text-white text-[11px]">Sur-Blue</button>
+            <button data-color="#65a30d" class="color-opt py-2 rounded-xl border border-white/20 bg-lime-600 font-bold text-white text-[11px]">Volt Lime</button>
+            <button data-color="#f97316" class="color-opt py-2 rounded-xl border border-white/20 bg-orange-500 font-bold text-white text-[11px]">KTM Blaze</button>
+            <button data-color="#9333ea" class="color-opt py-2 rounded-xl border border-white/20 bg-purple-600 font-bold text-white text-[11px]">Midnight</button>
           </div>
         </div>
 
-        <!-- Front Fork Anodization -->
+        <!-- 2. Front Fork Anodization -->
         <div>
           <label class="block text-xs font-bold uppercase tracking-wider text-white/70 mb-2">Inverted Front Forks</label>
-          <div class="grid grid-cols-3 gap-2" id="forkColorPicker">
-            <button data-fork="#b47b38" class="fork-opt py-2 rounded-xl border-2 border-white bg-amber-700/80 font-bold">Kashima Gold</button>
-            <button data-fork="#27272a" class="fork-opt py-2 rounded-xl border border-white/20 bg-zinc-800 font-bold">Anodized Black</button>
-            <button data-fork="#cbd5e1" class="fork-opt py-2 rounded-xl border border-white/20 bg-slate-300 text-gray-900 font-bold">Chrome Silver</button>
+          <div class="grid grid-cols-4 gap-2" id="forkColorPicker">
+            <button data-fork="#b47b38" class="fork-opt py-2 rounded-xl border-2 border-white bg-amber-700/80 font-bold text-[11px]">Kashima</button>
+            <button data-fork="#27272a" class="fork-opt py-2 rounded-xl border border-white/20 bg-zinc-800 font-bold text-[11px]">Black</button>
+            <button data-fork="#cbd5e1" class="fork-opt py-2 rounded-xl border border-white/20 bg-slate-300 text-gray-900 font-bold text-[11px]">Chrome</button>
+            <button data-fork="#ef4444" class="fork-opt py-2 rounded-xl border border-white/20 bg-red-600 font-bold text-[11px]">Marzocchi</button>
           </div>
         </div>
 
-        <!-- Battery & Controller Power Tune -->
+        <!-- 3. Rim & Hub Anodization -->
         <div>
-          <label class="block text-xs font-bold uppercase tracking-wider text-white/70 mb-2">Battery & Controller Tune</label>
+          <label class="block text-xs font-bold uppercase tracking-wider text-white/70 mb-2">Supermoto Rims &amp; Sprocket</label>
+          <div class="grid grid-cols-4 gap-2" id="rimColorPicker">
+            <button data-rim="#3f3f46" class="rim-opt py-2 rounded-xl border-2 border-white bg-zinc-800 font-bold text-[11px]">Satin Black</button>
+            <button data-rim="#eab308" class="rim-opt py-2 rounded-xl border border-white/20 bg-yellow-600 font-bold text-[11px]">Excel Gold</button>
+            <button data-rim="#38bdf8" class="rim-opt py-2 rounded-xl border border-white/20 bg-sky-500 text-gray-950 font-bold text-[11px]">Ice Blue</button>
+            <button data-rim="#f97316" class="rim-opt py-2 rounded-xl border border-white/20 bg-orange-600 font-bold text-[11px]">Anodized</button>
+          </div>
+        </div>
+
+        <!-- 4. Seat & Number Plate Style -->
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-white/70 mb-2">Gripper Seat</label>
+            <div class="grid grid-cols-2 gap-1.5" id="seatColorPicker">
+              <button data-seat="#09090b" class="seat-opt py-2 rounded-xl border-2 border-white bg-zinc-950 font-bold text-[11px]">Black Rib</button>
+              <button data-seat="#dc2626" class="seat-opt py-2 rounded-xl border border-white/20 bg-red-700 font-bold text-[11px]">Red Race</button>
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-white/70 mb-2">LED Headlight</label>
+            <div class="grid grid-cols-2 gap-1.5" id="headlightPicker">
+              <button data-light="#fef08a" class="light-opt py-2 rounded-xl border-2 border-white bg-amber-300/25 font-bold text-[11px]">Warm Baja</button>
+              <button data-light="#38bdf8" class="light-opt py-2 rounded-xl border border-white/20 bg-sky-400/20 font-bold text-[11px]">Ice Halo</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. Battery & Controller Power Tune -->
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-white/70 mb-2">Battery &amp; Controller Tune</label>
           <div class="grid grid-cols-3 gap-2" id="tunePicker">
             <button data-tune="0" class="tune-opt py-2.5 px-2 rounded-xl border border-white/20 bg-white/5 text-center">
               <div class="font-black text-white">60V Stock</div>
@@ -350,19 +450,79 @@
           </div>
         </div>
 
-        <!-- Rider Fit -->
+        <!-- 6. Rider Outfit & Helmet -->
         <div>
-          <label class="block text-xs font-bold uppercase tracking-wider text-white/70 mb-2">Rider Fit</label>
-          <div class="grid grid-cols-3 gap-2" id="outfitPicker">
-            <button data-outfit="beach" class="outfit-opt py-2 rounded-xl border-2 border-white bg-white/15 font-bold">White Tee + Jorts</button>
-            <button data-outfit="hoodie" class="outfit-opt py-2 rounded-xl border border-white/20 bg-white/5 font-bold">Black Hoodie</button>
-            <button data-outfit="jersey" class="outfit-opt py-2 rounded-xl border border-white/20 bg-white/5 font-bold">Moto Jersey</button>
+          <label class="block text-xs font-bold uppercase tracking-wider text-white/70 mb-2">Rider Fit &amp; Helmet</label>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2" id="outfitPicker">
+            <button data-outfit="beach" class="outfit-opt py-2 rounded-xl border-2 border-white bg-white/15 font-bold text-[11px]">Tee + Jorts</button>
+            <button data-outfit="hoodie" class="outfit-opt py-2 rounded-xl border border-white/20 bg-white/5 font-bold text-[11px]">Black Hoodie</button>
+            <button data-outfit="jersey" class="outfit-opt py-2 rounded-xl border border-white/20 bg-white/5 font-bold text-[11px]">Moto Jersey</button>
+            <button data-outfit="tech" class="outfit-opt py-2 rounded-xl border border-white/20 bg-white/5 font-bold text-[11px]">White Tech</button>
           </div>
         </div>
       </div>
 
-      <button id="btnSaveGarage" class="mt-6 w-full py-3 rounded-2xl bg-gradient-to-r from-orange-500 to-amber-500 text-gray-950 font-black text-sm uppercase tracking-wide shadow-lg transition">
-        Hit Beach Boulevard
+      <button id="btnSaveGarage" class="mt-6 w-full py-3.5 rounded-2xl bg-gradient-to-r from-orange-500 to-amber-500 text-gray-950 font-black text-sm uppercase tracking-wide shadow-lg transition">
+        Done &amp; Save Build
+      </button>
+    </div>
+  </div>
+
+  <!-- SETTINGS MODAL (Left-aligned so live wheelie scene stays visible on right) -->
+  <div id="settingsOverlay" class="hidden fixed inset-0 z-50 bg-black/55 backdrop-blur-sm flex items-center justify-start p-4 sm:pl-12">
+    <div class="glass-panel max-w-md w-full rounded-3xl p-6 shadow-2xl border border-white/15">
+      <div class="flex items-center justify-between mb-4">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-black tracking-tight">SETTINGS</h2>
+          <p class="text-xs text-white/65">Audio, camera zoom &amp; ride-out preferences</p>
+        </div>
+        <button id="btnCloseSettings" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white font-bold">✕</button>
+      </div>
+
+      <div class="space-y-4 text-xs sm:text-sm">
+        <!-- Motor Sound Effects -->
+        <div class="flex items-center justify-between bg-white/5 p-3.5 rounded-2xl border border-white/10">
+          <div>
+            <div class="font-extrabold text-white">Brushless Motor &amp; Tire Audio</div>
+            <div class="text-[11px] text-white/60">Procedural inverter whine, brake hum &amp; scrape sparks</div>
+          </div>
+          <button id="btnSettingAudio" class="px-3.5 py-1.5 rounded-xl bg-emerald-500 text-gray-950 font-black text-xs uppercase">ON</button>
+        </div>
+
+        <!-- On-Screen Touch Pedals -->
+        <div class="flex items-center justify-between bg-white/5 p-3.5 rounded-2xl border border-white/10">
+          <div>
+            <div class="font-extrabold text-white">On-Screen Brake / Throttle Buttons</div>
+            <div class="text-[11px] text-white/60">Show bottom-right touch pedals during ride-outs</div>
+          </div>
+          <button id="btnSettingTouch" class="px-3.5 py-1.5 rounded-xl bg-emerald-500 text-gray-950 font-black text-xs uppercase">SHOWN</button>
+        </div>
+
+        <!-- Camera Zoom Preference -->
+        <div class="bg-white/5 p-3.5 rounded-2xl border border-white/10">
+          <div class="flex items-center justify-between mb-2">
+            <span class="font-extrabold text-white">Camera Distance</span>
+            <span id="settingZoomLabel" class="text-xs font-extrabold text-amber-300">Close-Up (1.8x)</span>
+          </div>
+          <div class="grid grid-cols-3 gap-2">
+            <button data-zoom="2.05" class="zoom-opt py-2 rounded-xl border border-white/20 bg-white/5 font-bold text-xs">Tight (2.0x)</button>
+            <button data-zoom="1.84" class="zoom-opt py-2 rounded-xl border-2 border-white bg-white/15 font-bold text-xs">Close (1.8x)</button>
+            <button data-zoom="1.52" class="zoom-opt py-2 rounded-xl border border-white/20 bg-white/5 font-bold text-xs">Wide (1.5x)</button>
+          </div>
+        </div>
+
+        <!-- Ride-Out Crew Traffic -->
+        <div class="flex items-center justify-between bg-white/5 p-3.5 rounded-2xl border border-white/10">
+          <div>
+            <div class="font-extrabold text-white">Ride-Out Crew Riders</div>
+            <div class="text-[11px] text-white/60">AI riders pacing you down Beach Blvd</div>
+          </div>
+          <button id="btnSettingCrew" class="px-3.5 py-1.5 rounded-xl bg-emerald-500 text-gray-950 font-black text-xs uppercase">ON</button>
+        </div>
+      </div>
+
+      <button id="btnSaveSettings" class="mt-6 w-full py-3.5 rounded-2xl bg-gradient-to-r from-orange-500 to-amber-500 text-gray-950 font-black text-sm uppercase tracking-wide shadow-lg transition">
+        Apply Settings
       </button>
     </div>
   </div>
@@ -566,6 +726,7 @@
     ];
 
     const state = {
+      screen: 'menu', // 'menu' | 'playing'
       paused: false,
       crashed: false,
       onFoot: false,
@@ -577,14 +738,21 @@
       flowProgress: 0, // 0 to 100
       worldX: 0, // Distance traveled in meters
       cameraShake: 0,
-      cameraZoom: 1.82, // Close-up hero zoom matching reference framing
+      baseZoom: 1.84,
+      cameraZoom: 1.84, // Close-up hero zoom matching reference framing
       cameraOffsetX: 0,
       bannerTimer: 0,
+      showTouchControls: true,
+      showCrew: true,
+      menuDemoTimer: 0,
 
       // Bike customization
       bikeColor: '#dc2626',
       forkColor: '#b47b38',
-      outfit: 'beach', // 'beach' | 'hoodie' | 'jersey'
+      rimColor: '#3f3f46',
+      seatColor: '#09090b',
+      headlightColor: '#fef08a',
+      outfit: 'beach', // 'beach' | 'hoodie' | 'jersey' | 'tech'
       powerModeIdx: 2, // Default 80 HP like reference image
 
       // Physics state of player bike (grounded around rear axle contact patch)
@@ -697,7 +865,92 @@
     const elBannerTitle = document.getElementById('bannerTitle');
     const elBannerSub = document.getElementById('bannerSub');
 
+    const mainMenuOverlay = document.getElementById('mainMenuOverlay');
+    const gameplayHud = document.getElementById('gameplayHud');
+    const settingsOverlay = document.getElementById('settingsOverlay');
+
     elHudBest.textContent = state.bestDistFt.toLocaleString();
+    document.getElementById('menuBestDist').textContent = `${state.bestDistFt.toLocaleString()} ft`;
+
+    function enterGame() {
+      audio.resume();
+      state.screen = 'playing';
+      state.paused = false;
+      mainMenuOverlay.classList.add('hidden');
+      gameplayHud.classList.remove('hidden');
+      resetBike();
+      showBanner('CLUTCHUP!', 'Hold Throttle [W / ↑] to pop up!', 'text-amber-300');
+    }
+
+    function returnToMainMenu() {
+      state.screen = 'menu';
+      state.paused = false;
+      state.onFoot = false;
+      state.crashed = false;
+      pauseOverlay.classList.add('hidden');
+      onFootBanner.classList.add('hidden');
+      gameplayHud.classList.add('hidden');
+      mainMenuOverlay.classList.remove('hidden');
+      document.getElementById('menuBestDist').textContent = `${state.bestDistFt.toLocaleString()} ft`;
+    }
+
+    // Main Menu 3 Primary Buttons: Play, Garage, Settings
+    document.getElementById('btnMenuPlay').addEventListener('click', enterGame);
+    document.getElementById('btnMenuGarage').addEventListener('click', () => {
+      audio.resume();
+      openGarage();
+    });
+    document.getElementById('btnMenuSettings').addEventListener('click', () => {
+      audio.resume();
+      settingsOverlay.classList.remove('hidden');
+    });
+    document.getElementById('btnBackToMainMenu').addEventListener('click', returnToMainMenu);
+
+    // Settings Modal Handlers
+    document.getElementById('btnCloseSettings').addEventListener('click', () => {
+      settingsOverlay.classList.add('hidden');
+    });
+    document.getElementById('btnSaveSettings').addEventListener('click', () => {
+      settingsOverlay.classList.add('hidden');
+    });
+    document.getElementById('btnSettingAudio').addEventListener('click', (e) => {
+      audio.resume();
+      audio.enabled = !audio.enabled;
+      e.target.textContent = audio.enabled ? 'ON' : 'OFF';
+      e.target.className = audio.enabled
+        ? 'px-3.5 py-1.5 rounded-xl bg-emerald-500 text-gray-950 font-black text-xs uppercase'
+        : 'px-3.5 py-1.5 rounded-xl bg-zinc-700 text-white font-black text-xs uppercase';
+      document.getElementById('iconAudioOn').classList.toggle('hidden', !audio.enabled);
+      document.getElementById('iconAudioOff').classList.toggle('hidden', audio.enabled);
+    });
+    document.getElementById('btnSettingTouch').addEventListener('click', (e) => {
+      state.showTouchControls = !state.showTouchControls;
+      e.target.textContent = state.showTouchControls ? 'SHOWN' : 'HIDDEN';
+      e.target.className = state.showTouchControls
+        ? 'px-3.5 py-1.5 rounded-xl bg-emerald-500 text-gray-950 font-black text-xs uppercase'
+        : 'px-3.5 py-1.5 rounded-xl bg-zinc-700 text-white font-black text-xs uppercase';
+      document.getElementById('rideControlsRow').classList.toggle('hidden', !state.showTouchControls);
+    });
+    document.getElementById('btnSettingCrew').addEventListener('click', (e) => {
+      state.showCrew = !state.showCrew;
+      e.target.textContent = state.showCrew ? 'ON' : 'OFF';
+      e.target.className = state.showCrew
+        ? 'px-3.5 py-1.5 rounded-xl bg-emerald-500 text-gray-950 font-black text-xs uppercase'
+        : 'px-3.5 py-1.5 rounded-xl bg-zinc-700 text-white font-black text-xs uppercase';
+    });
+    document.querySelectorAll('.zoom-opt').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.zoom-opt').forEach(b => {
+          b.classList.remove('border-2', 'border-white', 'bg-white/15');
+          b.classList.add('border', 'border-white/20', 'bg-white/5');
+        });
+        btn.classList.remove('border', 'border-white/20', 'bg-white/5');
+        btn.classList.add('border-2', 'border-white', 'bg-white/15');
+        state.baseZoom = parseFloat(btn.dataset.zoom);
+        state.cameraZoom = state.baseZoom;
+        document.getElementById('settingZoomLabel').textContent = btn.textContent;
+      });
+    });
 
     function showBanner(title, sub, colorClass = 'text-amber-300') {
       elBannerTitle.textContent = title;
@@ -766,7 +1019,7 @@
       if (code === 'Digit2' || code === 'KeyX') setStunt('seatstand');
       if (code === 'Digit3' || code === 'KeyC') setStunt('onehander');
 
-      if (code === 'Escape' || code === 'KeyP') togglePause();
+      if ((code === 'Escape' || code === 'KeyP') && state.screen === 'playing') togglePause();
     });
 
     window.addEventListener('keyup', (e) => {
@@ -833,13 +1086,14 @@
     document.getElementById('btnResumeBottom').addEventListener('click', () => togglePause(false));
 
     function openGarage() {
-      state.paused = true;
+      if (state.screen === 'playing') state.paused = true;
       pauseOverlay.classList.add('hidden');
+      settingsOverlay.classList.add('hidden');
       garageOverlay.classList.remove('hidden');
     }
     function closeGarage() {
       garageOverlay.classList.add('hidden');
-      state.paused = false;
+      if (state.screen === 'playing') state.paused = false;
     }
 
     document.getElementById('btnGarage').addEventListener('click', openGarage);
@@ -861,6 +1115,30 @@
         document.querySelectorAll('.fork-opt').forEach(b => b.classList.remove('border-2', 'border-white'));
         btn.classList.add('border-2', 'border-white');
         state.forkColor = btn.dataset.fork;
+      });
+    });
+
+    document.querySelectorAll('.rim-opt').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.rim-opt').forEach(b => b.classList.remove('border-2', 'border-white'));
+        btn.classList.add('border-2', 'border-white');
+        state.rimColor = btn.dataset.rim;
+      });
+    });
+
+    document.querySelectorAll('.seat-opt').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.seat-opt').forEach(b => b.classList.remove('border-2', 'border-white'));
+        btn.classList.add('border-2', 'border-white');
+        state.seatColor = btn.dataset.seat;
+      });
+    });
+
+    document.querySelectorAll('.light-opt').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.light-opt').forEach(b => b.classList.remove('border-2', 'border-white'));
+        btn.classList.add('border-2', 'border-white');
+        state.headlightColor = btn.dataset.light;
       });
     });
 
@@ -1105,7 +1383,43 @@
       audio.update(0, 0, 0, false, state.paused, true);
     }
 
+    // Cinematic autonomous wheelie showcase for the Main Menu right-hand scene
+    function updateMenuShowcase(dt) {
+      const b = state.bike;
+      state.menuDemoTimer += dt;
+      b.speedMs = 11.5;
+      state.worldX += b.speedMs * dt;
+      state.cameraZoom += (state.baseZoom - state.cameraZoom) * Math.min(1, dt * 4);
+
+      // Smoothly hold a clean balance-point wheelie around 65° with gentle breathing
+      const targetPitch = 64 + Math.sin(state.menuDemoTimer * 1.6) * 4.5;
+      b.pitchDeg += (targetPitch - b.pitchDeg) * Math.min(1, dt * 3.5);
+      b.rearWheelRot = (b.rearWheelRot + (b.speedMs / 0.31) * dt) % (Math.PI * 2);
+      b.frontWheelRot = (b.frontWheelRot + (b.speedMs * 0.7 / 0.31) * dt) % (Math.PI * 2);
+
+      // Cycle stylish stunts periodically in the menu showcase
+      const cyclePhase = Math.floor(state.menuDemoTimer / 4.5) % 4;
+      b.activeStunt = cyclePhase === 1 ? 'nohander' : (cyclePhase === 2 ? 'onehander' : (cyclePhase === 3 ? 'seatstand' : 'none'));
+      const targetBlend = b.activeStunt !== 'none' ? 1 : 0;
+      b.stuntBlend += (targetBlend - b.stuntBlend) * Math.min(1, dt * 5);
+
+      aiRiders.forEach((ai) => {
+        ai.timer += dt * 60;
+        ai.relX += (ai.speedMs - b.speedMs) * 26 * dt;
+        if (ai.relX < -width * 0.85) ai.relX = width * 0.85;
+        if (ai.relX > width * 0.85) ai.relX = -width * 0.85;
+        ai.pitchDeg += (48 - ai.pitchDeg) * dt * 2.5;
+        ai.wheelRot = (ai.wheelRot + (ai.speedMs / 0.31) * dt) % (Math.PI * 2);
+      });
+
+      audio.update(0, 0, 0, false, true, false);
+    }
+
     function updatePhysics(dt) {
+      if (state.screen === 'menu') {
+        updateMenuShowcase(dt);
+        return;
+      }
       if (state.paused) return;
       if (state.onFoot) {
         updateOnFootPhysics(dt);
@@ -1133,8 +1447,8 @@
       const speedMph = b.speedMs * 2.23694;
       state.worldX += b.speedMs * dt;
 
-      // Dynamic close-up camera zoom (1.84x close hero shot, easing subtly to 1.66x at 65+ mph)
-      const targetZoom = 1.84 - speedRatio * 0.18;
+      // Dynamic close-up camera zoom based on user setting
+      const targetZoom = state.baseZoom - speedRatio * 0.16;
       state.cameraZoom += (targetZoom - state.cameraZoom) * Math.min(1, dt * 4);
 
       // Wheel rotation kinematics
@@ -1611,6 +1925,7 @@
       const {
         x, y, scale, pitchDeg, rearWheelRot, frontWheelRot,
         frontForkComp, rearShockComp, bikeColor, forkColor,
+        rimColor, seatColor, headlightColor,
         outfit, activeStunt, stuntBlend, leanInput, gamertag, isPlayer,
         withoutRider, layFlatBlend
       } = options;
@@ -1663,8 +1978,8 @@
       const seatMidY = -45 + shockTravel * 0.7;
 
       // 1. Rear & Front Spoke Wheels with Wave Brake Rotors, Calipers & Tire Tread
-      drawSpokeWheel(0, 0, wheelR, rearWheelRot, true);
-      drawSpokeWheel(frontAxleX, frontAxleY, wheelR, frontWheelRot, false);
+      drawSpokeWheel(0, 0, wheelR, rearWheelRot, true, rimColor);
+      drawSpokeWheel(frontAxleX, frontAxleY, wheelR, frontWheelRot, false, rimColor);
 
       // 2. Hydroformed Aluminum Swingarm, Chain Guard & Drive Chain
       const swingGrad = ctx.createLinearGradient(0, -8, swingarmPivotX, 8);
@@ -1827,8 +2142,8 @@
       ctx.closePath();
       ctx.fill();
 
-      // Ribbed Black Gripper Seat
-      ctx.fillStyle = '#09090b';
+      // Ribbed Gripper Seat
+      ctx.fillStyle = seatColor || '#09090b';
       ctx.beginPath();
       ctx.moveTo(seatRearX, seatRearY);
       ctx.quadraticCurveTo(10, seatMidY - 2, 46, -48 + shockTravel * 0.6);
@@ -1837,7 +2152,7 @@
       ctx.closePath();
       ctx.fill();
       // Seat ribs
-      ctx.strokeStyle = '#27272a';
+      ctx.strokeStyle = 'rgba(255,255,255,0.14)';
       ctx.lineWidth = 1.5;
       for (let sr = -10; sr <= 26; sr += 7) {
         ctx.beginPath();
@@ -1890,7 +2205,7 @@
       ctx.beginPath();
       ctx.roundRect(headTubeTopX - 1, headTubeTopY - 7, 9, 20, 2.5);
       ctx.fill();
-      ctx.fillStyle = '#fef08a';
+      ctx.fillStyle = headlightColor || '#fef08a';
       ctx.fillRect(headTubeTopX + 6, headTubeTopY - 2, 3.5, 10);
 
       // Tapered Pro-Taper Handlebars, Crossbar Pad & Lever
@@ -1950,7 +2265,7 @@
       }
     }
 
-    function drawSpokeWheel(cx, cy, r, rot, isRear) {
+    function drawSpokeWheel(cx, cy, r, rot, isRear, rimColor) {
       ctx.save();
       ctx.translate(cx, cy);
 
@@ -1968,9 +2283,9 @@
       ctx.arc(0, 0, r - 5, 0, Math.PI * 2);
       ctx.stroke();
 
-      // Gloss black anodized aluminum rim
-      ctx.strokeStyle = '#3f3f46';
-      ctx.lineWidth = 2.4;
+      // Gloss anodized aluminum rim
+      ctx.strokeStyle = rimColor || '#3f3f46';
+      ctx.lineWidth = 2.6;
       ctx.beginPath();
       ctx.arc(0, 0, r - 7, 0, Math.PI * 2);
       ctx.stroke();
@@ -2061,6 +2376,19 @@
           goggle: '#38bdf8',
           logo: '#facc15',
           shoe: '#dc2626',
+          isLongSleeve: true
+        };
+      }
+      if (outfit === 'tech') {
+        return {
+          shirt: '#f8fafc',
+          shirtShadow: '#cbd5e1',
+          pants: '#18181b',
+          skin: '#d99b72',
+          helmet: '#f8fafc',
+          goggle: '#f97316',
+          logo: '#0284c7',
+          shoe: '#f8fafc',
           isLongSleeve: true
         };
       }
@@ -2414,7 +2742,10 @@
       }
 
       const roadCenterY = getRoadCenterY();
-      const playerAnchorX = width * 0.38;
+      // Position bike on the right side during Main Menu/Garage/Settings, or hero-left during active play
+      const targetAnchorX = state.screen === 'menu' ? width * 0.67 : width * 0.38;
+      state.cameraOffsetX += (targetAnchorX - (state.cameraOffsetX || targetAnchorX)) * Math.min(1, dt * 6);
+      const playerAnchorX = state.cameraOffsetX;
 
       // Apply Close-Up Camera Zoom focused on the road & player action
       const zoom = state.cameraZoom;
@@ -2425,7 +2756,7 @@
       drawEnvironment();
 
       // Sort AI riders, player bike, and on-foot walker by vertical lane depth
-      const renderList = aiRiders.map((ai) => ({
+      const renderList = state.showCrew ? aiRiders.map((ai) => ({
         y: roadCenterY + ai.laneY,
         draw: () => drawEMotoAndRider({
           x: playerAnchorX + ai.relX,
@@ -2438,6 +2769,9 @@
           rearShockComp: 0,
           bikeColor: ai.color,
           forkColor: '#cbd5e1',
+          rimColor: '#3f3f46',
+          seatColor: '#09090b',
+          headlightColor: '#fef08a',
           outfit: 'beach',
           activeStunt: 'none',
           stuntBlend: 0,
@@ -2447,7 +2781,7 @@
           withoutRider: false,
           layFlatBlend: 0
         })
-      }));
+      })) : [];
 
       if (state.onFoot) {
         // 1. Downed e-moto lying on the street ahead of the fallen rider
@@ -2466,6 +2800,9 @@
               rearShockComp: 0,
               bikeColor: state.bikeColor,
               forkColor: state.forkColor,
+              rimColor: state.rimColor,
+              seatColor: state.seatColor,
+              headlightColor: state.headlightColor,
               outfit: state.outfit,
               activeStunt: 'none',
               stuntBlend: 0,
@@ -2516,6 +2853,9 @@
             rearShockComp: state.bike.rearShockComp,
             bikeColor: state.bikeColor,
             forkColor: state.forkColor,
+            rimColor: state.rimColor,
+            seatColor: state.seatColor,
+            headlightColor: state.headlightColor,
             outfit: state.outfit,
             activeStunt: state.bike.activeStunt,
             stuntBlend: state.bike.stuntBlend,
