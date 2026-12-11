@@ -15,7 +15,7 @@
       touch-action: none;
     }
     html, body {
-      margin: 0;i
+      margin: 0;
       padding: 0;
       width: 100%;
       height: 100%;
@@ -107,7 +107,7 @@
       <div class="mt-6 flex items-center gap-4 text-xs font-bold text-white/75 hud-shadow">
         <div>Best Wheelie: <span id="menuBestDist" class="text-amber-300 font-black">0 ft</span></div>
         <span>•</span>
-        <div>[W/↑] Throttle • [S/↓] Brake</div>
+        <div>[W/↑] Gas • [Space] Wheelie • [S/↓] Brake</div>
       </div>
     </div>
   </div>
@@ -272,8 +272,11 @@
       <button id="btnBrake" class="px-4 py-2.5 sm:px-5 sm:py-3 rounded-2xl bg-red-600/85 hover:bg-red-500 active:scale-95 border border-red-300/30 text-xs sm:text-sm font-black tracking-wide uppercase shadow-lg transition">
         Brake <span class="opacity-75 text-[10px] ml-1">[S / ↓]</span>
       </button>
+      <button id="btnWheeliePop" class="px-4 py-2.5 sm:px-5 sm:py-3 rounded-2xl bg-amber-500/90 hover:bg-amber-400 active:scale-95 border border-amber-200/40 text-gray-950 text-xs sm:text-sm font-black tracking-wide uppercase shadow-lg transition">
+        Wheelie <span class="opacity-80 text-[10px] ml-1">[Space]</span>
+      </button>
       <button id="btnThrottle" class="px-5 py-2.5 sm:px-6 sm:py-3 rounded-2xl bg-emerald-500/85 hover:bg-emerald-400 active:scale-95 border border-emerald-200/30 text-xs sm:text-sm font-black tracking-wide uppercase shadow-lg transition">
-        Throttle <span class="opacity-75 text-[10px] ml-1">[W / ↑]</span>
+        Gas <span class="opacity-75 text-[10px] ml-1">[W / ↑]</span>
       </button>
     </div>
 
@@ -331,12 +334,16 @@
 
       <div class="space-y-2.5 text-xs sm:text-sm">
         <div class="flex items-center justify-between bg-white/5 px-3.5 py-2.5 rounded-xl border border-white/10">
-          <span class="text-white/80 font-medium">Throttle (Lift Front Wheel)</span>
-          <span class="font-extrabold text-emerald-400">W / ↑ / Up Rocker</span>
+          <span class="text-white/80 font-medium">Gas / Accelerate Forward</span>
+          <span class="font-extrabold text-emerald-400">W / ↑</span>
+        </div>
+        <div class="flex items-center justify-between bg-white/5 px-3.5 py-2.5 rounded-xl border border-white/10">
+          <span class="text-white/80 font-medium">Pop &amp; Hold Wheelie (Clutch-Up)</span>
+          <span class="font-extrabold text-amber-300">Spacebar / Up Rocker</span>
         </div>
         <div class="flex items-center justify-between bg-white/5 px-3.5 py-2.5 rounded-xl border border-white/10">
           <span class="text-white/80 font-medium">Rear Brake (Save Loop-Out)</span>
-          <span class="font-extrabold text-red-400">S / ↓ / Spacebar</span>
+          <span class="font-extrabold text-red-400">S / ↓ / Down Rocker</span>
         </div>
         <div class="flex items-center justify-between bg-white/5 px-3.5 py-2.5 rounded-xl border border-white/10">
           <span class="text-white/80 font-medium">Lean Body / Walk On Foot</span>
@@ -786,38 +793,53 @@
     // Input state
     const keys = {
       throttle: false,
+      wheelie: false,
       brake: false,
       leanBack: false,
       leanForward: false
     };
 
-    // Particle pool (sparks from fender scrape, tire dust)
+    // Custom Stark Varg PNG Cutout Sprites (Drop your transparent PNG filenames here when ready!)
+    const customVargSprites = {
+      baseImg: null,       // Recommended: 340 x 210 px transparent PNG facing right (rear axle at x=78, y=162)
+      frontWheelImg: null, // Recommended: 112 x 112 px transparent PNG centered on axle
+      rearWheelImg: null,  // Recommended: 112 x 112 px transparent PNG centered on axle
+      loaded: { base: false, front: false, rear: false }
+    };
+
+    function loadCustomVargSprites(baseSrc, frontWheelSrc, rearWheelSrc) {
+      if (baseSrc) {
+        const img = new Image();
+        img.onload = () => { customVargSprites.baseImg = img; customVargSprites.loaded.base = true; };
+        img.src = baseSrc;
+      }
+      if (frontWheelSrc) {
+        const img = new Image();
+        img.onload = () => { customVargSprites.frontWheelImg = img; customVargSprites.loaded.front = true; };
+        img.src = frontWheelSrc;
+      }
+      if (rearWheelSrc) {
+        const img = new Image();
+        img.onload = () => { customVargSprites.rearWheelImg = img; customVargSprites.loaded.rear = true; };
+        img.src = rearWheelSrc;
+      }
+    }
+    // Load the uploaded Stark Varg transparent PNG cutouts
+    loadCustomVargSprites('varg-base.png', 'varg-front-wheel.png', 'varg-rear-wheel.png');
+
+    // Sparks & impact particles array
     const particles = [];
 
-    // ============================================================================
-    // AI RIDE-OUT CREW RIDERS (Matching reference photo's "maya_hype" & crew)
-    // ============================================================================
-    const CREW_PROFILES = [
-      { name: 'maya_hype', color: '#e5e7eb', shirt: '#ffffff', pants: '#1e3a8a', helmet: '#ffffff', visor: '#38bdf8', laneY: -18, baseSpeed: 11.2, wheelieFreq: 0.004 },
-      { name: 'soflo_kyle', color: '#18181b', shirt: '#f97316', pants: '#18181b', helmet: '#18181b', visor: '#facc15', laneY: 16, baseSpeed: 12.6, wheelieFreq: 0.005 },
-      { name: 'surron_jay', color: '#0284c7', shirt: '#111827', pants: '#374151', helmet: '#0284c7', visor: '#ffffff', laneY: -22, baseSpeed: 13.8, wheelieFreq: 0.0035 },
-      { name: 'steezy_mia', color: '#ec4899', shirt: '#fce7f3', pants: '#1f2937', helmet: '#ffffff', visor: '#ec4899', laneY: 20, baseSpeed: 10.4, wheelieFreq: 0.0045 },
-      { name: 'varg_nico', color: '#dc2626', shirt: '#dc2626', pants: '#09090b', helmet: '#09090b', visor: '#ef4444', laneY: -14, baseSpeed: 14.5, wheelieFreq: 0.006 }
+    // AI Ride-Out Crew Riders (matching screenshot vibe like "maya_hype")
+    const aiRiders = [
+      { name: 'maya_hype', color: '#f8fafc', relX: -120, laneY: -22, speedMs: 11.2, pitchDeg: 48, targetPitch: 52, wheelRot: 0, wheelieFreq: 0.015, timer: 10 },
+      { name: 'soflo_kyle', color: '#0284c7', relX: 290, laneY: -18, speedMs: 13.8, pitchDeg: 61, targetPitch: 64, wheelRot: 0, wheelieFreq: 0.012, timer: 42 },
+      { name: 'surron_jay', color: '#65a30d', relX: 640, laneY: 14, speedMs: 12.4, pitchDeg: 0, targetPitch: 0, wheelRot: 0, wheelieFreq: 0.018, timer: 88 },
+      { name: 'steezy_mia', color: '#f97316', relX: -460, laneY: 16, speedMs: 10.6, pitchDeg: 42, targetPitch: 45, wheelRot: 0, wheelieFreq: 0.014, timer: 120 },
+      { name: 'varg_rico', color: '#18181b', relX: 980, laneY: -20, speedMs: 15.1, pitchDeg: 68, targetPitch: 68, wheelRot: 0, wheelieFreq: 0.01, timer: 200 }
     ];
 
-    const aiRiders = CREW_PROFILES.map((p, idx) => ({
-      ...p,
-      relX: (idx - 1.5) * 260 + (idx === 0 ? -45 : 80), // maya_hype starts right behind player like the reference screenshot!
-      speedMs: p.baseSpeed,
-      pitchDeg: idx === 0 ? 0 : (idx % 2 === 0 ? 48 : 0),
-      targetPitch: idx === 0 ? 0 : 45,
-      wheelRot: Math.random() * 6,
-      timer: idx * 140
-    }));
-
-    // ============================================================================
-    // ENVIRONMENT SCENERY OBJECTS (Palm Trees, Beach Umbrellas)
-    // ============================================================================
+    // Parallax Palm Trees & Beach Umbrellas
     const palmTrees = [];
     for (let i = 0; i < 14; i++) {
       palmTrees.push({
@@ -872,7 +894,7 @@
       mainMenuOverlay.classList.add('hidden');
       gameplayHud.classList.remove('hidden');
       resetBike();
-      showBanner('CLUTCHUP!', 'Hold Throttle [W / ↑] to pop up!', 'text-amber-300');
+      showBanner('CLUTCHUP!', 'Hold [W/↑] for speed & [Space] to wheelie!', 'text-amber-300');
     }
 
     function returnToMainMenu() {
@@ -957,7 +979,7 @@
     function setStunt(stuntName) {
       if (state.crashed || state.paused) return;
       if (!state.bike.isWheelie && stuntName !== 'none') {
-        showBanner('POP A WHEELIE FIRST!', 'Hold Throttle [W / ↑] then press 1, 2, or 3', 'text-white');
+        showBanner('POP A WHEELIE FIRST!', 'Hold [Space] to wheelie then press 1, 2, or 3', 'text-white');
         return;
       }
       state.bike.activeStunt = (state.bike.activeStunt === stuntName) ? 'none' : stuntName;
@@ -998,7 +1020,11 @@
         keys.throttle = true;
         if (state.onFoot) tryMountBike();
       }
-      if (code === 'KeyS' || code === 'ArrowDown' || code === 'Space') {
+      if (code === 'Space') {
+        e.preventDefault();
+        keys.wheelie = true;
+      }
+      if (code === 'KeyS' || code === 'ArrowDown') {
         e.preventDefault();
         keys.brake = true;
       }
@@ -1019,7 +1045,8 @@
     window.addEventListener('keyup', (e) => {
       const code = e.code;
       if (code === 'KeyW' || code === 'ArrowUp') keys.throttle = false;
-      if (code === 'KeyS' || code === 'ArrowDown' || code === 'Space') keys.brake = false;
+      if (code === 'Space') keys.wheelie = false;
+      if (code === 'KeyS' || code === 'ArrowDown') keys.brake = false;
       if (code === 'KeyA' || code === 'ArrowLeft') keys.leanBack = false;
       if (code === 'KeyD' || code === 'ArrowRight') keys.leanForward = false;
     });
@@ -1037,8 +1064,9 @@
     }
 
     bindHoldButton(document.getElementById('btnThrottle'), () => { keys.throttle = true; }, () => { keys.throttle = false; });
+    bindHoldButton(document.getElementById('btnWheeliePop'), () => { keys.wheelie = true; }, () => { keys.wheelie = false; });
     bindHoldButton(document.getElementById('btnBrake'), () => { keys.brake = true; }, () => { keys.brake = false; });
-    bindHoldButton(document.getElementById('rockerUp'), () => { keys.throttle = true; }, () => { keys.throttle = false; });
+    bindHoldButton(document.getElementById('rockerUp'), () => { keys.wheelie = true; }, () => { keys.wheelie = false; });
     bindHoldButton(document.getElementById('rockerDown'), () => { keys.brake = true; }, () => { keys.brake = false; });
 
     // On-foot touch buttons & canvas click-to-mount
@@ -1438,13 +1466,15 @@
       const maxSpeedMs = mode.maxSpeedMph * 0.44704;
 
       const throttle = keys.throttle ? 1 : 0;
+      const wheeliePull = keys.wheelie ? 1 : 0;
       const brake = keys.brake ? 1 : 0;
       const lean = (keys.leanForward ? 1 : 0) - (keys.leanBack ? 1 : 0);
       b.leanInput += (lean - b.leanInput) * Math.min(1, dt * 10);
 
-      // 1. Longitudinal Speed Dynamics (Electric motor torque vs aero drag & braking)
+      // 1. Longitudinal Speed Dynamics (W/Up accelerates smoothly; Spacebar also gives slight clutch drive)
       const speedRatio = Math.min(1, b.speedMs / maxSpeedMs);
-      const motorForce = throttle * mode.accelForce * (1 - Math.pow(speedRatio, 2.2));
+      const effectiveDrive = Math.max(throttle, wheeliePull * 0.45);
+      const motorForce = effectiveDrive * mode.accelForce * (1 - Math.pow(speedRatio, 2.2));
       const brakeForce = brake * 22.0;
       const rollingDrag = 0.65 + 0.014 * b.speedMs * b.speedMs;
 
@@ -1464,16 +1494,16 @@
       b.rearWheelRot = (b.rearWheelRot + angularWheelVel * dt) % (Math.PI * 2);
       const frontWheelSpeed = b.pitchDeg > 4 ? b.speedMs * 0.88 : b.speedMs;
       b.frontWheelRot = (b.frontWheelRot + (frontWheelSpeed / wheelRadiusM) * dt) % (Math.PI * 2);
-
-      // 2. Rotational Pitch Physics (Torque around rear axle vs Gravity Pendulum)
+      // 2. Rotational Pitch Physics (Wheelie lifts ONLY when Spacebar / Wheelie Pop is held!)
       const balanceAngleDeg = 64.0 + b.leanInput * 3.5 + (b.activeStunt === 'seatstand' ? -3.0 : 0);
       const angleFromBalanceRad = ((balanceAngleDeg - b.pitchDeg) * Math.PI) / 180;
 
       const gravityGravityScale = 195.0;
       const gravityPitchAccel = -Math.sin(angleFromBalanceRad) * gravityGravityScale;
 
-      const torqueSpeedFactor = Math.max(0.32, 1.05 - speedRatio * 0.65);
-      const throttlePitchAccel = throttle * mode.wheelieTorque * 19.5 * torqueSpeedFactor;
+      const torqueSpeedFactor = Math.max(0.35, 1.05 - speedRatio * 0.55);
+      // Holding W/Up alone keeps the front wheel planted; holding Spacebar pops & feathers the wheelie
+      const throttlePitchAccel = wheeliePull * mode.wheelieTorque * 19.5 * torqueSpeedFactor;
 
       const brakeAuthority = b.speedMs > 1.0 ? 1.0 : 0.55;
       const brakePitchAccel = -brake * 355.0 * brakeAuthority;
@@ -1633,7 +1663,7 @@
 
       // 7. Update DOM HUD Elements & Web Audio
       updateHUD(speedMph);
-      audio.update(speedMph, throttle, brake, b.isScraping, state.paused, state.onFoot);
+      audio.update(speedMph, Math.max(throttle, wheeliePull * 0.6), brake, b.isScraping, state.paused, state.onFoot);
     }
 
     function updateHUD(speedMph) {
@@ -1674,7 +1704,7 @@
         elHudTrickStatus.textContent = 'Wheelie active';
         elHudTrickStatus.className = 'text-white/95 font-bold';
       } else {
-        elHudTrickStatus.textContent = 'Hold Throttle [W/↑] to pop up';
+        elHudTrickStatus.textContent = 'Hold [W/↑] Gas • [Space] Wheelie';
         elHudTrickStatus.className = 'text-white/80 font-semibold';
       }
     }
@@ -1985,32 +2015,32 @@
       const seatMidY = -45 + shockTravel * 0.7;
 
       // 1. Rear & Front Spoke Wheels with Wave Brake Rotors, Calipers & Tire Tread
-      drawSpokeWheel(0, 0, wheelR, rearWheelRot, true, rimColor);
-      drawSpokeWheel(frontAxleX, frontAxleY, wheelR, frontWheelRot, false, rimColor);
+      if (isPlayer && customVargSprites.loaded.rear) {
+        ctx.save();
+        ctx.rotate(rearWheelRot);
+        ctx.drawImage(customVargSprites.rearWheelImg, -wheelR, -wheelR, wheelR * 2, wheelR * 2);
+        ctx.restore();
+      } else {
+        drawSpokeWheel(0, 0, wheelR, rearWheelRot, true, rimColor);
+      }
 
-      // 2. Hydroformed Aluminum Swingarm, Chain Guard & Drive Chain
-      const swingGrad = ctx.createLinearGradient(0, -8, swingarmPivotX, 8);
-      swingGrad.addColorStop(0, '#f4f4f5');
-      swingGrad.addColorStop(0.5, '#d4d4d8');
-      swingGrad.addColorStop(1, '#71717a');
-      ctx.strokeStyle = swingGrad;
-      ctx.lineWidth = 7.5;
-      ctx.lineCap = 'round';
-      ctx.beginPath();
-      ctx.moveTo(0, 0);
-      ctx.lineTo(swingarmPivotX, swingarmPivotY);
-      ctx.stroke();
+      if (isPlayer && customVargSprites.loaded.front) {
+        ctx.save();
+        ctx.translate(frontAxleX, frontAxleY);
+        ctx.rotate(frontWheelRot);
+        ctx.drawImage(customVargSprites.frontWheelImg, -wheelR, -wheelR, wheelR * 2, wheelR * 2);
+        ctx.restore();
+      } else {
+        drawSpokeWheel(frontAxleX, frontAxleY, wheelR, frontWheelRot, false, rimColor);
+      }
 
-      // Swingarm inner recess highlight
-      ctx.strokeStyle = '#52525b';
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.moveTo(7, -1);
-      ctx.lineTo(swingarmPivotX - 5, swingarmPivotY - 1);
-      ctx.stroke();
-
-      // Top & bottom drive chain + chain guide
-      ctx.strokeStyle = '#18181b';
+      // If custom Stark Varg transparent PNG base cutout is loaded, draw it aligned to rear axle (0, 0)!
+      if (isPlayer && customVargSprites.loaded.base) {
+        // 340x210 cutout scaled to in-game wheelbase (156x96 canvas units), rear axle pivot at (36, 74)
+        ctx.drawImage(customVargSprites.baseImg, -36, -74, 156, 96);
+      } else {
+        // 2. Hydroformed Aluminum Swingarm, Chain Guard & Drive Chain
+        const swingGrad = ctx.createLinearGradient(0, -8, swingarmPivotX, 8);
       ctx.lineWidth = 2.2;
       ctx.beginPath();
       ctx.moveTo(0, -8.5);
@@ -2216,19 +2246,22 @@
       ctx.fillRect(headTubeTopX + 6, headTubeTopY - 2, 3.5, 10);
 
       // Tapered Pro-Taper Handlebars, Crossbar Pad & Lever
-      const barX = headTubeTopX - 5;
-      const barY = headTubeTopY - 14;
       ctx.strokeStyle = '#18181b';
       ctx.lineWidth = 4.2;
       ctx.beginPath();
       ctx.moveTo(headTubeTopX - 2, headTubeTopY - 8);
-      ctx.lineTo(barX, barY);
+      ctx.lineTo(headTubeTopX - 5, headTubeTopY - 14);
       ctx.stroke();
       // Grip & Handguard
       ctx.fillStyle = '#27272a';
       ctx.beginPath();
-      ctx.arc(barX, barY, 3.5, 0, Math.PI * 2);
+      ctx.arc(headTubeTopX - 5, headTubeTopY - 14, 3.5, 0, Math.PI * 2);
       ctx.fill();
+      } // End customVargSprites.loaded.base else branch
+
+      // Handlebar & Footpeg anchor coordinates for rider hands and feet
+      const barX = headTubeTopX - 5;
+      const barY = headTubeTopY - 14;
 
       // Footpeg bracket & serrated peg
       const pegX = swingarmPivotX + 2;
