@@ -524,37 +524,120 @@
         </div>
 
         <!-- TAB 4: RIDER -->
-        <div id="tabPanelRider" class="hidden space-y-3">
-          <div class="text-[10px] font-extrabold uppercase tracking-widest text-white/40 mb-1">RIDER OUTFIT &amp; HELMET</div>
-          <div class="space-y-2" id="outfitPicker">
-            <button data-outfit="beach" class="outfit-opt w-full p-3 rounded-xl border border-red-500 bg-white/[0.08] text-left flex items-center justify-between">
-              <div>
-                <div class="font-extrabold text-sm text-white">White Tee + Jorts</div>
-                <div class="text-[11px] text-white/55">Classic Beach Blvd ride-out fit</div>
-              </div>
-              <span class="text-[11px] font-bold text-sky-300">Blue Goggles</span>
-            </button>
-            <button data-outfit="hoodie" class="outfit-opt w-full p-3 rounded-xl border border-white/15 bg-white/[0.03] text-left flex items-center justify-between">
-              <div>
-                <div class="font-extrabold text-sm text-white">Stealth Black Hoodie</div>
-                <div class="text-[11px] text-white/55">All-black night ride-out kit</div>
-              </div>
-              <span class="text-[11px] font-bold text-orange-400">Orange Lens</span>
-            </button>
-            <button data-outfit="jersey" class="outfit-opt w-full p-3 rounded-xl border border-white/15 bg-white/[0.03] text-left flex items-center justify-between">
-              <div>
-                <div class="font-extrabold text-sm text-white">Red Factory MX Jersey</div>
-                <div class="text-[11px] text-white/55">Pro motocross race jersey &amp; white helmet</div>
-              </div>
-              <span class="text-[11px] font-bold text-red-400">Race Kit</span>
-            </button>
-            <button data-outfit="tech" class="outfit-opt w-full p-3 rounded-xl border border-white/15 bg-white/[0.03] text-left flex items-center justify-between">
-              <div>
-                <div class="font-extrabold text-sm text-white">Arctic White MX Kit</div>
-                <div class="text-[11px] text-white/55">Clean white-on-black stunt gear</div>
-              </div>
-              <span class="text-[11px] font-bold text-white/75">Pro Fit</span>
-            </button>
+        <div id="tabPanelRider" class="hidden space-y-4">
+          <!-- Rider Preset -->
+          <div>
+            <div class="text-[11px] font-semibold text-white/60 mb-1.5">Rider</div>
+            <div class="inline-flex items-center gap-1 p-1 rounded-xl bg-white/[0.03] border border-white/10">
+              <button data-rider-field="type" data-val="default" class="rider-pill px-3 py-1.5 rounded-lg text-xs font-bold transition">Default rider</button>
+              <button data-rider-field="type" data-val="santa" class="rider-pill px-3 py-1.5 rounded-lg text-xs font-bold transition">Santa</button>
+            </div>
+            <p class="text-[10px] text-white/40 mt-2">Everything on the rider is free. Mix it up.</p>
+          </div>
+
+          <!-- Helmet Style -->
+          <div>
+            <div class="text-[11px] font-semibold text-white/60 mb-1.5">Helmet</div>
+            <div class="inline-flex flex-wrap items-center gap-1 p-1 rounded-xl bg-white/[0.03] border border-white/10">
+              <button data-rider-field="helmet" data-val="fullface" class="rider-pill px-2.5 py-1.5 rounded-lg text-xs font-bold transition">Full Face</button>
+              <button data-rider-field="helmet" data-val="halfshell" class="rider-pill px-2.5 py-1.5 rounded-lg text-xs font-bold transition">Half shell</button>
+              <button data-rider-field="helmet" data-val="skatelid" class="rider-pill px-2.5 py-1.5 rounded-lg text-xs font-bold transition">Skate lid</button>
+              <button data-rider-field="helmet" data-val="germanhalf" class="rider-pill px-2.5 py-1.5 rounded-lg text-xs font-bold transition">German half</button>
+            </div>
+          </div>
+
+          <!-- Helmet Color -->
+          <div>
+            <div class="text-[11px] font-semibold text-white/60 mb-1.5">Helmet color</div>
+            <label class="inline-flex items-center gap-3 cursor-pointer group">
+              <span id="swatchHelmetColor" class="w-8 h-8 rounded-full border border-white/25 shadow-inner block group-hover:scale-105 transition" style="background:#000000;"></span>
+              <input id="inputHelmetColor" data-rider-color="helmetColor" type="color" value="#000000" class="sr-only" />
+              <span id="hexHelmetColor" class="text-[11px] font-mono text-white/60 uppercase">#000000</span>
+            </label>
+          </div>
+
+          <!-- Visor Color -->
+          <div>
+            <div class="text-[11px] font-semibold text-white/60 mb-1.5">Visor</div>
+            <label class="inline-flex items-center gap-3 cursor-pointer group">
+              <span id="swatchVisorColor" class="w-8 h-8 rounded-full border border-white/25 shadow-inner block group-hover:scale-105 transition" style="background:#ffffff;"></span>
+              <input id="inputVisorColor" data-rider-color="visorColor" type="color" value="#ffffff" class="sr-only" />
+              <span id="hexVisorColor" class="text-[11px] font-mono text-white/60 uppercase">#FFFFFF</span>
+            </label>
+          </div>
+
+          <!-- Ski Mask -->
+          <div>
+            <div class="text-[11px] font-semibold text-white/60 mb-1.5">Ski mask</div>
+            <div class="inline-flex items-center gap-1 p-1 rounded-xl bg-white/[0.03] border border-white/10">
+              <button data-rider-field="skiMask" data-val="none" class="rider-pill px-3 py-1.5 rounded-lg text-xs font-bold transition">None</button>
+              <button data-rider-field="skiMask" data-val="balaclava" class="rider-pill px-3 py-1.5 rounded-lg text-xs font-bold transition">Balaclava</button>
+            </div>
+          </div>
+
+          <!-- Ski Mask Color -->
+          <div>
+            <div class="text-[11px] font-semibold text-white/60 mb-1.5">Ski mask color</div>
+            <label class="inline-flex items-center gap-3 cursor-pointer group">
+              <span id="swatchSkiMaskColor" class="w-8 h-8 rounded-full border border-white/25 shadow-inner block group-hover:scale-105 transition" style="background:#000000;"></span>
+              <input id="inputSkiMaskColor" data-rider-color="skiMaskColor" type="color" value="#000000" class="sr-only" />
+              <span id="hexSkiMaskColor" class="text-[11px] font-mono text-white/60 uppercase">#000000</span>
+            </label>
+          </div>
+
+          <!-- Top Style -->
+          <div>
+            <div class="text-[11px] font-semibold text-white/60 mb-1.5">Top</div>
+            <div class="flex flex-wrap items-center gap-1 p-1 rounded-xl bg-white/[0.03] border border-white/10">
+              <button data-rider-field="top" data-val="oversized" class="rider-pill px-2.5 py-1.5 rounded-lg text-xs font-bold transition">Oversized tee</button>
+              <button data-rider-field="top" data-val="worldbadge" class="rider-pill px-2.5 py-1.5 rounded-lg text-xs font-bold transition">World badge tee</button>
+              <button data-rider-field="top" data-val="hearttee" class="rider-pill px-2.5 py-1.5 rounded-lg text-xs font-bold transition">Heart tee</button>
+              <button data-rider-field="top" data-val="hoodie" class="rider-pill px-2.5 py-1.5 rounded-lg text-xs font-bold transition">Hoodie</button>
+              <button data-rider-field="top" data-val="techfleece" class="rider-pill px-2.5 py-1.5 rounded-lg text-xs font-bold transition">Tech fleece zip</button>
+              <button data-rider-field="top" data-val="trackjacket" class="rider-pill px-2.5 py-1.5 rounded-lg text-xs font-bold transition">Track jacket</button>
+            </div>
+          </div>
+
+          <!-- Top Color -->
+          <div>
+            <div class="text-[11px] font-semibold text-white/60 mb-1.5">Top color</div>
+            <label class="inline-flex items-center gap-3 cursor-pointer group">
+              <span id="swatchTopColor" class="w-8 h-8 rounded-full border border-white/25 shadow-inner block group-hover:scale-105 transition" style="background:#ffffff;"></span>
+              <input id="inputTopColor" data-rider-color="topColor" type="color" value="#ffffff" class="sr-only" />
+              <span id="hexTopColor" class="text-[11px] font-mono text-white/60 uppercase">#FFFFFF</span>
+            </label>
+          </div>
+
+          <!-- Print Color -->
+          <div>
+            <div class="text-[11px] font-semibold text-white/60 mb-1.5">Print</div>
+            <label class="inline-flex items-center gap-3 cursor-pointer group">
+              <span id="swatchPrintColor" class="w-8 h-8 rounded-full border border-white/25 shadow-inner block group-hover:scale-105 transition" style="background:#ff94fb;"></span>
+              <input id="inputPrintColor" data-rider-color="printColor" type="color" value="#ff94fb" class="sr-only" />
+              <span id="hexPrintColor" class="text-[11px] font-mono text-white/60 uppercase">#FF94FB</span>
+            </label>
+          </div>
+
+          <!-- Pants Style -->
+          <div>
+            <div class="text-[11px] font-semibold text-white/60 mb-1.5">Pants</div>
+            <div class="flex flex-wrap items-center gap-1 p-1 rounded-xl bg-white/[0.03] border border-white/10">
+              <button data-rider-field="pants" data-val="straight" class="rider-pill px-2.5 py-1.5 rounded-lg text-xs font-bold transition">Straight jeans</button>
+              <button data-rider-field="pants" data-val="baggy" class="rider-pill px-2.5 py-1.5 rounded-lg text-xs font-bold transition">Baggy jeans</button>
+              <button data-rider-field="pants" data-val="flares" class="rider-pill px-2.5 py-1.5 rounded-lg text-xs font-bold transition">Stacked flares</button>
+              <button data-rider-field="pants" data-val="jorts" class="rider-pill px-2.5 py-1.5 rounded-lg text-xs font-bold transition">Jorts</button>
+              <button data-rider-field="pants" data-val="shorts" class="rider-pill px-2.5 py-1.5 rounded-lg text-xs font-bold transition">Shorts</button>
+            </div>
+          </div>
+
+          <!-- Pants Color -->
+          <div>
+            <div class="text-[11px] font-semibold text-white/60 mb-1.5">Pants color</div>
+            <label class="inline-flex items-center gap-3 cursor-pointer group">
+              <span id="swatchPantsColor" class="w-8 h-8 rounded-full border border-white/25 shadow-inner block group-hover:scale-105 transition" style="background:#98c3f0;"></span>
+              <input id="inputPantsColor" data-rider-color="pantsColor" type="color" value="#98c3f0" class="sr-only" />
+              <span id="hexPantsColor" class="text-[11px] font-mono text-white/60 uppercase">#98C3F0</span>
+            </label>
           </div>
         </div>
 
@@ -635,6 +718,8 @@
     // ============================================================================
     const canvas = document.getElementById('gameCanvas');
     let ctx = canvas.getContext('2d');
+    const garagePreviewCanvas = document.getElementById('garagePreviewCanvas');
+    const gCtx = garagePreviewCanvas.getContext('2d');
 
     let width = window.innerWidth;
     let height = window.innerHeight;
@@ -647,6 +732,15 @@
       canvas.width = Math.floor(width * dpr);
       canvas.height = Math.floor(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      if (garagePreviewCanvas) {
+        const rect = garagePreviewCanvas.getBoundingClientRect();
+        if (rect.width > 0 && rect.height > 0) {
+          garagePreviewCanvas.width = Math.floor(rect.width * dpr);
+          garagePreviewCanvas.height = Math.floor(rect.height * dpr);
+          gCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+      }
     }
     window.addEventListener('resize', resizeCanvas);
     resizeCanvas();
@@ -865,6 +959,7 @@
       cameraZoom: 1.84,
       cameraOffsetX: 0,
       isGarageOpen: false,
+      activeGarageTab: 'bikes',
       bannerTimer: 0,
       showTouchControls: true,
       showCrew: true,
@@ -876,42 +971,58 @@
       rimColor: '#3f3f46',
       seatColor: '#09090b',
       headlightColor: '#fef08a',
-      outfit: 'beach',
+      rider: {
+        type: 'default',
+        helmet: 'halfshell',
+        helmetColor: '#0c0c0e',
+        visorColor: '#ffffff',
+        skiMask: 'balaclava',
+        skiMaskColor: '#0c0c0e',
+        top: 'hearttee',
+        topColor: '#ffffff',
+        printColor: '#ff94fb',
+        pants: 'jorts',
+        pantsColor: '#98c3f0',
+        skinColor: '#c98e63'
+      },
       powerModeIdx: 2,
       activeBuildSlot: 0,
       buildSlots: [
-        { label: '1 • Varg', bikeModel: 'varg', bikeColor: '#dc2626', forkColor: '#b47b38', rimColor: '#3f3f46', seatColor: '#09090b', headlightColor: '#fef08a', outfit: 'beach', powerModeIdx: 2 },
+        {
+          label: '1 • Varg', bikeModel: 'varg', bikeColor: '#dc2626', forkColor: '#b47b38', rimColor: '#3f3f46',
+          seatColor: '#09090b', headlightColor: '#fef08a', powerModeIdx: 2,
+          rider: {
+            type: 'default', helmet: 'halfshell', helmetColor: '#0c0c0e', visorColor: '#ffffff',
+            skiMask: 'balaclava', skiMaskColor: '#0c0c0e', top: 'hearttee', topColor: '#ffffff',
+            printColor: '#ff94fb', pants: 'jorts', pantsColor: '#98c3f0', skinColor: '#c98e63'
+          }
+        },
         null,
         null
       ],
 
       bike: {
-        speedMs: 6.5,
+        speedMs: 0,
         pitchDeg: 0,
         pitchVelDeg: 0,
         rearWheelRot: 0,
         frontWheelRot: 0,
         frontForkComp: 0,
-        frontForkVel: 0,
-        rearShockComp: 0,
-        rearShockVel: 0,
-        isWheelie: false,
-        isScraping: false,
-        inBalanceZone: false,
         activeStunt: 'none',
         stuntBlend: 0,
         leanInput: 0,
-        downed: false,
+        isScraping: false,
+        inBalancePoint: false,
         downedWorldX: 0,
-        downedSlideVel: 0,
+        downedVelMs: 0,
         layFlatBlend: 0
       },
 
       walker: {
         worldX: 0,
-        vx: 0,
-        vy: 0,
+        velX: 0,
         yOffset: 0,
+        velY: 0,
         tumbleTimer: 0,
         facing: 1,
         walkCycle: 0,
@@ -919,185 +1030,71 @@
       }
     };
 
-    const keys = {
+    const input = {
       throttle: false,
-      wheelie: false,
+      wheeliePop: false,
       brake: false,
       leanBack: false,
-      leanForward: false
+      leanForward: false,
+      rockerUp: false,
+      rockerDown: false,
+      walkLeft: false,
+      walkRight: false
     };
 
-    // ============================================================================
-    // GAMEPAD / CONTROLLER SUPPORT
-    // ============================================================================
     const gamepadState = {
       connected: false,
       name: '',
-      throttle: 0,
-      brake: 0,
-      wheelie: false,
-      lean: 0,
-      prevButtons: []
+      throttleAnalog: 0,
+      brakeAnalog: 0,
+      wheelieBtn: false,
+      leanAxis: 0,
+      prevButtons: {}
     };
 
-    function updateGamepadStatusUI() {
-      const statusEl = document.getElementById('pauseGamepadStatus');
-      if (!statusEl) return;
-      if (gamepadState.connected) {
-        statusEl.textContent = `Controller Active: ${gamepadState.name}`;
-        statusEl.className = 'mt-2.5 text-[11px] font-bold text-emerald-400';
-      } else {
-        statusEl.textContent = 'No controller connected — plug in or press any button';
-        statusEl.className = 'mt-2.5 text-[11px] font-bold text-white/55';
-      }
-    }
-
-    window.addEventListener('gamepadconnected', (e) => {
-      gamepadState.connected = true;
-      gamepadState.name = e.gamepad.id.slice(0, 36);
-      updateGamepadStatusUI();
-      if (state.screen === 'playing') {
-        showBanner('CONTROLLER CONNECTED', 'RT Gas • A/RB Wheelie • LT Brake • D-Pad ↑/↓ HP', 'text-emerald-300');
-      }
-    });
-
-    window.addEventListener('gamepaddisconnected', () => {
-      gamepadState.connected = false;
-      gamepadState.name = '';
-      gamepadState.throttle = 0;
-      gamepadState.brake = 0;
-      gamepadState.wheelie = false;
-      gamepadState.lean = 0;
-      gamepadState.prevButtons = [];
-      updateGamepadStatusUI();
-    });
-
-    function pollGamepad() {
-      if (!navigator.getGamepads) return;
-      const pads = navigator.getGamepads();
-      let gp = null;
-      for (let i = 0; i < pads.length; i++) {
-        if (pads[i] && pads[i].connected) {
-          gp = pads[i];
-          break;
-        }
-      }
-
-      if (!gp) {
-        if (gamepadState.connected) {
-          gamepadState.connected = false;
-          gamepadState.throttle = 0;
-          gamepadState.brake = 0;
-          gamepadState.wheelie = false;
-          gamepadState.lean = 0;
-          updateGamepadStatusUI();
-        }
-        return;
-      }
-
-      if (!gamepadState.connected) {
-        gamepadState.connected = true;
-        gamepadState.name = gp.id.slice(0, 36);
-        updateGamepadStatusUI();
-      }
-
-      const isPressed = (idx) => !!(gp.buttons[idx] && gp.buttons[idx].pressed);
-      const justPressed = (idx) => isPressed(idx) && !gamepadState.prevButtons[idx];
-      const analogVal = (idx) => (gp.buttons[idx] ? gp.buttons[idx].value : 0);
-
-      // Analog triggers: RT / R2 (7) = Gas, LT / L2 (6) = Rear Brake
-      const rt = analogVal(7);
-      const lt = analogVal(6);
-      gamepadState.throttle = rt > 0.06 ? rt : 0;
-      gamepadState.brake = lt > 0.06 ? lt : 0;
-
-      // Wheelie hold: A / Cross (0) or RB / R1 (5)
-      gamepadState.wheelie = isPressed(0) || isPressed(5);
-
-      // Lean / On-foot Walk: Left Stick X (axis 0) or D-Pad Left (14) / Right (15)
-      const axisX = gp.axes[0] || 0;
-      let leanVal = Math.abs(axisX) > 0.18 ? axisX : 0;
-      if (isPressed(14)) leanVal = -1;
-      if (isPressed(15)) leanVal = 1;
-      gamepadState.lean = leanVal;
-
-      if (gamepadState.throttle > 0.1 || gamepadState.wheelie || justPressed(9)) {
-        audio.resume();
-      }
-
-      if (state.screen === 'menu') {
-        if (justPressed(0) || justPressed(9)) {
-          if (state.isGarageOpen) closeGarage();
-          else if (!settingsOverlay.classList.contains('hidden')) settingsOverlay.classList.add('hidden');
-          else enterGame();
-        }
-      } else if (state.screen === 'playing') {
-        if (justPressed(9)) {
-          if (state.isGarageOpen) closeGarage();
-          else {
-            state.paused = !state.paused;
-            pauseOverlay.classList.toggle('hidden', !state.paused);
-          }
-        }
-
-        if (!state.paused) {
-          // D-Pad Up (12) / Down (13) = Shift HP Mode
-          if (justPressed(12)) changePowerMode(1);
-          if (justPressed(13)) changePowerMode(-1);
-
-          if (state.onFoot) {
-            if (justPressed(0) || justPressed(2) || justPressed(3)) {
-              tryMountBike();
-            }
-          } else {
-            // Stunts: X (2) = No-Hander, Y (3) = Seat Stand, B (1) = One-Hander
-            if (justPressed(2)) setStunt('nohander');
-            if (justPressed(3)) setStunt('seatstand');
-            if (justPressed(1)) setStunt('onehander');
-          }
-        }
-      }
-
-      gamepadState.prevButtons = gp.buttons.map((b) => !!b.pressed);
-    }
-
-    // ============================================================================
-    // ENVIRONMENT DATA: PALMS, UMBRELLAS, CREW RIDERS & PARTICLES
-    // ============================================================================
     const particles = [];
     const palmTrees = [];
-    for (let i = 0; i < 16; i++) {
+    for (let i = 0; i < 18; i++) {
       palmTrees.push({
         x: i * 240 + (Math.random() * 80 - 40),
-        scale: 0.88 + Math.random() * 0.34,
-        lean: (Math.random() - 0.5) * 0.28,
-        fronds: 6 + Math.floor(Math.random() * 2)
-      });
-    }
-
-    const beachUmbrellas = [];
-    const umbrellaColors = ['#ef4444', '#f472b6', '#fbbf24', '#38bdf8', '#f97316'];
-    for (let i = 0; i < 18; i++) {
-      beachUmbrellas.push({
-        x: i * 190 + Math.random() * 110,
-        yOffset: 10 + Math.random() * 32,
-        color: umbrellaColors[i % umbrellaColors.length],
-        size: 16 + Math.random() * 8
+        height: 155 + Math.random() * 65,
+        lean: 0.14 + Math.random() * 0.14
       });
     }
 
     const aiRiders = [
-      { name: 'maya_hype', relX: -140, laneOffset: -18, bikeColor: '#f8fafc', forkColor: '#cbd5e1', rimColor: '#f97316', outfit: 'hoodie', bikeModel: 'lightbee', pitchDeg: 18, targetPitch: 52, wheelRot: 0, timer: 1.5, speedOffset: 0.6 },
-      { name: 'soflo_kyle', relX: 290, laneOffset: -24, bikeColor: '#0284c7', forkColor: '#b47b38', rimColor: '#eab308', outfit: 'jersey', bikeModel: 'ultrabee', pitchDeg: 58, targetPitch: 64, wheelRot: 0, timer: 3.0, speedOffset: -0.4 },
-      { name: 'surron_jay', relX: 620, laneOffset: -12, bikeColor: '#65a30d', forkColor: '#27272a', rimColor: '#3f3f46', outfit: 'beach', bikeModel: 'talaria', pitchDeg: 8, targetPitch: 0, wheelRot: 0, timer: 2.2, speedOffset: 0.9 },
-      { name: 'varg_danny', relX: -480, laneOffset: -22, bikeColor: '#dc2626', forkColor: '#b47b38', rimColor: '#38bdf8', outfit: 'tech', bikeModel: 'varg', pitchDeg: 45, targetPitch: 62, wheelRot: 0, timer: 1.8, speedOffset: 1.2 }
+      {
+        name: 'maya_hype', relX: -140, laneOffset: -18, bikeColor: '#f8fafc', forkColor: '#cbd5e1', rimColor: '#f97316',
+        bikeModel: 'lightbee', pitchDeg: 18, targetPitch: 52, wheelRot: 0, timer: 1.5, speedOffset: 0.6,
+        rider: { type: 'default', helmet: 'fullface', helmetColor: '#f8fafc', visorColor: '#38bdf8', skiMask: 'none', skiMaskColor: '#111111', top: 'hoodie', topColor: '#e2e8f0', printColor: '#38bdf8', pants: 'baggy', pantsColor: '#1e3a5f', skinColor: '#d4a373' }
+      },
+      {
+        name: 'soflo_kyle', relX: 290, laneOffset: -24, bikeColor: '#0284c7', forkColor: '#b47b38', rimColor: '#eab308',
+        bikeModel: 'ultrabee', pitchDeg: 58, targetPitch: 64, wheelRot: 0, timer: 3.0, speedOffset: -0.4,
+        rider: { type: 'default', helmet: 'skatelid', helmetColor: '#111111', visorColor: '#fbbf24', skiMask: 'balaclava', skiMaskColor: '#18181b', top: 'techfleece', topColor: '#18181b', printColor: '#38bdf8', pants: 'straight', pantsColor: '#27272a', skinColor: '#c98e63' }
+      },
+      {
+        name: 'surron_jay', relX: 620, laneOffset: -12, bikeColor: '#65a30d', forkColor: '#27272a', rimColor: '#3f3f46',
+        bikeModel: 'talaria', pitchDeg: 8, targetPitch: 0, wheelRot: 0, timer: 2.2, speedOffset: 0.9,
+        rider: { type: 'default', helmet: 'halfshell', helmetColor: '#18181b', visorColor: '#ffffff', skiMask: 'balaclava', skiMaskColor: '#09090b', top: 'oversized', topColor: '#18181b', printColor: '#a3e635', pants: 'jorts', pantsColor: '#60a5fa', skinColor: '#8d5524' }
+      },
+      {
+        name: 'varg_danny', relX: -480, laneOffset: -22, bikeColor: '#dc2626', forkColor: '#b47b38', rimColor: '#38bdf8',
+        bikeModel: 'varg', pitchDeg: 45, targetPitch: 62, wheelRot: 0, timer: 1.8, speedOffset: 1.2,
+        rider: { type: 'default', helmet: 'fullface', helmetColor: '#dc2626', visorColor: '#18181b', skiMask: 'none', skiMaskColor: '#111111', top: 'trackjacket', topColor: '#18181b', printColor: '#ef4444', pants: 'flares', pantsColor: '#3f3f46', skinColor: '#d6a37a' }
+      }
     ];
 
     // ============================================================================
-    // DOM REFERENCES
+    // HUD & DOM ELEMENT REFERENCES
     // ============================================================================
     const mainMenuOverlay = document.getElementById('mainMenuOverlay');
     const gameplayHud = document.getElementById('gameplayHud');
+    const garageOverlay = document.getElementById('garageOverlay');
+    const settingsOverlay = document.getElementById('settingsOverlay');
+    const pauseOverlay = document.getElementById('pauseOverlay');
+    const onFootBanner = document.getElementById('onFootBanner');
+
     const hudScore = document.getElementById('hudScore');
     const hudFlowMult = document.getElementById('hudFlowMult');
     const hudFlowBar = document.getElementById('hudFlowBar');
@@ -1113,190 +1110,100 @@
     const centerBanner = document.getElementById('centerBanner');
     const bannerTitle = document.getElementById('bannerTitle');
     const bannerSub = document.getElementById('bannerSub');
-    const onFootBanner = document.getElementById('onFootBanner');
-    const onFootTitle = document.getElementById('onFootTitle');
-    const onFootBikeGap = document.getElementById('onFootBikeGap');
-    const onFootScore = document.getElementById('onFootScore');
-    const onFootDist = document.getElementById('onFootDist');
+
     const rideControlsRow = document.getElementById('rideControlsRow');
     const walkControlsRow = document.getElementById('walkControlsRow');
     const stuntButtonsRow = document.getElementById('stuntButtonsRow');
-    const pauseOverlay = document.getElementById('pauseOverlay');
-    const garageOverlay = document.getElementById('garageOverlay');
-    const settingsOverlay = document.getElementById('settingsOverlay');
-    const garagePreviewCanvas = document.getElementById('garagePreviewCanvas');
-    const gCtx = garagePreviewCanvas.getContext('2d');
 
     hudBest.textContent = state.bestDistFt.toLocaleString();
-    menuBestDist.textContent = `${state.bestDistFt.toLocaleString()} ft`;
+    menuBestDist.textContent = state.bestDistFt.toLocaleString() + ' ft';
 
-    // ============================================================================
-    // UI HELPERS & NAVIGATION
-    // ============================================================================
     function showBanner(title, sub, colorClass = 'text-amber-300') {
       bannerTitle.textContent = title;
       bannerTitle.className = `text-lg sm:text-2xl font-black uppercase tracking-wider hud-shadow ${colorClass}`;
       bannerSub.textContent = sub;
       centerBanner.style.opacity = '1';
-      state.bannerTimer = 1.65;
+      state.bannerTimer = 1.4;
     }
 
     function updatePowerModeUI() {
-      const mode = POWER_MODES[state.powerModeIdx];
-      hudPowerLabel.textContent = mode.name;
-      const badge = document.getElementById('garageActivePowerBadge');
-      if (badge) badge.textContent = mode.name;
-      let dotsHtml = '';
+      const pm = POWER_MODES[state.powerModeIdx];
+      hudPowerLabel.textContent = pm.name;
+      powerDots.innerHTML = '';
       for (let i = 0; i < 3; i++) {
-        dotsHtml += `<span class="w-1.5 h-1.5 rounded-full ${i < mode.dots ? 'bg-white' : 'bg-white/30'}"></span>`;
+        const dot = document.createElement('span');
+        dot.className = `w-1.5 h-1.5 rounded-full ${i < pm.dots ? 'bg-white' : 'bg-white/25'}`;
+        powerDots.appendChild(dot);
       }
-      powerDots.innerHTML = dotsHtml;
+      const badge = document.getElementById('garageActivePowerBadge');
+      if (badge) badge.textContent = pm.name;
+    }
+
+    function stepPowerMode(dir) {
+      audio.resume();
+      const next = Math.max(0, Math.min(POWER_MODES.length - 1, state.powerModeIdx + dir));
+      if (next !== state.powerModeIdx) {
+        state.powerModeIdx = next;
+        updatePowerModeUI();
+        syncGarageUI();
+        showBanner(POWER_MODES[state.powerModeIdx].name + ' MODE', dir > 0 ? 'Power Tuned Up' : 'Power Tuned Down', 'text-orange-300');
+      }
     }
 
     function updateStuntButtonsUI() {
+      const active = state.bike.activeStunt;
       document.querySelectorAll('[data-stunt]').forEach((btn) => {
-        const active = state.bike.activeStunt === btn.dataset.stunt;
-        btn.className = active
-          ? 'px-2.5 py-1.5 rounded-xl bg-amber-400 text-gray-950 border border-white font-black text-[11px] transition active:scale-95 shadow-md'
+        const isSel = btn.dataset.stunt === active;
+        btn.className = isSel
+          ? 'px-2.5 py-1.5 rounded-xl bg-amber-400 text-gray-950 border border-white text-[11px] font-black transition active:scale-95 shadow-lg'
           : 'px-2.5 py-1.5 rounded-xl bg-black/50 hover:bg-black/70 border border-white/15 text-[11px] font-bold transition active:scale-95';
       });
     }
 
-    function setStunt(stuntName) {
-      if (state.onFoot || state.paused || state.screen !== 'playing') return;
-      if (state.bike.pitchDeg < 14) {
-        showBanner('POP A WHEELIE FIRST!', 'Hold [Space] to lift the front wheel', 'text-white');
-        return;
-      }
+    function toggleStunt(stuntName) {
+      if (state.screen !== 'play' || state.paused || state.onFoot) return;
       state.bike.activeStunt = state.bike.activeStunt === stuntName ? 'none' : stuntName;
       updateStuntButtonsUI();
       if (state.bike.activeStunt !== 'none') {
-        const names = { nohander: 'NO-HANDER ON', seatstand: 'SEAT STAND ON', onehander: 'ONE-HANDER ON' };
-        showBanner(names[stuntName], 'Bonus Flow Multiplier!', 'text-sky-300');
+        const labels = { nohander: 'NO-HANDER!', seatstand: 'SEAT STAND!', onehander: 'ONE-HANDER!' };
+        showBanner(labels[stuntName], '+2x Stunt Flow Bonus', 'text-sky-300');
       }
     }
-
-    function enterGame() {
-      audio.resume();
-      state.screen = 'playing';
-      state.paused = false;
-      state.isGarageOpen = false;
-      mainMenuOverlay.classList.add('hidden');
-      garageOverlay.classList.add('hidden');
-      settingsOverlay.classList.add('hidden');
-      pauseOverlay.classList.add('hidden');
-      gameplayHud.classList.remove('hidden');
-
-      state.onFoot = false;
-      state.crashed = false;
-      state.score = 0;
-      state.currentWheelieFt = 0;
-      state.flowMult = 1;
-      state.flowProgress = 0;
-      state.cameraOffsetX = 0;
-
-      const b = state.bike;
-      b.speedMs = 6.5;
-      b.pitchDeg = 0;
-      b.pitchVelDeg = 0;
-      b.activeStunt = 'none';
-      b.downed = false;
-      b.layFlatBlend = 0;
-
-      onFootBanner.classList.add('hidden');
-      walkControlsRow.classList.add('hidden');
-      rideControlsRow.classList.toggle('hidden', !state.showTouchControls);
-      stuntButtonsRow.classList.remove('hidden');
-      updateStuntButtonsUI();
-      updatePowerModeUI();
-      showBanner('BEACH BOULEVARD', '[W/↑] Gas • [Space] Wheelie • [S/↓] Brake', 'text-amber-300');
-    }
-
-    function returnToMainMenu() {
-      state.screen = 'menu';
-      state.paused = false;
-      state.onFoot = false;
-      state.crashed = false;
-      state.bike.downed = false;
-      state.bike.layFlatBlend = 0;
-      state.bike.activeStunt = 'none';
-      pauseOverlay.classList.add('hidden');
-      gameplayHud.classList.add('hidden');
-      mainMenuOverlay.classList.remove('hidden');
-      menuBestDist.textContent = `${state.bestDistFt.toLocaleString()} ft`;
-    }
-
-    function openGarage() {
-      state.isGarageOpen = true;
-      if (state.screen === 'playing') {
-        state.paused = true;
-        pauseOverlay.classList.add('hidden');
-      } else {
-        mainMenuOverlay.classList.add('hidden');
-      }
-      garageOverlay.classList.remove('hidden');
-      syncGarageUI();
-      resizeGarageCanvas();
-    }
-
-    function closeGarage() {
-      state.isGarageOpen = false;
-      garageOverlay.classList.add('hidden');
-      if (state.screen === 'playing') {
-        state.paused = false;
-      } else {
-        mainMenuOverlay.classList.remove('hidden');
-      }
-    }
-
-    function resizeGarageCanvas() {
-      if (!garagePreviewCanvas) return;
-      const rect = garagePreviewCanvas.getBoundingClientRect();
-      if (rect.width <= 0 || rect.height <= 0) return;
-      garagePreviewCanvas.width = Math.floor(rect.width * dpr);
-      garagePreviewCanvas.height = Math.floor(rect.height * dpr);
-      gCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    }
-    window.addEventListener('resize', resizeGarageCanvas);
 
     function syncGarageUI() {
       const meta = BIKE_CATALOG[state.bikeModel] || BIKE_CATALOG.varg;
       document.getElementById('garageStageTitle').textContent = meta.title;
-      document.getElementById('garageStageSub').textContent = `${POWER_MODES[state.powerModeIdx].name} • ${meta.sub.split('•')[1] || meta.sub}`;
+      document.getElementById('garageStageSub').textContent = meta.sub;
       document.getElementById('garageActivePowerBadge').textContent = POWER_MODES[state.powerModeIdx].name;
 
-      document.querySelectorAll('.bike-select-card').forEach((btn) => {
-        const active = btn.dataset.bikeId === state.bikeModel;
-        btn.className = active
-          ? 'bike-select-card w-full text-left p-3.5 rounded-xl border border-red-500 bg-white/[0.08] flex items-center justify-between transition'
+      document.querySelectorAll('.bike-select-card').forEach((card) => {
+        const active = card.dataset.bikeId === state.bikeModel;
+        card.className = active
+          ? 'bike-select-card w-full text-left p-3.5 rounded-xl border border-red-500 bg-white/[0.06] flex items-center justify-between transition'
           : 'bike-select-card w-full text-left p-3.5 rounded-xl border border-white/10 bg-white/[0.02] hover:bg-white/[0.05] flex items-center justify-between transition';
       });
 
       document.querySelectorAll('.tune-opt').forEach((btn) => {
         const active = parseInt(btn.dataset.tune, 10) === state.powerModeIdx;
-        btn.className = active
-          ? 'tune-opt w-full p-3 rounded-xl border border-red-500 bg-white/[0.08] text-left flex items-center justify-between'
-          : 'tune-opt w-full p-3 rounded-xl border border-white/15 bg-white/[0.03] text-left flex items-center justify-between';
+        btn.style.borderColor = active ? '#ef4444' : 'rgba(255,255,255,0.15)';
+        btn.style.background = active ? 'rgba(255,255,255,0.08)' : 'rgba(255,255,255,0.03)';
       });
 
       document.querySelectorAll('.fork-opt').forEach((btn) => {
         const active = btn.dataset.fork === state.forkColor;
-        btn.className = active
-          ? 'fork-opt py-2.5 px-3 rounded-xl border border-red-500 bg-white/[0.08] font-bold text-xs flex items-center gap-2'
-          : 'fork-opt py-2.5 px-3 rounded-xl border border-white/15 bg-white/[0.03] font-bold text-xs flex items-center gap-2';
+        btn.style.borderColor = active ? '#ef4444' : 'rgba(255,255,255,0.15)';
+        btn.style.background = active ? 'rgba(255,255,255,0.08)' : 'rgba(255,255,255,0.03)';
       });
 
       document.querySelectorAll('.color-opt').forEach((btn) => {
         const active = btn.dataset.color === state.bikeColor;
-        btn.style.outline = active ? '2px solid #ef4444' : 'none';
-        btn.style.outlineOffset = '2px';
+        btn.style.borderColor = active ? '#ef4444' : 'rgba(255,255,255,0.15)';
       });
 
       document.querySelectorAll('.rim-opt').forEach((btn) => {
         const active = btn.dataset.rim === state.rimColor;
-        btn.className = active
-          ? 'rim-opt py-2.5 px-3 rounded-xl border border-red-500 bg-white/[0.08] font-bold text-xs'
-          : 'rim-opt py-2.5 px-3 rounded-xl border border-white/15 bg-white/[0.03] font-bold text-xs';
+        btn.style.borderColor = active ? '#ef4444' : 'rgba(255,255,255,0.15)';
+        btn.style.background = active ? 'rgba(255,255,255,0.08)' : 'rgba(255,255,255,0.03)';
       });
 
       document.querySelectorAll('.seat-opt').forEach((btn) => {
@@ -1309,26 +1216,102 @@
         btn.style.borderColor = active ? '#ef4444' : 'rgba(255,255,255,0.15)';
       });
 
-      document.querySelectorAll('.outfit-opt').forEach((btn) => {
-        const active = btn.dataset.outfit === state.outfit;
+      document.querySelectorAll('.rider-pill').forEach((btn) => {
+        const field = btn.dataset.riderField;
+        const active = state.rider[field] === btn.dataset.val;
         btn.className = active
-          ? 'outfit-opt w-full p-3 rounded-xl border border-red-500 bg-white/[0.08] text-left flex items-center justify-between'
-          : 'outfit-opt w-full p-3 rounded-xl border border-white/15 bg-white/[0.03] text-left flex items-center justify-between';
+          ? 'rider-pill px-2.5 py-1.5 rounded-lg text-xs font-extrabold bg-white text-gray-950 shadow-sm transition'
+          : 'rider-pill px-2.5 py-1.5 rounded-lg text-xs font-semibold text-white/55 hover:text-white transition';
       });
+
+      const colorMap = [
+        ['helmetColor', 'swatchHelmetColor', 'inputHelmetColor', 'hexHelmetColor'],
+        ['visorColor', 'swatchVisorColor', 'inputVisorColor', 'hexVisorColor'],
+        ['skiMaskColor', 'swatchSkiMaskColor', 'inputSkiMaskColor', 'hexSkiMaskColor'],
+        ['topColor', 'swatchTopColor', 'inputTopColor', 'hexTopColor'],
+        ['printColor', 'swatchPrintColor', 'inputPrintColor', 'hexPrintColor'],
+        ['pantsColor', 'swatchPantsColor', 'inputPantsColor', 'hexPantsColor']
+      ];
+      for (const [key, swatchId, inputId, hexId] of colorMap) {
+        const val = state.rider[key];
+        const sw = document.getElementById(swatchId);
+        const inp = document.getElementById(inputId);
+        const hx = document.getElementById(hexId);
+        if (sw) sw.style.background = val;
+        if (inp) inp.value = val;
+        if (hx) hx.textContent = val.toUpperCase();
+      }
 
       document.querySelectorAll('.build-slot-btn').forEach((btn) => {
         const idx = parseInt(btn.dataset.slot, 10);
         const slot = state.buildSlots[idx];
         btn.textContent = slot ? slot.label : `${idx + 1} empty`;
-        btn.className = idx === state.activeBuildSlot
+        const active = idx === state.activeBuildSlot;
+        btn.className = active
           ? 'build-slot-btn flex-1 py-1.5 px-2 rounded-lg border border-red-500 bg-red-500/10 text-white font-bold truncate'
           : 'build-slot-btn flex-1 py-1.5 px-2 rounded-lg border border-white/15 bg-white/5 text-white/60 font-semibold truncate';
       });
     }
 
-    // ============================================================================
-    // LOOP-OUT EJECTION & WALK-BACK-TO-BIKE LOGIC
-    // ============================================================================
+    function openGarage() {
+      state.isGarageOpen = true;
+      pauseOverlay.classList.add('hidden');
+      garageOverlay.classList.remove('hidden');
+      syncGarageUI();
+      setTimeout(resizeCanvas, 20);
+    }
+
+    function closeGarage() {
+      state.isGarageOpen = false;
+      garageOverlay.classList.add('hidden');
+      if (state.screen === 'play') {
+        state.paused = false;
+      }
+    }
+
+    function enterGame() {
+      audio.resume();
+      state.screen = 'play';
+      state.paused = false;
+      state.onFoot = false;
+      state.crashed = false;
+      state.score = 0;
+      state.currentWheelieFt = 0;
+      state.flowMult = 1;
+      state.flowProgress = 0;
+      state.cameraOffsetX = 0;
+      state.cameraZoom = state.baseZoom;
+
+      state.bike.speedMs = 6;
+      state.bike.pitchDeg = 0;
+      state.bike.pitchVelDeg = 0;
+      state.bike.activeStunt = 'none';
+      state.bike.stuntBlend = 0;
+      state.bike.layFlatBlend = 0;
+
+      mainMenuOverlay.classList.add('hidden');
+      gameplayHud.classList.remove('hidden');
+      pauseOverlay.classList.add('hidden');
+      onFootBanner.classList.add('hidden');
+      rideControlsRow.classList.toggle('hidden', !state.showTouchControls);
+      stuntButtonsRow.classList.toggle('hidden', !state.showTouchControls);
+      walkControlsRow.classList.add('hidden');
+      updateStuntButtonsUI();
+      showBanner('BEACH BOULEVARD', 'Hold [W] Gas • Hold [Space] to Wheelie!', 'text-amber-300');
+    }
+
+    function returnToMainMenu() {
+      state.screen = 'menu';
+      state.paused = false;
+      state.onFoot = false;
+      state.crashed = false;
+      mainMenuOverlay.classList.remove('hidden');
+      gameplayHud.classList.add('hidden');
+      pauseOverlay.classList.add('hidden');
+      onFootBanner.classList.add('hidden');
+      menuBestDist.textContent = state.bestDistFt.toLocaleString() + ' ft';
+    }
+
     function triggerLoopOut() {
       if (state.onFoot) return;
       state.onFoot = true;
@@ -1337,108 +1320,67 @@
       state.cameraShake = 14;
 
       const b = state.bike;
-      b.downed = true;
-      b.downedWorldX = state.worldX;
-      b.downedSlideVel = Math.max(6.5, b.speedMs * 0.92);
+      b.downedWorldX = state.worldX + 2.6;
+      b.downedVelMs = Math.max(5.5, b.speedMs * 0.72);
       b.layFlatBlend = 0;
       b.activeStunt = 'none';
+      b.stuntBlend = 0;
+      updateStuntButtonsUI();
 
-      const w = state.walker;
-      w.worldX = state.worldX - 1.2;
-      w.vx = Math.max(1.5, b.speedMs * 0.28);
-      w.vy = 4.2;
-      w.yOffset = 10;
-      w.tumbleTimer = 0.85;
-      w.facing = 1;
-      w.walkCycle = 0;
+      state.walker.worldX = state.worldX - 1.2;
+      state.walker.velX = Math.max(1.5, b.speedMs * 0.25);
+      state.walker.yOffset = 10;
+      state.walker.velY = 3.2;
+      state.walker.tumbleTimer = 0.75;
+      state.walker.facing = 1;
 
-      onFootTitle.textContent = 'LOOPED OUT!';
-      onFootScore.textContent = Math.floor(state.score).toLocaleString();
-      onFootDist.textContent = `${Math.floor(state.currentWheelieFt)} ft`;
+      document.getElementById('onFootScore').textContent = Math.floor(state.score).toLocaleString();
+      document.getElementById('onFootDist').textContent = Math.floor(state.currentWheelieFt) + ' ft';
       onFootBanner.classList.remove('hidden');
-
       rideControlsRow.classList.add('hidden');
       stuntButtonsRow.classList.add('hidden');
       walkControlsRow.classList.remove('hidden');
-
-      state.score = 0;
-      state.currentWheelieFt = 0;
-      state.flowMult = 1;
-      state.flowProgress = 0;
-      updateStuntButtonsUI();
-
-      for (let i = 0; i < 24; i++) {
-        particles.push({
-          x: state.worldX,
-          y: 0,
-          vx: (Math.random() - 0.2) * 10,
-          vy: 2 + Math.random() * 6,
-          life: 0.4 + Math.random() * 0.45,
-          maxLife: 0.85,
-          color: Math.random() > 0.4 ? '#fbbf24' : '#f97316',
-          size: 2.5 + Math.random() * 2.5
-        });
-      }
     }
 
     function tryMountBike() {
       if (!state.onFoot) return;
       const distMeters = Math.abs(state.bike.downedWorldX - state.walker.worldX);
-      if (distMeters > 2.35) {
-        showBanner('WALK CLOSER TO YOUR BIKE!', `${Math.round(distMeters * 3.28)} ft away`, 'text-amber-300');
+      if (distMeters > 2.8) {
+        showBanner('TOO FAR FROM BIKE', 'Walk closer with [A / D] first!', 'text-red-400');
         return;
       }
-
       state.onFoot = false;
       state.crashed = false;
       state.worldX = state.bike.downedWorldX;
-
-      const b = state.bike;
-      b.downed = false;
-      b.layFlatBlend = 0;
-      b.speedMs = 2.0;
-      b.pitchDeg = 0;
-      b.pitchVelDeg = 0;
-      b.activeStunt = 'none';
+      state.bike.speedMs = 0;
+      state.bike.pitchDeg = 0;
+      state.bike.pitchVelDeg = 0;
+      state.bike.layFlatBlend = 0;
+      state.score = 0;
+      state.currentWheelieFt = 0;
+      state.flowMult = 1;
+      state.flowProgress = 0;
 
       onFootBanner.classList.add('hidden');
       walkControlsRow.classList.add('hidden');
       rideControlsRow.classList.toggle('hidden', !state.showTouchControls);
-      stuntButtonsRow.classList.remove('hidden');
-      audio.playThud(0.4);
-      showBanner('BACK ON THE BARS!', 'Roll on the throttle & clutch up!', 'text-emerald-300');
+      stuntButtonsRow.classList.toggle('hidden', !state.showTouchControls);
+      showBanner('BACK ON THE BARS!', 'Hit [W] Gas & [Space] to Wheelie', 'text-emerald-300');
     }
 
     // ============================================================================
-    // EVENT LISTENERS (MENU, GARAGE, SETTINGS, HUD, KEYBOARD & TOUCH)
+    // EVENT LISTENERS (Menu, Garage, Settings, HUD, Keyboard, Touch, Gamepad)
     // ============================================================================
     document.getElementById('btnMenuPlay').addEventListener('click', enterGame);
-    document.getElementById('btnMenuGarage').addEventListener('click', openGarage);
-    document.getElementById('btnMenuSettings').addEventListener('click', () => {
-      settingsOverlay.classList.remove('hidden');
-    });
+    document.getElementById('btnMenuGarage').addEventListener('click', () => { audio.resume(); openGarage(); });
+    document.getElementById('btnMenuSettings').addEventListener('click', () => { audio.resume(); settingsOverlay.classList.remove('hidden'); });
 
+    document.getElementById('btnCloseGarage').addEventListener('click', closeGarage);
     document.getElementById('btnGarage').addEventListener('click', openGarage);
     document.getElementById('btnOpenGarageFromPause').addEventListener('click', openGarage);
-    document.getElementById('btnCloseGarage').addEventListener('click', closeGarage);
-    document.getElementById('btnSaveGarage').addEventListener('click', () => {
-      const meta = BIKE_CATALOG[state.bikeModel] || BIKE_CATALOG.varg;
-      state.buildSlots[state.activeBuildSlot] = {
-        label: `${state.activeBuildSlot + 1} • ${meta.short}`,
-        bikeModel: state.bikeModel,
-        bikeColor: state.bikeColor,
-        forkColor: state.forkColor,
-        rimColor: state.rimColor,
-        seatColor: state.seatColor,
-        headlightColor: state.headlightColor,
-        outfit: state.outfit,
-        powerModeIdx: state.powerModeIdx
-      };
-      syncGarageUI();
-      closeGarage();
-    });
 
     document.getElementById('btnPause').addEventListener('click', () => {
+      if (state.screen !== 'play') return;
       state.paused = !state.paused;
       pauseOverlay.classList.toggle('hidden', !state.paused);
     });
@@ -1448,51 +1390,82 @@
     });
     document.getElementById('btnBackToMainMenu').addEventListener('click', returnToMainMenu);
 
+    // Audio Toggle
+    function syncAudioButtons() {
+      document.getElementById('iconAudioOn').classList.toggle('hidden', !audio.enabled);
+      document.getElementById('iconAudioOff').classList.toggle('hidden', audio.enabled);
+      const btn = document.getElementById('btnSettingAudio');
+      btn.textContent = audio.enabled ? 'ON' : 'OFF';
+      btn.className = audio.enabled
+        ? 'px-3.5 py-1.5 rounded-xl bg-emerald-500 text-gray-950 font-black text-xs uppercase'
+        : 'px-3.5 py-1.5 rounded-xl bg-zinc-700 text-white font-black text-xs uppercase';
+    }
     document.getElementById('btnAudio').addEventListener('click', () => {
       audio.resume();
       audio.enabled = !audio.enabled;
-      document.getElementById('iconAudioOn').classList.toggle('hidden', !audio.enabled);
-      document.getElementById('iconAudioOff').classList.toggle('hidden', audio.enabled);
-      const settingBtn = document.getElementById('btnSettingAudio');
-      settingBtn.textContent = audio.enabled ? 'ON' : 'OFF';
-      settingBtn.className = audio.enabled
-        ? 'px-3.5 py-1.5 rounded-xl bg-emerald-500 text-gray-950 font-black text-xs uppercase'
-        : 'px-3.5 py-1.5 rounded-xl bg-white/15 text-white font-black text-xs uppercase';
+      syncAudioButtons();
+    });
+    document.getElementById('btnSettingAudio').addEventListener('click', () => {
+      audio.resume();
+      audio.enabled = !audio.enabled;
+      syncAudioButtons();
     });
 
+    // Settings Controls
+    document.getElementById('btnSettingTouch').addEventListener('click', () => {
+      state.showTouchControls = !state.showTouchControls;
+      const btn = document.getElementById('btnSettingTouch');
+      btn.textContent = state.showTouchControls ? 'SHOWN' : 'HIDDEN';
+      btn.className = state.showTouchControls
+        ? 'px-3.5 py-1.5 rounded-xl bg-emerald-500 text-gray-950 font-black text-xs uppercase'
+        : 'px-3.5 py-1.5 rounded-xl bg-zinc-700 text-white font-black text-xs uppercase';
+      if (state.screen === 'play' && !state.onFoot) {
+        rideControlsRow.classList.toggle('hidden', !state.showTouchControls);
+        stuntButtonsRow.classList.toggle('hidden', !state.showTouchControls);
+      }
+    });
+
+    document.getElementById('btnSettingCrew').addEventListener('click', () => {
+      state.showCrew = !state.showCrew;
+      const btn = document.getElementById('btnSettingCrew');
+      btn.textContent = state.showCrew ? 'ON' : 'OFF';
+      btn.className = state.showCrew
+        ? 'px-3.5 py-1.5 rounded-xl bg-emerald-500 text-gray-950 font-black text-xs uppercase'
+        : 'px-3.5 py-1.5 rounded-xl bg-zinc-700 text-white font-black text-xs uppercase';
+    });
+
+    document.querySelectorAll('.zoom-opt').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.baseZoom = parseFloat(btn.dataset.zoom);
+        document.getElementById('settingZoomLabel').textContent = btn.textContent;
+        document.querySelectorAll('.zoom-opt').forEach((b) => {
+          const active = b === btn;
+          b.className = active
+            ? 'zoom-opt py-1.5 rounded-xl border-2 border-white bg-white/15 font-bold text-xs'
+            : 'zoom-opt py-1.5 rounded-xl border border-white/20 bg-white/5 font-bold text-xs';
+        });
+      });
+    });
+
+    document.getElementById('btnCloseSettings').addEventListener('click', () => settingsOverlay.classList.add('hidden'));
+    document.getElementById('btnSaveSettings').addEventListener('click', () => settingsOverlay.classList.add('hidden'));
+
+    // Left Silver Rocker -> HP Mode Switch
+    document.getElementById('btnRockerUp').addEventListener('click', () => stepPowerMode(1));
+    document.getElementById('btnRockerDown').addEventListener('click', () => stepPowerMode(-1));
     document.getElementById('btnPowerMode').addEventListener('click', () => {
       audio.resume();
       state.powerModeIdx = (state.powerModeIdx + 1) % POWER_MODES.length;
       updatePowerModeUI();
-      showBanner(`${POWER_MODES[state.powerModeIdx].name} TUNE`, 'Controller power curve updated', 'text-amber-300');
+      syncGarageUI();
+      showBanner(POWER_MODES[state.powerModeIdx].name + ' MODE', 'Controller Map Updated', 'text-orange-300');
     });
-
-    function changePowerMode(delta) {
-      audio.resume();
-      const nextIdx = Math.max(0, Math.min(POWER_MODES.length - 1, state.powerModeIdx + delta));
-      if (nextIdx === state.powerModeIdx) {
-        const limitMsg = delta > 0 ? 'Already at max power!' : 'Already at lowest power!';
-        showBanner(`${POWER_MODES[state.powerModeIdx].name} MODE`, limitMsg, 'text-white');
-        return;
-      }
-      state.powerModeIdx = nextIdx;
-      updatePowerModeUI();
-      if (state.isGarageOpen) syncGarageUI();
-      showBanner(`${POWER_MODES[state.powerModeIdx].name} MODE`, delta > 0 ? 'Power mode increased' : 'Power mode decreased', 'text-amber-300');
-    }
-
-    document.getElementById('btnRockerUp').addEventListener('click', () => changePowerMode(1));
-    document.getElementById('btnRockerDown').addEventListener('click', () => changePowerMode(-1));
-
-    document.getElementById('btnStunt1').addEventListener('click', () => setStunt('nohander'));
-    document.getElementById('btnStunt2').addEventListener('click', () => setStunt('seatstand'));
-    document.getElementById('btnStunt3').addEventListener('click', () => setStunt('onehander'));
-    document.getElementById('btnMountBike').addEventListener('click', tryMountBike);
 
     // Garage Tabs
     document.querySelectorAll('.garage-tab').forEach((tab) => {
       tab.addEventListener('click', () => {
         const target = tab.dataset.tab;
+        state.activeGarageTab = target;
         document.querySelectorAll('.garage-tab').forEach((t) => {
           const active = t.dataset.tab === target;
           t.className = active
@@ -1540,7 +1513,7 @@
         rimColor: state.rimColor,
         seatColor: state.seatColor,
         headlightColor: state.headlightColor,
-        outfit: state.outfit,
+        rider: { ...state.rider },
         powerModeIdx: state.powerModeIdx
       };
       syncGarageUI();
@@ -1555,12 +1528,30 @@
       state.rimColor = slot.rimColor;
       state.seatColor = slot.seatColor;
       state.headlightColor = slot.headlightColor;
-      state.outfit = slot.outfit;
+      if (slot.rider) state.rider = { ...slot.rider };
       state.powerModeIdx = slot.powerModeIdx;
       updatePowerModeUI();
       syncGarageUI();
     });
 
+    document.getElementById('btnSaveGarage').addEventListener('click', () => {
+      const meta = BIKE_CATALOG[state.bikeModel] || BIKE_CATALOG.varg;
+      state.buildSlots[state.activeBuildSlot] = {
+        label: `${state.activeBuildSlot + 1} • ${meta.short}`,
+        bikeModel: state.bikeModel,
+        bikeColor: state.bikeColor,
+        forkColor: state.forkColor,
+        rimColor: state.rimColor,
+        seatColor: state.seatColor,
+        headlightColor: state.headlightColor,
+        rider: { ...state.rider },
+        powerModeIdx: state.powerModeIdx
+      };
+      syncGarageUI();
+      closeGarage();
+    });
+
+    // Garage Mods & Paint Listeners
     document.querySelectorAll('.tune-opt').forEach((btn) => {
       btn.addEventListener('click', () => {
         state.powerModeIdx = parseInt(btn.dataset.tune, 10);
@@ -1568,45 +1559,32 @@
         syncGarageUI();
       });
     });
-
     document.querySelectorAll('.fork-opt').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        state.forkColor = btn.dataset.fork;
-        syncGarageUI();
-      });
+      btn.addEventListener('click', () => { state.forkColor = btn.dataset.fork; syncGarageUI(); });
     });
-
     document.querySelectorAll('.color-opt').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        state.bikeColor = btn.dataset.color;
-        syncGarageUI();
-      });
+      btn.addEventListener('click', () => { state.bikeColor = btn.dataset.color; syncGarageUI(); });
     });
-
     document.querySelectorAll('.rim-opt').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        state.rimColor = btn.dataset.rim;
-        syncGarageUI();
-      });
+      btn.addEventListener('click', () => { state.rimColor = btn.dataset.rim; syncGarageUI(); });
     });
-
     document.querySelectorAll('.seat-opt').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        state.seatColor = btn.dataset.seat;
-        syncGarageUI();
-      });
+      btn.addEventListener('click', () => { state.seatColor = btn.dataset.seat; syncGarageUI(); });
     });
-
     document.querySelectorAll('.light-opt').forEach((btn) => {
+      btn.addEventListener('click', () => { state.headlightColor = btn.dataset.light; syncGarageUI(); });
+    });
+
+    // Rider Pill & Color Controls
+    document.querySelectorAll('.rider-pill').forEach((btn) => {
       btn.addEventListener('click', () => {
-        state.headlightColor = btn.dataset.light;
+        state.rider[btn.dataset.riderField] = btn.dataset.val;
         syncGarageUI();
       });
     });
-
-    document.querySelectorAll('.outfit-opt').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        state.outfit = btn.dataset.outfit;
+    document.querySelectorAll('[data-rider-color]').forEach((inp) => {
+      inp.addEventListener('input', () => {
+        state.rider[inp.dataset.riderColor] = inp.value;
         syncGarageUI();
       });
     });
@@ -1631,564 +1609,623 @@
       syncGarageUI();
     });
 
-    // Settings Modal
-    document.getElementById('btnCloseSettings').addEventListener('click', () => settingsOverlay.classList.add('hidden'));
-    document.getElementById('btnSaveSettings').addEventListener('click', () => settingsOverlay.classList.add('hidden'));
-
-    document.getElementById('btnSettingAudio').addEventListener('click', (e) => {
-      audio.resume();
-      audio.enabled = !audio.enabled;
-      e.target.textContent = audio.enabled ? 'ON' : 'OFF';
-      e.target.className = audio.enabled
-        ? 'px-3.5 py-1.5 rounded-xl bg-emerald-500 text-gray-950 font-black text-xs uppercase'
-        : 'px-3.5 py-1.5 rounded-xl bg-white/15 text-white font-black text-xs uppercase';
-      document.getElementById('iconAudioOn').classList.toggle('hidden', !audio.enabled);
-      document.getElementById('iconAudioOff').classList.toggle('hidden', audio.enabled);
+    // Stunt & Touch Controls Binding
+    document.querySelectorAll('[data-stunt]').forEach((btn) => {
+      btn.addEventListener('click', () => toggleStunt(btn.dataset.stunt));
     });
 
-    document.getElementById('btnSettingTouch').addEventListener('click', (e) => {
-      state.showTouchControls = !state.showTouchControls;
-      e.target.textContent = state.showTouchControls ? 'SHOWN' : 'HIDDEN';
-      e.target.className = state.showTouchControls
-        ? 'px-3.5 py-1.5 rounded-xl bg-emerald-500 text-gray-950 font-black text-xs uppercase'
-        : 'px-3.5 py-1.5 rounded-xl bg-white/15 text-white font-black text-xs uppercase';
-      if (state.screen === 'playing' && !state.onFoot) {
-        rideControlsRow.classList.toggle('hidden', !state.showTouchControls);
-      }
-    });
-
-    document.getElementById('btnSettingCrew').addEventListener('click', (e) => {
-      state.showCrew = !state.showCrew;
-      e.target.textContent = state.showCrew ? 'ON' : 'OFF';
-      e.target.className = state.showCrew
-        ? 'px-3.5 py-1.5 rounded-xl bg-emerald-500 text-gray-950 font-black text-xs uppercase'
-        : 'px-3.5 py-1.5 rounded-xl bg-white/15 text-white font-black text-xs uppercase';
-    });
-
-    document.querySelectorAll('.zoom-opt').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        state.baseZoom = parseFloat(btn.dataset.zoom);
-        document.getElementById('settingZoomLabel').textContent = btn.textContent;
-        document.querySelectorAll('.zoom-opt').forEach((b) => {
-          const active = b === btn;
-          b.className = active
-            ? 'zoom-opt py-1.5 rounded-xl border-2 border-white bg-white/15 font-bold text-xs'
-            : 'zoom-opt py-1.5 rounded-xl border border-white/20 bg-white/5 font-bold text-xs';
-        });
-      });
-    });
-
-    // Touch / Mouse Hold Button Helper
-    function bindHoldButton(el, onDown, onUp) {
+    function bindHoldButton(id, key) {
+      const el = document.getElementById(id);
       if (!el) return;
-      const start = (e) => { e.preventDefault(); audio.resume(); onDown(); };
-      const end = (e) => { e.preventDefault(); onUp(); };
-      el.addEventListener('mousedown', start);
-      el.addEventListener('mouseup', end);
-      el.addEventListener('mouseleave', end);
-      el.addEventListener('touchstart', start, { passive: false });
-      el.addEventListener('touchend', end, { passive: false });
-      el.addEventListener('touchcancel', end, { passive: false });
+      const start = (e) => { e.preventDefault(); audio.resume(); input[key] = true; };
+      const end = (e) => { e.preventDefault(); input[key] = false; };
+      el.addEventListener('pointerdown', start);
+      el.addEventListener('pointerup', end);
+      el.addEventListener('pointerleave', end);
+      el.addEventListener('pointercancel', end);
     }
 
-    bindHoldButton(document.getElementById('btnThrottle'), () => { keys.throttle = true; }, () => { keys.throttle = false; });
-    bindHoldButton(document.getElementById('btnWheeliePop'), () => { keys.wheelie = true; }, () => { keys.wheelie = false; });
-    bindHoldButton(document.getElementById('btnBrake'), () => { keys.brake = true; }, () => { keys.brake = false; });
-    bindHoldButton(document.getElementById('btnWalkLeft'), () => { keys.leanBack = true; }, () => { keys.leanBack = false; });
-    bindHoldButton(document.getElementById('btnWalkRight'), () => { keys.leanForward = true; }, () => { keys.leanForward = false; });
+    bindHoldButton('btnThrottle', 'throttle');
+    bindHoldButton('btnWheeliePop', 'wheeliePop');
+    bindHoldButton('btnBrake', 'brake');
+    bindHoldButton('btnWalkLeft', 'walkLeft');
+    bindHoldButton('btnWalkRight', 'walkRight');
+    document.getElementById('btnMountBike').addEventListener('click', tryMountBike);
 
-    // Keyboard Listeners
+    // Keyboard Controls
     window.addEventListener('keydown', (e) => {
-      if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space'].includes(e.code)) {
-        e.preventDefault();
-      }
+      if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
       audio.resume();
+      const k = e.key.toLowerCase();
 
-      if (e.code === 'Escape') {
+      if (k === 'escape') {
         if (state.isGarageOpen) closeGarage();
         else if (!settingsOverlay.classList.contains('hidden')) settingsOverlay.classList.add('hidden');
-        else if (state.screen === 'playing') {
+        else if (state.screen === 'play') {
           state.paused = !state.paused;
           pauseOverlay.classList.toggle('hidden', !state.paused);
         }
         return;
       }
 
-      if (state.screen === 'menu') {
-        if (e.code === 'Enter' && !state.isGarageOpen && settingsOverlay.classList.contains('hidden')) {
-          enterGame();
-        }
-        return;
-      }
+      if (state.screen !== 'play' || state.paused || state.isGarageOpen) return;
 
-      if (e.code === 'KeyW' || e.code === 'ArrowUp') {
+      if (k === 'w' || k === 'arrowup') {
         if (state.onFoot) tryMountBike();
-        else keys.throttle = true;
+        else input.throttle = true;
       }
-      if (e.code === 'Space') {
+      if (k === ' ') {
+        e.preventDefault();
         if (state.onFoot) tryMountBike();
-        else keys.wheelie = true;
+        else input.wheeliePop = true;
       }
-      if (e.code === 'KeyS' || e.code === 'ArrowDown') keys.brake = true;
-      if (e.code === 'KeyA' || e.code === 'ArrowLeft') keys.leanBack = true;
-      if (e.code === 'KeyD' || e.code === 'ArrowRight') keys.leanForward = true;
-      if (e.code === 'KeyE' && state.onFoot) tryMountBike();
-      if (e.code === 'Digit1') setStunt('nohander');
-      if (e.code === 'Digit2') setStunt('seatstand');
-      if (e.code === 'Digit3') setStunt('onehander');
+      if (k === 's' || k === 'arrowdown') input.brake = true;
+      if (k === 'a' || k === 'arrowleft') {
+        input.leanBack = true;
+        input.walkLeft = true;
+      }
+      if (k === 'd' || k === 'arrowright') {
+        input.leanForward = true;
+        input.walkRight = true;
+      }
+      if (k === 'e' && state.onFoot) tryMountBike();
+      if (k === '1') toggleStunt('nohander');
+      if (k === '2') toggleStunt('seatstand');
+      if (k === '3') toggleStunt('onehander');
+      if (k === 'q') stepPowerMode(-1);
+      if (k === 'r') stepPowerMode(1);
     });
 
     window.addEventListener('keyup', (e) => {
-      if (e.code === 'KeyW' || e.code === 'ArrowUp') keys.throttle = false;
-      if (e.code === 'Space') keys.wheelie = false;
-      if (e.code === 'KeyS' || e.code === 'ArrowDown') keys.brake = false;
-      if (e.code === 'KeyA' || e.code === 'ArrowLeft') keys.leanBack = false;
-      if (e.code === 'KeyD' || e.code === 'ArrowRight') keys.leanForward = false;
+      const k = e.key.toLowerCase();
+      if (k === 'w' || k === 'arrowup') input.throttle = false;
+      if (k === ' ') input.wheeliePop = false;
+      if (k === 's' || k === 'arrowdown') input.brake = false;
+      if (k === 'a' || k === 'arrowleft') {
+        input.leanBack = false;
+        input.walkLeft = false;
+      }
+      if (k === 'd' || k === 'arrowright') {
+        input.leanForward = false;
+        input.walkRight = false;
+      }
     });
+
+    // Gamepad Polling
+    window.addEventListener('gamepadconnected', (e) => {
+      gamepadState.connected = true;
+      gamepadState.name = e.gamepad.id;
+      const el = document.getElementById('pauseGamepadStatus');
+      if (el) el.textContent = `Controller Connected: ${e.gamepad.id.slice(0, 34)}`;
+      if (state.screen === 'play') showBanner('CONTROLLER CONNECTED', 'RT Gas • A/RB Wheelie • LT Brake', 'text-emerald-300');
+    });
+    window.addEventListener('gamepaddisconnected', () => {
+      gamepadState.connected = false;
+      const el = document.getElementById('pauseGamepadStatus');
+      if (el) el.textContent = 'No controller connected — plug in or press any button';
+    });
+
+    function pollGamepad() {
+      const pads = navigator.getGamepads ? navigator.getGamepads() : [];
+      let gp = null;
+      for (let i = 0; i < pads.length; i++) {
+        if (pads[i] && pads[i].connected) { gp = pads[i]; break; }
+      }
+      if (!gp) {
+        gamepadState.throttleAnalog = 0;
+        gamepadState.brakeAnalog = 0;
+        gamepadState.wheelieBtn = false;
+        gamepadState.leanAxis = 0;
+        return;
+      }
+      gamepadState.connected = true;
+
+      const btn = (idx) => (gp.buttons[idx] ? gp.buttons[idx].pressed : false);
+      const val = (idx) => (gp.buttons[idx] ? gp.buttons[idx].value : 0);
+      const justPressed = (idx) => {
+        const cur = btn(idx);
+        const prev = !!gamepadState.prevButtons[idx];
+        gamepadState.prevButtons[idx] = cur;
+        return cur && !prev;
+      };
+
+      gamepadState.throttleAnalog = val(7); // RT / R2
+      gamepadState.brakeAnalog = val(6);    // LT / L2
+      gamepadState.wheelieBtn = btn(0) || btn(5); // A / Cross or RB / R1
+
+      const lx = gp.axes[0] || 0;
+      const dLeft = btn(14) ? -1 : 0;
+      const dRight = btn(15) ? 1 : 0;
+      gamepadState.leanAxis = Math.abs(lx) > 0.16 ? lx : (dLeft + dRight);
+
+      if (justPressed(9)) { // Start / Options
+        if (state.screen === 'menu' && !state.isGarageOpen) enterGame();
+        else if (state.screen === 'play' && !state.isGarageOpen) {
+          state.paused = !state.paused;
+          pauseOverlay.classList.toggle('hidden', !state.paused);
+        }
+      }
+
+      if (state.screen === 'play' && !state.paused && !state.isGarageOpen) {
+        if (justPressed(12)) stepPowerMode(1);  // D-Pad Up
+        if (justPressed(13)) stepPowerMode(-1); // D-Pad Down
+        if (justPressed(2)) toggleStunt('nohander');  // X / Square
+        if (justPressed(3)) toggleStunt('seatstand'); // Y / Triangle
+        if (justPressed(1)) toggleStunt('onehander'); // B / Circle
+        if (state.onFoot && (justPressed(0) || justPressed(5))) tryMountBike();
+      }
+    }
+
+    // ============================================================================
+    // PARTICLES (Sparks & Tire Dust)
+    // ============================================================================
+    function spawnSpark(x, y) {
+      particles.push({
+        x, y,
+        vx: -2.5 - Math.random() * 5,
+        vy: -1.5 - Math.random() * 3.5,
+        life: 0.25 + Math.random() * 0.25,
+        maxLife: 0.5,
+        color: Math.random() > 0.4 ? '#fbbf24' : '#f97316',
+        size: 1.5 + Math.random() * 2.2
+      });
+    }
 
     // ============================================================================
     // PHYSICS & SIMULATION LOOP
     // ============================================================================
-    function updatePhysics(dt) {
-      if (state.bannerTimer > 0) {
-        state.bannerTimer -= dt;
-        if (state.bannerTimer <= 0) centerBanner.style.opacity = '0';
-      }
+    function updateSimulation(dt) {
+      pollGamepad();
 
-      // Main Menu Live Cinematic Wheelie Showcase
+      // Main Menu Live Wheelie Showcase
       if (state.screen === 'menu') {
         state.menuDemoTimer += dt;
         const b = state.bike;
         b.speedMs = 15.5;
         state.worldX += b.speedMs * dt;
-        b.rearWheelRot += (b.speedMs / 0.34) * dt;
-        b.frontWheelRot += (b.speedMs / 0.34) * dt * 0.4;
-        b.pitchDeg = 60 + Math.sin(state.menuDemoTimer * 1.45) * 6.5;
-        b.pitchVelDeg = 0;
-        b.activeStunt = Math.sin(state.menuDemoTimer * 0.5) > 0.35 ? 'nohander' : 'none';
+        b.rearWheelRot += (b.speedMs / 0.32) * dt;
+        b.frontWheelRot += (b.speedMs / 0.32) * dt * 0.35;
+        const wave = Math.sin(state.menuDemoTimer * 1.4) * 5.5 + Math.sin(state.menuDemoTimer * 3.1) * 2;
+        b.pitchDeg = 63 + wave;
+        const stuntPhase = Math.floor(state.menuDemoTimer / 4.5) % 3;
+        b.activeStunt = stuntPhase === 1 ? 'nohander' : (stuntPhase === 2 ? 'onehander' : 'none');
         b.stuntBlend += ((b.activeStunt !== 'none' ? 1 : 0) - b.stuntBlend) * Math.min(1, dt * 6);
-        state.cameraZoom += (state.baseZoom - state.cameraZoom) * Math.min(1, dt * 5);
-        state.cameraOffsetX += ((width * 0.20) - state.cameraOffsetX) * Math.min(1, dt * 5);
-        audio.update(0, 0, 0, false, true, false);
-        updateAIRiders(dt);
-        return;
-      }
-
-      if (state.paused) {
+        state.cameraZoom += (1.72 - state.cameraZoom) * Math.min(1, dt * 5);
+        state.cameraOffsetX += (width * 0.19 - state.cameraOffsetX) * Math.min(1, dt * 5);
+        updateAIRiders(dt, b.speedMs);
         audio.update(0, 0, 0, false, true, false);
         return;
       }
 
-      state.cameraShake = Math.max(0, state.cameraShake - dt * 32);
+      if (state.paused || state.isGarageOpen) {
+        audio.update(0, 0, 0, false, true, false);
+        return;
+      }
+
+      // Smooth gameplay camera centering
+      state.cameraZoom += (state.baseZoom - state.cameraZoom) * Math.min(1, dt * 6);
       state.cameraOffsetX += (0 - state.cameraOffsetX) * Math.min(1, dt * 8);
+      if (state.cameraShake > 0) state.cameraShake = Math.max(0, state.cameraShake - dt * 32);
 
-      // ON-FOOT RECOVERY PHYSICS
+      // Banner fade
+      if (state.bannerTimer > 0) {
+        state.bannerTimer -= dt;
+        if (state.bannerTimer <= 0) centerBanner.style.opacity = '0';
+      }
+
+      const b = state.bike;
+      const pm = POWER_MODES[state.powerModeIdx];
+
+      // ON-FOOT LOOP-OUT RECOVERY MODE
       if (state.onFoot) {
-        const b = state.bike;
         const w = state.walker;
-
-        if (b.downedSlideVel > 0.05) {
-          b.downedWorldX += b.downedSlideVel * dt;
-          b.downedSlideVel *= Math.pow(0.16, dt);
-          b.rearWheelRot += (b.downedSlideVel / 0.34) * dt;
-          if (Math.random() < 0.35) {
-            particles.push({
-              x: b.downedWorldX,
-              y: 0,
-              vx: -b.downedSlideVel * 0.25 + (Math.random() - 0.5) * 2,
-              vy: 1 + Math.random() * 2.5,
-              life: 0.3,
-              maxLife: 0.3,
-              color: '#fbbf24',
-              size: 2
-            });
-          }
-        } else {
-          b.downedSlideVel = 0;
+        // Bike skids ahead and lays flat
+        if (b.downedVelMs > 0.05) {
+          b.downedWorldX += b.downedVelMs * dt;
+          b.downedVelMs = Math.max(0, b.downedVelMs - 14 * dt);
+          b.rearWheelRot += b.downedVelMs * dt * 2.4;
+          b.frontWheelRot += b.downedVelMs * dt * 2.4;
         }
-        b.layFlatBlend = Math.min(1, b.layFlatBlend + dt * 3.8);
+        b.layFlatBlend = Math.min(1, b.layFlatBlend + dt * 3.4);
 
+        // Rider tumble then walk
         if (w.tumbleTimer > 0) {
-          w.tumbleTimer -= dt;
-          w.worldX += w.vx * dt;
-          w.vx *= Math.pow(0.12, dt);
-          w.vy -= 14.0 * dt;
-          w.yOffset = Math.max(0, w.yOffset + w.vy * dt * 12);
+          w.tumbleTimer = Math.max(0, w.tumbleTimer - dt);
+          w.worldX += w.velX * dt;
+          w.velX *= Math.pow(0.25, dt);
+          w.yOffset += w.velY * dt * 16;
+          w.velY -= 16 * dt;
+          if (w.yOffset < 0) { w.yOffset = 0; w.velY = 0; }
         } else {
-          w.yOffset = 0;
-          const keyMove = (keys.leanForward ? 1 : 0) - (keys.leanBack ? 1 : 0);
-          const moveDir = Math.abs(gamepadState.lean) > 0.2 ? Math.sign(gamepadState.lean) : keyMove;
+          const moveDir = (input.walkRight || gamepadState.leanAxis > 0.25 ? 1 : 0) -
+                          (input.walkLeft || gamepadState.leanAxis < -0.25 ? 1 : 0);
           w.isMoving = moveDir !== 0;
           if (moveDir !== 0) {
             w.facing = moveDir;
-            const walkSpeedMs = 4.6;
-            w.worldX += moveDir * walkSpeedMs * dt;
-            w.walkCycle += dt * 13;
+            w.worldX += moveDir * 4.4 * dt;
+            w.walkCycle += dt * 12;
           }
         }
 
-        state.worldX += (w.worldX - state.worldX) * Math.min(1, dt * 7);
+        // Camera follows walker
+        state.worldX += (w.worldX - state.worldX) * Math.min(1, dt * 6);
         const gapFt = Math.max(0, Math.round(Math.abs(b.downedWorldX - w.worldX) * 3.28084));
-        onFootBikeGap.textContent = `${gapFt} ft`;
+        document.getElementById('onFootBikeGap').textContent = gapFt + ' ft';
+        updateAIRiders(dt, 0);
         audio.update(0, 0, 0, false, false, true);
         return;
       }
 
       // NORMAL RIDING & WHEELIE PHYSICS
-      const mode = POWER_MODES[state.powerModeIdx];
-      const b = state.bike;
+      const throttleVal = Math.max(input.throttle ? 1 : 0, gamepadState.throttleAnalog);
+      const brakeVal = Math.max(input.brake ? 1 : 0, gamepadState.brakeAnalog);
+      const wheelieVal = (input.wheeliePop || gamepadState.wheelieBtn) ? 1 : 0;
+      const leanRaw = (input.leanForward ? 1 : 0) - (input.leanBack ? 1 : 0) + gamepadState.leanAxis;
+      b.leanInput += (Math.max(-1, Math.min(1, leanRaw)) - b.leanInput) * Math.min(1, dt * 10);
 
-      const throttle = Math.max(keys.throttle ? 1 : 0, gamepadState.throttle);
-      const wheeliePull = (keys.wheelie || gamepadState.wheelie) ? 1 : 0;
-      const brake = Math.max(keys.brake ? 1 : 0, gamepadState.brake);
-      const keyLean = (keys.leanForward ? 1 : 0) - (keys.leanBack ? 1 : 0);
-      b.leanInput = Math.abs(gamepadState.lean) > 0.15 ? gamepadState.lean : keyLean;
+      const maxSpeedMs = pm.maxSpeedMph * 0.44704;
 
-      // 1. FORWARD VELOCITY & E-MOTO DRIVE TORQUE
-      const maxSpeedMs = mode.maxSpeedMph / 2.23694;
-      const driveInput = Math.max(throttle, wheeliePull * 0.72);
-      const accel = driveInput * mode.accelForce * (1 - (b.speedMs / (maxSpeedMs * 1.15)) * 0.68);
-      const drag = 0.0085 * b.speedMs * b.speedMs + 0.55;
-      const brakingDecel = brake * (b.pitchDeg > 8 ? 8.5 : 17.5);
+      // Longitudinal acceleration & drag
+      const driveInput = Math.max(throttleVal, wheelieVal * 0.65);
+      const accel = driveInput * pm.accelForce * (1 - (b.speedMs / maxSpeedMs) * 0.72);
+      const brakeDecel = brakeVal * 26.0;
+      const aeroDrag = 0.015 * b.speedMs * b.speedMs + 0.45 * b.speedMs;
 
-      b.speedMs = Math.max(0, Math.min(maxSpeedMs, b.speedMs + (accel - drag - brakingDecel) * dt));
+      b.speedMs += (accel - brakeDecel - aeroDrag * 0.14) * dt;
+      if (b.speedMs < 0) b.speedMs = 0;
+      if (b.speedMs > maxSpeedMs) b.speedMs = maxSpeedMs;
+
       state.worldX += b.speedMs * dt;
-      b.rearWheelRot += (b.speedMs / 0.34) * dt;
-      if (b.pitchDeg <= 1.2) {
-        b.frontWheelRot += (b.speedMs / 0.34) * dt;
+      b.rearWheelRot += (b.speedMs / 0.31) * dt;
+      if (b.pitchDeg < 2) {
+        b.frontWheelRot += (b.speedMs / 0.31) * dt;
       } else {
-        b.frontWheelRot += (b.speedMs / 0.34) * dt * 0.25;
+        b.frontWheelRot += (b.speedMs / 0.31) * dt * 0.18;
       }
 
-      // 2. REALISTIC WHEELIE ROTATIONAL PHYSICS (Torque vs Gravity Pendulum)
-      const rad = (b.pitchDeg * Math.PI) / 180;
-      const balanceAngleRad = (68 * Math.PI) / 180;
+      // Wheelie Rotational Physics around Rear Axle
+      // Balance Point is ~68 deg; gravity pulls bike down below 68 deg and pulls it over backwards above 68 deg
+      const balanceAngle = 68 - b.leanInput * 5;
+      const radFromBP = (b.pitchDeg - balanceAngle) * Math.PI / 180;
+      const gravityTorque = Math.sin(radFromBP) * 280; // pulls down (<68) or back (>68)
 
-      // Gravity pulls front down below 68° and pulls back past 68°
-      const gravityTorque = -132 * Math.sin(balanceAngleRad - rad) * (b.pitchDeg > 0.5 ? 1 : 0);
+      // Electric motor pop torque ONLY lifts when Wheelie [Space/A/RB] is held
+      let wheelieLiftTorque = 0;
+      if (wheelieVal > 0) {
+        const speedFactor = Math.max(0.45, 1.15 - (b.speedMs / maxSpeedMs) * 0.45);
+        wheelieLiftTorque = pm.wheelieTorque * 24.5 * speedFactor;
+      } else if (throttleVal > 0 && b.pitchDeg > 14) {
+        // Gentle throttle feathering while already in a wheelie
+        wheelieLiftTorque = pm.wheelieTorque * 14.2 * throttleVal;
+      }
 
-      // Spacebar / A button pops and holds the wheelie
-      const speedFactor = Math.max(0.55, 1.15 - (b.speedMs / (maxSpeedMs * 1.15)) * 0.55);
-      const clutchPopTorque = wheeliePull * mode.wheelieTorque * 12.8 * speedFactor;
+      // Rear brake sharply pulls the front wheel down
+      const brakePitchTorque = brakeVal * (b.pitchDeg > 2 ? 420 : 0);
+      const leanTorque = -b.leanInput * 72;
+      const angularDamp = -b.pitchVelDeg * 3.1;
 
-      // Rear brake snaps the front end down
-      const brakePitchTorque = -brake * 285;
-
-      // Rider body weight shift
-      const leanTorque = -b.leanInput * 56;
-
-      // Gentle air/gyro damping
-      const angularDamp = -b.pitchVelDeg * 3.15;
-
-      let netAlpha = gravityTorque + clutchPopTorque + brakePitchTorque + leanTorque + angularDamp;
-      if (b.pitchDeg <= 0.1 && netAlpha < 0) netAlpha = 0;
-
-      b.pitchVelDeg += netAlpha * dt;
+      const netPitchAccel = wheelieLiftTorque + gravityTorque - brakePitchTorque + leanTorque + angularDamp;
+      b.pitchVelDeg += netPitchAccel * dt;
       b.pitchDeg += b.pitchVelDeg * dt;
 
-      // Front Wheel Landing Impact
-      if (b.pitchDeg < 0) {
+      // Ground collision for front wheel
+      if (b.pitchDeg <= 0) {
         if (b.pitchVelDeg < -35) {
-          b.frontForkVel = Math.min(18, Math.abs(b.pitchVelDeg) * 0.18);
-          audio.playThud(Math.min(1, Math.abs(b.pitchVelDeg) / 120));
-          state.cameraShake = Math.min(6, Math.abs(b.pitchVelDeg) * 0.04);
+          b.frontForkComp = Math.min(12, Math.abs(b.pitchVelDeg) * 0.08);
+          audio.playThud(Math.min(1, Math.abs(b.pitchVelDeg) / 140));
         }
         b.pitchDeg = 0;
         b.pitchVelDeg = 0;
+        if (b.activeStunt !== 'none') {
+          b.activeStunt = 'none';
+          updateStuntButtonsUI();
+        }
+      }
+      b.frontForkComp *= Math.pow(0.01, dt);
+
+      // Stunt animation blend
+      b.stuntBlend += ((b.activeStunt !== 'none' ? 1 : 0) - b.stuntBlend) * Math.min(1, dt * 8);
+
+      // Scrape & Loop-out detection
+      b.isScraping = b.pitchDeg >= 81 && b.pitchDeg < 91 && b.speedMs > 2;
+      if (b.isScraping && Math.random() < 0.75) {
+        spawnSpark(0, 0);
       }
 
-      // Suspension Spring-Damper
-      b.frontForkVel += (-b.frontForkComp * 95 - b.frontForkVel * 11) * dt;
-      b.frontForkComp = Math.max(0, Math.min(14, b.frontForkComp + b.frontForkVel * dt));
-
-      // Scrape & Loop-Out Check
-      b.isScraping = b.pitchDeg >= 81.5 && b.pitchDeg < 91 && b.speedMs > 2.5;
-      if (b.isScraping && Math.random() < 0.7) {
-        particles.push({
-          x: state.worldX - 0.85,
-          y: 0,
-          vx: -b.speedMs * 0.35 - Math.random() * 4,
-          vy: 1.5 + Math.random() * 4.5,
-          life: 0.25 + Math.random() * 0.25,
-          maxLife: 0.5,
-          color: Math.random() > 0.35 ? '#fef08a' : '#f97316',
-          size: 2 + Math.random() * 2
-        });
-      }
-
-      if (b.pitchDeg >= 91) {
+      if (b.pitchDeg >= 92) {
         triggerLoopOut();
         return;
       }
 
-      // 3. WHEELIE SCORING & FLOW MULTIPLIER
-      b.isWheelie = b.pitchDeg >= 14 && b.speedMs > 1.8;
-      b.inBalanceZone = b.pitchDeg >= 54 && b.pitchDeg <= 78 && b.speedMs > 2.0;
-
-      if (b.isWheelie) {
-        const distDeltaFt = b.speedMs * dt * 3.28084;
-        state.currentWheelieFt += distDeltaFt;
+      // Scoring, Distance & Flow Multiplier
+      b.inBalancePoint = b.pitchDeg >= 54 && b.pitchDeg <= 78;
+      if (b.pitchDeg >= 18 && b.speedMs > 1.5) {
+        const distStepFt = b.speedMs * dt * 3.28084;
+        state.currentWheelieFt += distStepFt;
         if (state.currentWheelieFt > state.bestDistFt) {
           state.bestDistFt = Math.floor(state.currentWheelieFt);
           localStorage.setItem('beachBlvdBestFt', String(state.bestDistFt));
         }
 
-        const stuntMult = b.activeStunt !== 'none' ? 1.65 : 1.0;
-        const zoneMult = b.isScraping ? 2.2 : (b.inBalanceZone ? 1.5 : 1.0);
-        state.score += distDeltaFt * 12 * state.flowMult * stuntMult * zoneMult;
+        const stuntBonus = b.activeStunt !== 'none' ? 2.0 : 1.0;
+        const bpBonus = b.inBalancePoint ? 1.8 : 1.0;
+        const scrapeBonus = b.isScraping ? 2.6 : 1.0;
+        const rate = 22 * state.flowMult * stuntBonus * bpBonus * scrapeBonus;
+        state.score += rate * dt;
 
-        state.flowProgress += dt * (b.inBalanceZone ? 0.42 : 0.20) * stuntMult;
-        if (state.flowProgress >= 1) {
+        state.flowProgress += (b.inBalancePoint ? 34 : 18) * stuntBonus * dt;
+        if (state.flowProgress >= 100 && state.flowMult < 10) {
           state.flowProgress = 0;
-          state.flowMult = Math.min(10, state.flowMult + 1);
-          showBanner(`FLOW x${state.flowMult}!`, b.isScraping ? 'TAIL SCRAPE BONUS!' : 'Keep holding the balance point!', 'text-amber-300');
+          state.flowMult++;
+          showBanner(`FLOW x${state.flowMult}!`, b.inBalancePoint ? 'Locked in the Balance Point' : 'Keep it up!', 'text-orange-300');
         }
       } else {
-        b.activeStunt = 'none';
-        updateStuntButtonsUI();
-        state.currentWheelieFt = 0;
-        state.flowProgress = Math.max(0, state.flowProgress - dt * 0.65);
-        if (state.flowProgress === 0 && state.flowMult > 1) {
-          state.flowMult = Math.max(1, state.flowMult - 1);
+        if (state.currentWheelieFt > 10) {
+          state.currentWheelieFt = 0;
+        }
+        state.flowProgress = Math.max(0, state.flowProgress - 28 * dt);
+        if (state.flowProgress <= 0 && state.flowMult > 1) {
+          state.flowMult = 1;
         }
       }
 
-      b.stuntBlend += ((b.activeStunt !== 'none' ? 1 : 0) - b.stuntBlend) * Math.min(1, dt * 8);
+      // Update Particles
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.25;
+        p.life -= dt;
+        if (p.life <= 0) particles.splice(i, 1);
+      }
 
-      // Dynamic Zoom (slight pull-back at high speed)
-      const speedMph = b.speedMs * 2.23694;
-      const targetZoom = state.baseZoom - Math.min(0.18, (speedMph / 70) * 0.16);
-      state.cameraZoom += (targetZoom - state.cameraZoom) * Math.min(1, dt * 4);
-
-      audio.update(speedMph, driveInput, brake, b.isScraping, state.paused, false);
+      updateAIRiders(dt, b.speedMs);
+      audio.update(b.speedMs * 2.23694, Math.max(throttleVal, wheelieVal), brakeVal, b.isScraping, false, false);
+      updateHUD();
     }
 
-    function updateAIRiders(dt) {
+    function updateAIRiders(dt, playerSpeedMs) {
       if (!state.showCrew) return;
       for (const ai of aiRiders) {
         ai.timer -= dt;
         if (ai.timer <= 0) {
           ai.timer = 2.0 + Math.random() * 3.5;
-          ai.targetPitch = Math.random() < 0.72 ? (46 + Math.random() * 22) : 0;
+          ai.targetPitch = Math.random() > 0.35 ? (48 + Math.random() * 20) : 0;
+          ai.speedOffset = (Math.random() - 0.45) * 2.4;
         }
         ai.pitchDeg += (ai.targetPitch - ai.pitchDeg) * Math.min(1, dt * 2.5);
-        ai.relX += ai.speedOffset * dt * 28;
-        ai.wheelRot += ((state.bike.speedMs + ai.speedOffset) / 0.34) * dt;
-
-        if (ai.relX > 900) ai.relX = -760 - Math.random() * 220;
-        if (ai.relX < -900) ai.relX = 760 + Math.random() * 220;
+        const aiSpeed = Math.max(4, playerSpeedMs + ai.speedOffset);
+        ai.relX += (aiSpeed - playerSpeedMs) * 24 * dt;
+        ai.wheelRot += (aiSpeed / 0.31) * dt;
+        if (ai.relX > 950) ai.relX = -750;
+        if (ai.relX < -850) ai.relX = 850;
       }
     }
 
-    function updateParticles(dt) {
-      for (let i = particles.length - 1; i >= 0; i--) {
-        const p = particles[i];
-        p.life -= dt;
-        if (p.life <= 0) {
-          particles.splice(i, 1);
-          continue;
-        }
-        p.x += p.vx * dt;
-        p.y += p.vy * dt;
-        p.vy -= 14 * dt;
-        if (p.y < 0) { p.y = 0; p.vy *= -0.35; }
+    function updateHUD() {
+      const b = state.bike;
+      hudScore.textContent = Math.floor(state.score).toLocaleString();
+      hudFlowMult.textContent = `x${state.flowMult}`;
+      hudFlowBar.style.width = `${Math.min(100, state.flowProgress)}%`;
+      hudDist.textContent = Math.floor(state.currentWheelieFt).toLocaleString();
+      hudBest.textContent = state.bestDistFt.toLocaleString();
+      hudSpeed.textContent = Math.round(b.speedMs * 2.23694);
+
+      const deg = Math.max(0, Math.min(95, Math.round(b.pitchDeg)));
+      hudAngle.textContent = `${deg}°`;
+      const needleAngle = -90 + (deg / 90) * 180;
+      gaugeNeedle.setAttribute('transform', `rotate(${needleAngle} 90 88)`);
+
+      if (b.isScraping) {
+        hudTrickStatus.textContent = '12 O\'CLOCK SCRAPE! ⚡';
+        hudTrickStatus.className = 'text-red-400 font-black';
+      } else if (b.activeStunt !== 'none' && b.pitchDeg > 18) {
+        const names = { nohander: 'No-Hander Active', seatstand: 'Seat Stand Active', onehander: 'One-Hander Active' };
+        hudTrickStatus.textContent = names[b.activeStunt];
+        hudTrickStatus.className = 'text-sky-300 font-extrabold';
+      } else if (b.inBalancePoint) {
+        hudTrickStatus.textContent = 'Balance Point Locked!';
+        hudTrickStatus.className = 'text-amber-300 font-extrabold';
+      } else if (b.pitchDeg > 15) {
+        hudTrickStatus.textContent = 'Wheelieing...';
+        hudTrickStatus.className = 'text-emerald-300 font-bold';
+      } else {
+        hudTrickStatus.textContent = 'Hold [Space] to Clutch Up';
+        hudTrickStatus.className = 'text-white/75 font-bold';
       }
     }
 
     // ============================================================================
-    // RENDERING: ENVIRONMENT, OG VECTOR E-MOTO, RIDER & GARAGE SHOWROOM
+    // ENVIRONMENT RENDERING (Beach Boulevard Sunset)
     // ============================================================================
-    function drawEnvironment(roadY, pxPerMeter) {
+    function drawEnvironment(roadY) {
       // Sunset Sky Gradient
-      const skyGrad = ctx.createLinearGradient(0, 0, 0, roadY * 0.65);
-      skyGrad.addColorStop(0, '#273b53');
-      skyGrad.addColorStop(0.38, '#8a7a78');
-      skyGrad.addColorStop(0.74, '#f3b778');
-      skyGrad.addColorStop(1, '#fbd399');
+      const skyGrad = ctx.createLinearGradient(0, 0, 0, roadY - 105);
+      skyGrad.addColorStop(0, '#334155');
+      skyGrad.addColorStop(0.35, '#7c6f64');
+      skyGrad.addColorStop(0.7, '#e2a76f');
+      skyGrad.addColorStop(1, '#f6d198');
       ctx.fillStyle = skyGrad;
-      ctx.fillRect(0, 0, width, roadY);
+      ctx.fillRect(0, 0, width, roadY - 105);
 
       // Sun & Glow
-      const sunX = width * 0.22;
-      const sunY = roadY * 0.42;
-      ctx.fillStyle = 'rgba(255, 240, 195, 0.24)';
-      ctx.beginPath(); ctx.arc(sunX, sunY, 64, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = '#fff3d1';
-      ctx.beginPath(); ctx.arc(sunX, sunY, 38, 0, Math.PI * 2); ctx.fill();
+      const sunX = width * 0.24;
+      const sunY = roadY - 165;
+      ctx.fillStyle = 'rgba(254, 240, 138, 0.22)';
+      ctx.beginPath(); ctx.arc(sunX, sunY, 54, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = 'rgba(254, 249, 195, 0.65)';
+      ctx.beginPath(); ctx.arc(sunX, sunY, 34, 0, Math.PI * 2); ctx.fill();
 
-      // Layered Clouds
-      drawSunsetClouds(roadY);
-
-      // Ocean Band + Shimmer
-      const oceanTop = roadY * 0.52;
-      const oceanH = roadY * 0.13;
-      const oceanGrad = ctx.createLinearGradient(0, oceanTop, 0, oceanTop + oceanH);
-      oceanGrad.addColorStop(0, '#1f8a8c');
-      oceanGrad.addColorStop(1, '#2fa39e');
-      ctx.fillStyle = oceanGrad;
-      ctx.fillRect(0, oceanTop, width, oceanH);
-
-      ctx.fillStyle = 'rgba(255, 245, 210, 0.55)';
-      for (let i = 0; i < 8; i++) {
-        const wShim = 26 - i * 2 + Math.sin(Date.now() * 0.003 + i) * 5;
-        ctx.fillRect(sunX - wShim * 0.5, oceanTop + 6 + i * 5.5, wShim, 2);
-      }
-
-      // Beach Sand
-      const sandTop = oceanTop + oceanH;
-      const sandGrad = ctx.createLinearGradient(0, sandTop, 0, roadY - 46);
-      sandGrad.addColorStop(0, '#efd3a6');
-      sandGrad.addColorStop(1, '#dfc092');
-      ctx.fillStyle = sandGrad;
-      ctx.fillRect(0, sandTop, width, roadY - 46 - sandTop);
-
-      // Beach Umbrellas (Parallax 0.28)
-      const umbSpan = 18 * 190;
-      for (const u of beachUmbrellas) {
-        let sx = ((u.x - state.worldX * pxPerMeter * 0.28) % umbSpan + umbSpan) % umbSpan - 120;
-        const sy = sandTop + u.yOffset;
-        ctx.strokeStyle = '#78716c';
-        ctx.lineWidth = 1.8;
-        ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(sx, sy + 18); ctx.stroke();
-        ctx.fillStyle = u.color;
-        ctx.beginPath(); ctx.arc(sx, sy, u.size * 0.65, Math.PI, 0); ctx.fill();
-      }
-
-      // Concrete Boardwalk Curb
-      ctx.fillStyle = '#d6c8b4';
-      ctx.fillRect(0, roadY - 46, width, 24);
-      ctx.fillStyle = '#bfb09a';
-      ctx.fillRect(0, roadY - 24, width, 4);
-
-      const curbScroll = (state.worldX * pxPerMeter * 0.6) % 90;
-      ctx.strokeStyle = 'rgba(110, 96, 80, 0.35)';
-      ctx.lineWidth = 1.5;
-      for (let x = -curbScroll; x < width + 90; x += 90) {
-        ctx.beginPath(); ctx.moveTo(x, roadY - 46); ctx.lineTo(x, roadY - 22); ctx.stroke();
-      }
-
-      // Parallax Palm Trees
-      const palmSpan = 16 * 240;
-      for (const p of palmTrees) {
-        let sx = ((p.x - state.worldX * pxPerMeter * 0.55) % palmSpan + palmSpan) % palmSpan - 150;
-        drawPalmTree(sx, roadY - 42, p.scale, p.lean, p.fronds);
-      }
-
-      // Asphalt Road
-      const roadTop = roadY - 22;
-      const roadH = 128;
-      const roadGrad = ctx.createLinearGradient(0, roadTop, 0, roadTop + roadH);
-      roadGrad.addColorStop(0, '#5a5753');
-      roadGrad.addColorStop(0.55, '#4b4845');
-      roadGrad.addColorStop(1, '#3f3c39');
-      ctx.fillStyle = roadGrad;
-      ctx.fillRect(0, roadTop, width, roadH);
-
-      // Yellow Center Dashes
-      const dashScroll = (state.worldX * pxPerMeter) % 130;
-      ctx.fillStyle = '#facc15';
-      for (let x = -dashScroll; x < width + 130; x += 130) {
+      // Layered Sunset Clouds (Parallax)
+      const cloudShift = (state.worldX * 3.5) % (width + 400);
+      ctx.fillStyle = 'rgba(255, 224, 178, 0.34)';
+      for (let i = -1; i < 4; i++) {
+        const cx = i * 380 - cloudShift * 0.5;
         ctx.beginPath();
-        ctx.roundRect(x, roadY + 26, 66, 6, 3);
+        ctx.roundRect(cx, roadY - 220, 175, 22, 11);
+        ctx.roundRect(cx + 35, roadY - 238, 95, 22, 11);
         ctx.fill();
       }
 
-      // White Edge Line & Foreground Grass
+      // Ocean Strip + Sun Shimmer
+      const oceanTop = roadY - 110;
+      const oceanGrad = ctx.createLinearGradient(0, oceanTop, 0, oceanTop + 42);
+      oceanGrad.addColorStop(0, '#2a8f8e');
+      oceanGrad.addColorStop(1, '#3ea39f');
+      ctx.fillStyle = oceanGrad;
+      ctx.fillRect(0, oceanTop, width, 42);
+
+      // Ocean Shimmer Lines
+      ctx.fillStyle = 'rgba(255, 247, 204, 0.5)';
+      for (let i = 0; i < 6; i++) {
+        const sy = oceanTop + 6 + i * 5.5;
+        const sw = 48 - i * 4 + Math.sin(Date.now() * 0.003 + i) * 8;
+        ctx.fillRect(sunX - sw * 0.5, sy, sw, 2);
+      }
+
+      // Sandy Beach
+      const beachTop = oceanTop + 42;
+      ctx.fillStyle = '#e2c799';
+      ctx.fillRect(0, beachTop, width, 54);
+
+      // Beach Umbrellas (Parallax)
+      const umbSpacing = 260;
+      const umbOffset = (state.worldX * 14) % umbSpacing;
+      const umbColors = ['#ef4444', '#f472b6', '#facc15', '#38bdf8'];
+      for (let x = -umbOffset - 60; x < width + 100; x += umbSpacing) {
+        const idx = Math.abs(Math.floor((x + state.worldX * 14) / umbSpacing)) % umbColors.length;
+        ctx.strokeStyle = '#78716c';
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(x, beachTop + 16); ctx.lineTo(x, beachTop + 34); ctx.stroke();
+        ctx.fillStyle = umbColors[idx];
+        ctx.beginPath(); ctx.arc(x, beachTop + 18, 13, Math.PI, 0); ctx.fill();
+      }
+
+      // Concrete Boardwalk Curb
+      const curbTop = beachTop + 46;
+      ctx.fillStyle = '#d6cfc2';
+      ctx.fillRect(0, curbTop, width, 20);
+      ctx.fillStyle = '#b8b0a2';
+      ctx.fillRect(0, curbTop + 16, width, 5);
+      // Curb joints
+      const jointShift = (state.worldX * 28) % 90;
+      ctx.strokeStyle = 'rgba(0,0,0,0.16)';
+      ctx.lineWidth = 1.5;
+      for (let x = -jointShift; x < width + 90; x += 90) {
+        ctx.beginPath(); ctx.moveTo(x, curbTop); ctx.lineTo(x, curbTop + 20); ctx.stroke();
+      }
+
+      // Parallax Palm Trees along the boardwalk
+      const pxScale = 28;
+      for (const tree of palmTrees) {
+        const span = 18 * 240;
+        let tx = ((tree.x - state.worldX * pxScale) % span + span) % span - 240;
+        if (tx < -180 || tx > width + 180) continue;
+        drawPalmTree(tx, curbTop + 6, tree.height, tree.lean);
+      }
+
+      // Asphalt Road
+      const roadTop = curbTop + 20;
+      const roadH = 128;
+      ctx.fillStyle = '#57534e';
+      ctx.fillRect(0, roadTop, width, roadH);
+      ctx.fillStyle = '#44403c';
+      ctx.fillRect(0, roadTop, width, 6);
+
+      // Dashed Yellow Center Line
+      const dashSpacing = 120;
+      const dashShift = (state.worldX * 42) % dashSpacing;
+      ctx.fillStyle = '#facc15';
+      for (let x = -dashShift - 60; x < width + 120; x += dashSpacing) {
+        ctx.beginPath();
+        ctx.roundRect(x, roadTop + 56, 62, 6, 3);
+        ctx.fill();
+      }
+
+      // White Foreground Shoulder Line
       ctx.fillStyle = '#e7e5e4';
-      ctx.fillRect(0, roadTop + roadH - 8, width, 4);
+      ctx.fillRect(0, roadTop + roadH - 12, width, 4.5);
+
+      // Foreground Grass Strip
       const grassGrad = ctx.createLinearGradient(0, roadTop + roadH, 0, height);
-      grassGrad.addColorStop(0, '#6c7c48');
-      grassGrad.addColorStop(1, '#47552d');
+      grassGrad.addColorStop(0, '#6e7f48');
+      grassGrad.addColorStop(1, '#3f4a28');
       ctx.fillStyle = grassGrad;
       ctx.fillRect(0, roadTop + roadH, width, height - (roadTop + roadH));
     }
 
-    function drawSunsetClouds(roadY) {
-      const scroll = (state.worldX * 5.5) % (width + 420);
-      ctx.fillStyle = 'rgba(253, 224, 179, 0.32)';
-      const clouds = [
-        { x: 180, y: roadY * 0.18, s: 1.1 },
-        { x: 560, y: roadY * 0.25, s: 0.9 },
-        { x: 960, y: roadY * 0.16, s: 1.2 },
-        { x: 1320, y: roadY * 0.28, s: 0.85 }
-      ];
-      for (const c of clouds) {
-        let cx = ((c.x - scroll) % (width + 420) + (width + 420)) % (width + 420) - 180;
-        ctx.beginPath();
-        ctx.arc(cx, c.y, 26 * c.s, 0, Math.PI * 2);
-        ctx.arc(cx + 28 * c.s, c.y - 8 * c.s, 32 * c.s, 0, Math.PI * 2);
-        ctx.arc(cx + 62 * c.s, c.y - 2 * c.s, 24 * c.s, 0, Math.PI * 2);
-        ctx.fill();
-      }
-    }
-
-    function drawPalmTree(baseX, baseY, scale, lean, frondCount) {
-      const trunkH = 195 * scale;
-      const topX = baseX + lean * trunkH;
-      const topY = baseY - trunkH;
-
-      ctx.strokeStyle = '#574133';
-      ctx.lineWidth = 10 * scale;
+    function drawPalmTree(x, baseY, h, lean) {
+      const topX = x + h * lean;
+      const topY = baseY - h;
+      ctx.strokeStyle = '#5c4033';
+      ctx.lineWidth = 10;
       ctx.lineCap = 'round';
       ctx.beginPath();
-      ctx.moveTo(baseX, baseY);
-      ctx.quadraticCurveTo(baseX + lean * trunkH * 0.45, baseY - trunkH * 0.55, topX, topY);
+      ctx.moveTo(x, baseY);
+      ctx.quadraticCurveTo(x + h * lean * 0.4, baseY - h * 0.55, topX, topY);
       ctx.stroke();
 
-      ctx.strokeStyle = '#2d4b36';
-      ctx.lineWidth = 4.5 * scale;
-      for (let i = 0; i < frondCount; i++) {
-        const ang = -Math.PI + (i / (frondCount - 1)) * Math.PI * 1.15 - 0.1;
-        const len = (54 + (i % 2) * 14) * scale;
-        const ex = topX + Math.cos(ang) * len;
-        const ey = topY + Math.sin(ang) * len * 0.72 + 16 * scale;
+      // Fronds
+      const angles = [-2.6, -2.1, -1.5, -0.7, -0.2, 0.35];
+      ctx.strokeStyle = '#2d4c3b';
+      ctx.lineWidth = 5;
+      for (const a of angles) {
+        const fx = topX + Math.cos(a) * 58;
+        const fy = topY + Math.sin(a) * 34 + 18;
         ctx.beginPath();
         ctx.moveTo(topX, topY);
-        ctx.quadraticCurveTo(topX + Math.cos(ang) * len * 0.55, topY + Math.sin(ang) * len * 0.35 - 12 * scale, ex, ey);
+        ctx.quadraticCurveTo(topX + Math.cos(a) * 32, topY + Math.sin(a) * 28 - 8, fx, fy);
         ctx.stroke();
       }
     }
 
-    function drawSpokedWheel(c, cx, cy, r, rot, rimColor, isRear) {
+    // ============================================================================
+    // 4 DISTINCT E-MOTO MODELS + STYLIZED VECTOR RIDER RENDERER
+    // ============================================================================
+    function drawSpokedWheel(c, cx, cy, r, rot, rimColor) {
       c.save();
       c.translate(cx, cy);
       c.rotate(rot);
 
-      // Outer Tire
+      // Tire outer rubber
       c.fillStyle = '#18181b';
       c.beginPath(); c.arc(0, 0, r, 0, Math.PI * 2); c.fill();
 
-      // Knobby Tread Blocks
+      // Subtle tire tread knobs
       c.fillStyle = '#09090b';
       for (let i = 0; i < 16; i++) {
         const a = (i / 16) * Math.PI * 2;
-        c.save();
-        c.rotate(a);
-        c.fillRect(r - 2.2, -2, 3.2, 4);
-        c.restore();
+        c.fillRect(Math.cos(a) * (r - 1.5) - 1.8, Math.sin(a) * (r - 1.5) - 1.8, 3.6, 3.6);
       }
 
-      // Inner Rim
-      c.strokeStyle = rimColor || '#3f3f46';
+      // Rim lip
+      c.strokeStyle = rimColor;
       c.lineWidth = 3.2;
-      c.beginPath(); c.arc(0, 0, r - 6, 0, Math.PI * 2); c.stroke();
+      c.beginPath(); c.arc(0, 0, r - 5.5, 0, Math.PI * 2); c.stroke();
 
-      // Cross-Laced Spokes
-      c.strokeStyle = 'rgba(228, 228, 231, 0.72)';
+      // Inner dark wheel well
+      c.fillStyle = 'rgba(15,15,18,0.65)';
+      c.beginPath(); c.arc(0, 0, r - 7, 0, Math.PI * 2); c.fill();
+
+      // Cross-laced spokes
+      c.strokeStyle = '#d4d4d8';
       c.lineWidth = 1.1;
       for (let i = 0; i < 12; i++) {
         const a = (i / 12) * Math.PI * 2;
         c.beginPath();
         c.moveTo(Math.cos(a) * 4, Math.sin(a) * 4);
-        c.lineTo(Math.cos(a + 0.35) * (r - 6.5), Math.sin(a + 0.35) * (r - 6.5));
+        c.lineTo(Math.cos(a + 0.25) * (r - 6.8), Math.sin(a + 0.25) * (r - 6.8));
         c.stroke();
       }
 
-      // Brake Rotor / Rear Sprocket
-      c.fillStyle = isRear ? (rimColor || '#eab308') : '#d4d4d8';
-      c.beginPath(); c.arc(0, 0, isRear ? 9.5 : 8.5, 0, Math.PI * 2); c.fill();
-      c.fillStyle = '#27272a';
-      c.beginPath(); c.arc(0, 0, 4.5, 0, Math.PI * 2); c.fill();
+      // Brake Rotor
+      c.strokeStyle = '#a1a1aa';
+      c.lineWidth = 2.2;
+      c.beginPath(); c.arc(0, 0, r * 0.42, 0, Math.PI * 2); c.stroke();
+
+      // Center Hub
+      c.fillStyle = rimColor;
+      c.beginPath(); c.arc(0, 0, 5.2, 0, Math.PI * 2); c.fill();
       c.fillStyle = '#e4e4e7';
       c.beginPath(); c.arc(0, 0, 2.2, 0, Math.PI * 2); c.fill();
 
@@ -2200,547 +2237,329 @@
         pitchDeg, rearWheelRot, frontWheelRot, frontForkComp = 0,
         bikeColor = '#dc2626', forkColor = '#b47b38', rimColor = '#3f3f46',
         seatColor = '#09090b', headlightColor = '#fef08a',
-        outfit = 'beach', bikeModel = 'varg',
+        rider = state.rider, bikeModel = 'varg',
         activeStunt = 'none', stuntBlend = 0, leanInput = 0,
         showRider = true, layFlatBlend = 0, scale = 1, nameTag = null
       } = opts;
 
-      // Model-specific chassis proportions
       const specs = {
-        varg:     { wheelR: 25,   wheelbase: 102, headOffX: 20, headY: -62, seatY: -49, pegX: 42, pegY: -6  },
-        lightbee: { wheelR: 21,   wheelbase: 86,  headOffX: 16, headY: -53, seatY: -44, pegX: 35, pegY: -5  },
-        ultrabee: { wheelR: 23.5, wheelbase: 96,  headOffX: 18, headY: -58, seatY: -47, pegX: 40, pegY: -6  },
-        talaria:  { wheelR: 22,   wheelbase: 90,  headOffX: 17, headY: -55, seatY: -45, pegX: 37, pegY: -6  }
+        varg:     { wheelR: 25, wheelbase: 102, seatY: -64, headX: 73, headY: -76, barX: 68, barY: -88, pegX: 40, pegY: -22 },
+        lightbee: { wheelR: 21, wheelbase: 88,  seatY: -56, headX: 63, headY: -66, barX: 59, barY: -78, pegX: 34, pegY: -20 },
+        ultrabee: { wheelR: 23, wheelbase: 96,  seatY: -61, headX: 69, headY: -72, barX: 65, barY: -84, pegX: 37, pegY: -21 },
+        talaria:  { wheelR: 22, wheelbase: 92,  seatY: -58, headX: 66, headY: -69, barX: 62, barY: -81, pegX: 35, pegY: -20 }
       };
       const sp = specs[bikeModel] || specs.varg;
-      const wheelR = sp.wheelR;
-      const wheelbase = sp.wheelbase;
+      const flat = Math.max(0, Math.min(1, layFlatBlend));
 
       c.save();
       c.translate(x, groundY);
-      c.scale(scale, scale);
+      c.scale(scale, scale * (1 - flat * 0.55));
 
-      // Ground Contact Shadow
-      const shadowW = wheelbase * 0.72 + Math.cos((pitchDeg * Math.PI) / 180) * 18;
-      c.fillStyle = 'rgba(0, 0, 0, 0.32)';
+      // Ground Shadow
+      c.fillStyle = 'rgba(0, 0, 0, 0.34)';
       c.beginPath();
-      c.ellipse(wheelbase * 0.42 * (1 - pitchDeg / 140), 2, shadowW * 0.65, 6.5, 0, 0, Math.PI * 2);
+      c.ellipse(sp.wheelbase * 0.45, 2, sp.wheelbase * 0.62, 6.5, 0, 0, Math.PI * 2);
       c.fill();
 
-      if (layFlatBlend > 0.01) {
-        c.translate(wheelbase * 0.35, -wheelR * (1 - layFlatBlend * 0.65));
-        c.rotate(layFlatBlend * 0.22);
-        c.scale(1, 1 - layFlatBlend * 0.42);
-        c.translate(-wheelbase * 0.35, wheelR);
-      }
-
-      // Pivot around Rear Axle Contact Patch
-      c.translate(0, -wheelR);
+      // Rotate entire bike around rear axle contact patch (0, -wheelR)
+      const rearAxleY = -sp.wheelR;
+      c.translate(0, rearAxleY);
       c.rotate((-pitchDeg * Math.PI) / 180);
+      c.translate(0, -rearAxleY);
 
-      // 1. Rear & Front Wheels
-      drawSpokedWheel(c, 0, 0, wheelR, rearWheelRot, rimColor, true);
-      const frontX = wheelbase;
-      const frontY = -frontForkComp * 0.55;
-      drawSpokedWheel(c, frontX, frontY, wheelR, frontWheelRot, rimColor, false);
-
-      const headX = wheelbase - sp.headOffX;
-      const headY = sp.headY;
-      const barX = headX - 5;
-      const barY = headY - 12;
+      const frontX = sp.wheelbase;
+      const frontY = -sp.wheelR - frontForkComp * 0.6;
+      const barX = sp.barX;
+      const barY = sp.barY;
       const pegX = sp.pegX;
       const pegY = sp.pegY;
 
-      // ========================================================================
-      // 2. DISTINCT BIKE MODELS (Frame, Swingarm, Battery, Forks & Bodywork)
-      // ========================================================================
+      // 1. WHEELS
+      drawSpokedWheel(c, 0, rearAxleY, sp.wheelR, rearWheelRot, rimColor);
+      drawSpokedWheel(c, frontX, frontY, sp.wheelR, frontWheelRot, rimColor);
+
+      // 2. SWINGARM, CHAIN & REAR SHOCK
+      c.strokeStyle = '#d4d4d8';
+      c.lineWidth = 7;
+      c.lineCap = 'round';
+      c.beginPath(); c.moveTo(0, rearAxleY); c.lineTo(pegX - 4, pegY - 5); c.stroke();
+
+      // Gold Drive Chain
+      c.strokeStyle = '#ca8a04';
+      c.lineWidth = 2;
+      c.beginPath();
+      c.moveTo(0, rearAxleY - 7); c.lineTo(pegX - 4, pegY - 10);
+      c.moveTo(0, rearAxleY + 7); c.lineTo(pegX - 4, pegY - 2);
+      c.stroke();
+
+      // Coil Rear Shock
+      c.strokeStyle = '#e4e4e7';
+      c.lineWidth = 4;
+      c.beginPath(); c.moveTo(pegX - 10, pegY - 6); c.lineTo(pegX - 18, sp.seatY + 12); c.stroke();
+      c.strokeStyle = bikeColor;
+      c.lineWidth = 2;
+      c.setLineDash([2.5, 2.5]);
+      c.beginPath(); c.moveTo(pegX - 10, pegY - 6); c.lineTo(pegX - 18, sp.seatY + 12); c.stroke();
+      c.setLineDash([]);
+
+      // 3. DISTINCT BIKE CHASSIS, BATTERY & BODYWORK
       if (bikeModel === 'lightbee') {
-        // --- SUR-RON LIGHT BEE X (Open Forged Twin-Spar Frame + Vertical 60V Battery + Dual-Crown MTB Forks) ---
-        const pivotX = 33;
-        const pivotY = -8;
-
-        // Drive chain
-        c.strokeStyle = '#ca8a04';
-        c.lineWidth = 1.8;
-        c.beginPath(); c.moveTo(0, -7); c.lineTo(pivotX, pivotY - 4); c.stroke();
-        c.beginPath(); c.moveTo(0, 7); c.lineTo(pivotX, pivotY + 4); c.stroke();
-
-        // Slim black/gunmetal MTB-style swingarm
-        c.strokeStyle = '#27272a';
-        c.lineWidth = 5.5;
-        c.lineCap = 'round';
-        c.beginPath(); c.moveTo(0, 0); c.lineTo(pivotX, pivotY); c.stroke();
-        c.strokeStyle = '#52525b';
-        c.lineWidth = 2;
-        c.beginPath(); c.moveTo(4, -2); c.lineTo(pivotX - 3, pivotY - 2); c.stroke();
-
-        // Compact coil rear shock
-        c.strokeStyle = '#facc15';
-        c.lineWidth = 3;
-        c.beginPath(); c.moveTo(20, -6); c.lineTo(34, -26); c.stroke();
-
-        // Exposed vertical 60V battery pack with top latch lid
+        // SUR-RON LIGHT BEE X: Open forged twin-spar frame, vertical 60V battery, Baja square headlight
         c.fillStyle = '#18181b';
-        c.beginPath();
-        c.moveTo(40, -10); c.lineTo(59, -15); c.lineTo(66, -49); c.lineTo(47, -45);
-        c.closePath();
-        c.fill();
         c.strokeStyle = '#3f3f46';
-        c.lineWidth = 1.4;
-        c.stroke();
-        // Battery top lid accent
-        c.fillStyle = bikeColor;
-        c.beginPath();
-        c.moveTo(45, -45); c.lineTo(68, -50); c.lineTo(67, -54); c.lineTo(44, -49);
-        c.closePath();
-        c.fill();
-
-        // Iconic Sur-Ron Forged Twin-Spar Open Frame (with visible inner triangle)
-        c.strokeStyle = bikeColor === '#18181b' ? '#3f3f46' : bikeColor;
-        c.lineWidth = 5.2;
-        c.lineJoin = 'round';
-        c.beginPath();
-        c.moveTo(pivotX, pivotY);
-        c.lineTo(headX, headY + 4);       // Upper twin spar
-        c.lineTo(56, -8);                 // Front downtube
-        c.lineTo(pivotX, pivotY);         // Bottom cradle
-        c.stroke();
-        // Inner forged strut
-        c.lineWidth = 3.5;
-        c.beginPath(); c.moveTo(39, -24); c.lineTo(57, -14); c.stroke();
-
-        // Exposed primary belt cover + compact mid-drive motor
-        c.fillStyle = '#27272a';
-        c.beginPath(); c.arc(42, -9, 6.5, 0, Math.PI * 2); c.fill();
-        c.strokeStyle = '#a1a1aa';
         c.lineWidth = 1.5;
+        c.beginPath();
+        c.moveTo(pegX - 4, pegY);
+        c.lineTo(sp.headX - 8, sp.headY + 10);
+        c.lineTo(sp.headX - 1, sp.headY + 18);
+        c.lineTo(pegX + 14, pegY + 2);
+        c.closePath();
+        c.fill();
         c.stroke();
 
-        // Skinny angled rear subframe tube + short stubby rear mudguard
+        // Exposed vertical battery pack with top latch lid
+        c.fillStyle = '#27272a';
+        c.fillRect(pegX + 2, sp.seatY + 10, 18, 30);
+        c.fillStyle = bikeColor;
+        c.fillRect(pegX + 1, sp.seatY + 7, 20, 5);
+
+        // Open twin-spar frame diagonal + cutout
         c.strokeStyle = '#27272a';
-        c.lineWidth = 3.5;
-        c.beginPath(); c.moveTo(34, -28); c.lineTo(10, -40); c.lineTo(36, -38); c.stroke();
-        c.fillStyle = '#18181b';
+        c.lineWidth = 6;
         c.beginPath();
-        c.moveTo(-12, -31); c.quadraticCurveTo(0, -37, 14, -39); c.lineTo(12, -35); c.lineTo(-10, -28);
-        c.closePath();
-        c.fill();
+        c.moveTo(pegX - 6, pegY - 4);
+        c.lineTo(sp.headX - 4, sp.headY + 6);
+        c.stroke();
 
-        // Short, narrow e-moto saddle seat
-        c.fillStyle = seatColor;
-        c.beginPath();
-        c.moveTo(8, -41); c.quadraticCurveTo(26, -42, 43, -46); c.lineTo(41, -39); c.lineTo(10, -37);
-        c.closePath();
-        c.fill();
-
-        // Dual-Crown Downhill MTB Forks (skinny twin clamps + lower sliders)
+        // Slim Light Bee rear subframe & short mudguard
         c.strokeStyle = '#18181b';
-        c.lineWidth = 4.2;
-        c.beginPath(); c.moveTo(frontX, frontY); c.lineTo(headX + 6, headY + 20); c.stroke();
-        c.strokeStyle = forkColor;
-        c.lineWidth = 4.5;
-        c.beginPath(); c.moveTo(headX + 7, headY + 24); c.lineTo(headX - 1, headY - 4); c.stroke();
-        // Dual crown bridges
-        c.fillStyle = '#d4d4d8';
-        c.fillRect(headX - 3, headY - 2, 9, 3.2);
-        c.fillRect(headX + 1, headY + 12, 9, 3.2);
-
-        // Short stubby MTB front mudguard + compact Baja square LED headlight
+        c.lineWidth = 4;
+        c.beginPath(); c.moveTo(pegX - 4, pegY - 6); c.lineTo(8, sp.seatY + 4); c.stroke();
         c.fillStyle = bikeColor;
         c.beginPath();
-        c.moveTo(headX + 4, headY + 16); c.quadraticCurveTo(headX + 18, headY + 12, headX + 28, headY + 20);
-        c.lineTo(headX + 23, headY + 23); c.lineTo(headX + 4, headY + 20);
+        c.moveTo(-14, sp.seatY + 3);
+        c.lineTo(14, sp.seatY + 2);
+        c.lineTo(22, sp.seatY + 9);
+        c.lineTo(-4, sp.seatY + 6);
         c.closePath();
         c.fill();
-        // Baja square light pod
+
+        // Slim flat e-moto saddle
+        c.fillStyle = seatColor;
+        c.beginPath(); c.roundRect(10, sp.seatY - 2, 34, 7, 3); c.fill();
+
+        // Baja Square LED Pod
         c.fillStyle = '#18181b';
-        c.beginPath(); c.roundRect(headX + 5, headY + 2, 8, 8, 2); c.fill();
+        c.fillRect(sp.headX + 2, sp.headY + 2, 8, 9);
         c.fillStyle = headlightColor;
-        c.fillRect(headX + 10, headY + 3.5, 3.5, 5);
+        c.fillRect(sp.headX + 8, sp.headY + 3.5, 3, 6);
 
       } else if (bikeModel === 'ultrabee') {
-        // --- SUR-RON ULTRA BEE (Brushed Aluminum Perimeter Frame + Dual-Sport Cowl + Stepped Enduro Seat) ---
-        const pivotX = 37;
-        const pivotY = -10;
-
-        // Drive chain
-        c.strokeStyle = '#ca8a04';
-        c.lineWidth = 2;
-        c.beginPath(); c.moveTo(0, -8); c.lineTo(pivotX, pivotY - 5); c.stroke();
-        c.beginPath(); c.moveTo(0, 8); c.lineTo(pivotX, pivotY + 5); c.stroke();
-
-        // Beefy forged silver swingarm with cutout slot
-        c.strokeStyle = '#d4d4d8';
-        c.lineWidth = 7.5;
-        c.lineCap = 'round';
-        c.beginPath(); c.moveTo(0, 0); c.lineTo(pivotX, pivotY); c.stroke();
-        c.strokeStyle = '#52525b';
-        c.lineWidth = 2;
-        c.beginPath(); c.moveTo(11, -3); c.lineTo(26, -7); c.stroke();
-
-        // Piggyback Rear Shock
-        c.strokeStyle = '#22c55e';
-        c.lineWidth = 3.8;
-        c.beginPath(); c.moveTo(22, -7); c.lineTo(36, -34); c.stroke();
-
-        // Enclosed 74V Battery Cradle
+        // SUR-RON ULTRA BEE: Brushed aluminum perimeter spars, chunky white side plates, dual-sport cowl
         c.fillStyle = '#18181b';
-        c.beginPath();
-        c.moveTo(36, -4); c.lineTo(70, -8); c.lineTo(74, -44); c.lineTo(40, -40);
-        c.closePath();
-        c.fill();
+        c.fillRect(pegX - 2, sp.seatY + 14, 28, 32);
 
-        // Signature Brushed-Aluminum Perimeter Spar Frame
-        c.strokeStyle = '#e4e4e7';
-        c.lineWidth = 6;
-        c.lineJoin = 'round';
+        // Brushed Aluminum Perimeter Frame Spars
+        c.strokeStyle = '#cbd5e1';
+        c.lineWidth = 6.5;
         c.beginPath();
-        c.moveTo(pivotX, pivotY);
-        c.lineTo(48, -32);
-        c.lineTo(headX - 2, headY + 8);
+        c.moveTo(pegX - 5, pegY - 2);
+        c.lineTo(sp.headX - 4, sp.headY + 6);
         c.stroke();
 
-        // Motor housing
-        c.fillStyle = '#3f3f46';
-        c.beginPath(); c.arc(43, -10, 8, 0, Math.PI * 2); c.fill();
-
-        // Inverted Enduro Front Forks
-        c.strokeStyle = '#e4e4e7';
-        c.lineWidth = 5;
-        c.beginPath(); c.moveTo(frontX, frontY); c.lineTo(headX + 6, headY + 18); c.stroke();
-        c.strokeStyle = forkColor;
-        c.lineWidth = 7.2;
-        c.beginPath(); c.moveTo(headX + 9, headY + 26); c.lineTo(headX, headY); c.stroke();
-
-        // Chunky Enduro Tail + Tail Light Bracket + Side Number Plates
-        c.fillStyle = bikeColor;
-        c.beginPath();
-        c.moveTo(-24, -39); c.lineTo(24, -45); c.lineTo(36, -29); c.lineTo(6, -33);
-        c.closePath();
-        c.fill();
-        // Rear LED taillight + plate holder stub
-        c.fillStyle = '#ef4444';
-        c.fillRect(-24, -39, 5, 3);
-        c.strokeStyle = '#27272a';
-        c.lineWidth = 2.5;
-        c.beginPath(); c.moveTo(-16, -36); c.lineTo(-22, -26); c.stroke();
-
-        // White side number plate inset
+        // Side Number Plates + Enduro Rear Fender
         c.fillStyle = '#f8fafc';
         c.beginPath();
-        c.moveTo(4, -39); c.lineTo(27, -41); c.lineTo(31, -32); c.lineTo(10, -34);
+        c.moveTo(4, sp.seatY + 4);
+        c.lineTo(36, sp.seatY + 5);
+        c.lineTo(26, sp.seatY + 19);
+        c.lineTo(-4, sp.seatY + 11);
         c.closePath();
         c.fill();
 
-        // Angular Ultra Bee Tank Shrouds
         c.fillStyle = bikeColor;
         c.beginPath();
-        c.moveTo(38, -40); c.lineTo(72, -50); c.lineTo(80, -32); c.lineTo(54, -27);
+        c.moveTo(-18, sp.seatY + 1);
+        c.lineTo(24, sp.seatY + 2);
+        c.lineTo(sp.headX - 2, sp.headY + 8);
+        c.lineTo(sp.headX - 8, sp.headY + 28);
+        c.lineTo(38, sp.seatY + 16);
         c.closePath();
         c.fill();
-
-        // High Enduro Front Fender
-        c.beginPath();
-        c.moveTo(headX + 4, headY + 14);
-        c.quadraticCurveTo(headX + 24, headY + 8, headX + 38, headY + 21);
-        c.lineTo(headX + 31, headY + 23);
-        c.lineTo(headX + 3, headY + 18);
-        c.closePath();
-        c.fill();
-
-        // Dual-Sport Angular Headlight Cowl + Visor Lip
-        c.fillStyle = bikeColor;
-        c.beginPath();
-        c.moveTo(headX - 1, headY - 8); c.lineTo(headX + 10, headY - 3); c.lineTo(headX + 11, headY + 13); c.lineTo(headX, headY + 13);
-        c.closePath();
-        c.fill();
-        c.fillStyle = headlightColor;
-        c.beginPath(); c.roundRect(headX + 7, headY + 1, 5, 9, 1.5); c.fill();
 
         // Stepped Enduro Seat
         c.fillStyle = seatColor;
         c.beginPath();
-        c.moveTo(-2, -42); c.lineTo(26, -43); c.lineTo(56, -50); c.lineTo(54, -44); c.lineTo(2, -38);
+        c.moveTo(4, sp.seatY + 1);
+        c.lineTo(44, sp.seatY + 1);
+        c.lineTo(54, sp.headY + 10);
+        c.lineTo(42, sp.seatY + 6);
+        c.lineTo(4, sp.seatY + 5);
         c.closePath();
         c.fill();
 
-      } else if (bikeModel === 'talaria') {
-        // --- TALARIA STING R MX4 (Wide Hydroformed Backbone + CNC Aluminum Gearbox + Angular Mask) ---
-        const pivotX = 35;
-        const pivotY = -9;
-
-        // Drive chain
-        c.strokeStyle = '#ca8a04';
-        c.lineWidth = 2;
-        c.beginPath(); c.moveTo(0, -7.5); c.lineTo(pivotX, pivotY - 4.5); c.stroke();
-        c.beginPath(); c.moveTo(0, 7.5); c.lineTo(pivotX, pivotY + 4.5); c.stroke();
-
-        // Matte-black box-section swingarm
-        c.strokeStyle = '#3f3f46';
-        c.lineWidth = 6.5;
-        c.lineCap = 'round';
-        c.beginPath(); c.moveTo(0, 0); c.lineTo(pivotX, pivotY); c.stroke();
-
-        // Rear Shock
-        c.strokeStyle = '#38bdf8';
-        c.lineWidth = 3.2;
-        c.beginPath(); c.moveTo(20, -7); c.lineTo(35, -31); c.stroke();
-
-        // Wide Hydroformed Talaria Backbone Frame (Chunky single-spar sweep)
-        c.fillStyle = '#18181b';
-        c.beginPath();
-        c.moveTo(pivotX - 2, pivotY + 3);
-        c.lineTo(58, -4);
-        c.lineTo(headX + 2, headY + 14);
-        c.lineTo(headX - 4, headY + 4);
-        c.lineTo(36, -34);
-        c.closePath();
-        c.fill();
-        c.strokeStyle = '#52525b';
-        c.lineWidth = 1.6;
-        c.stroke();
-
-        // Signature Silver CNC-Machined Gearbox Housing (in front of swingarm pivot)
-        c.fillStyle = '#d4d4d8';
-        c.beginPath(); c.roundRect(35, -17, 17, 14, 5); c.fill();
-        c.fillStyle = '#71717a';
-        c.beginPath(); c.arc(43, -10, 4.5, 0, Math.PI * 2); c.fill();
-
-        // Vented Colored Battery Top Cover & Side Accent Strip
+        // Dual-sport angular headlight cowl
         c.fillStyle = bikeColor;
         c.beginPath();
-        c.moveTo(41, -39); c.lineTo(66, -49); c.lineTo(71, -41); c.lineTo(44, -33);
+        c.moveTo(sp.headX, sp.headY - 2);
+        c.lineTo(sp.headX + 10, sp.headY + 2);
+        c.lineTo(sp.headX + 8, sp.headY + 15);
+        c.lineTo(sp.headX - 2, sp.headY + 13);
         c.closePath();
         c.fill();
-        // Diagonal Cooling Vents
-        c.strokeStyle = '#09090b';
-        c.lineWidth = 1.6;
-        for (let i = 0; i < 3; i++) {
+        c.fillStyle = headlightColor;
+        c.fillRect(sp.headX + 7, sp.headY + 4, 3.5, 7);
+
+      } else if (bikeModel === 'talaria') {
+        // TALARIA STING R MX4: Wide hydroformed backbone, silver CNC gearbox housing, vented battery lid
+        c.fillStyle = '#18181b';
+        c.beginPath();
+        c.roundRect(pegX, sp.seatY + 12, 24, 30, 4);
+        c.fill();
+
+        // Signature Silver CNC Gearbox Housing
+        c.fillStyle = '#cbd5e1';
+        c.strokeStyle = '#64748b';
+        c.lineWidth = 1.5;
+        c.beginPath(); c.arc(pegX + 4, pegY - 4, 9.5, 0, Math.PI * 2); c.fill(); c.stroke();
+        c.fillStyle = '#475569';
+        c.beginPath(); c.arc(pegX + 4, pegY - 4, 3.5, 0, Math.PI * 2); c.fill();
+
+        // Wide Hydroformed Backbone
+        c.strokeStyle = '#27272a';
+        c.lineWidth = 9;
+        c.beginPath();
+        c.moveTo(pegX - 4, pegY - 5);
+        c.lineTo(sp.headX - 4, sp.headY + 8);
+        c.stroke();
+
+        // Talaria Shroud & Rear Tail
+        c.fillStyle = bikeColor;
+        c.beginPath();
+        c.moveTo(-16, sp.seatY + 2);
+        c.lineTo(30, sp.seatY + 3);
+        c.lineTo(sp.headX - 2, sp.headY + 8);
+        c.lineTo(sp.headX - 6, sp.headY + 24);
+        c.lineTo(28, sp.seatY + 14);
+        c.closePath();
+        c.fill();
+
+        // Flat Stunt Seat
+        c.fillStyle = seatColor;
+        c.beginPath(); c.roundRect(6, sp.seatY - 2, 39, 7, 3); c.fill();
+
+        // Angular Headlight Mask
+        c.fillStyle = bikeColor;
+        c.beginPath();
+        c.moveTo(sp.headX + 1, sp.headY);
+        c.lineTo(sp.headX + 10, sp.headY + 3);
+        c.lineTo(sp.headX + 7, sp.headY + 14);
+        c.lineTo(sp.headX - 1, sp.headY + 12);
+        c.closePath();
+        c.fill();
+        c.fillStyle = headlightColor;
+        c.fillRect(sp.headX + 7, sp.headY + 4, 3, 6);
+
+      } else {
+        // STARK VARG EX: Full-size aggressive MX chassis, ribbed vertical battery core, long razor shrouds
+        c.fillStyle = '#18181b';
+        c.beginPath();
+        c.moveTo(pegX - 4, pegY + 2);
+        c.lineTo(pegX + 28, pegY + 2);
+        c.lineTo(sp.headX - 6, sp.headY + 14);
+        c.lineTo(pegX - 8, sp.seatY + 14);
+        c.closePath();
+        c.fill();
+
+        // Ribbed Battery Cooling Fins
+        c.strokeStyle = '#3f3f46';
+        c.lineWidth = 1.4;
+        for (let i = 0; i < 6; i++) {
           c.beginPath();
-          c.moveTo(48 + i * 6, -38 - i * 1.5);
-          c.lineTo(52 + i * 6, -42 - i * 1.5);
+          c.moveTo(pegX + 2 + i * 4.5, sp.seatY + 17);
+          c.lineTo(pegX + 4 + i * 4.5, pegY - 3);
           c.stroke();
         }
 
-        // Inverted Forks
-        c.strokeStyle = '#e4e4e7';
-        c.lineWidth = 4.6;
-        c.beginPath(); c.moveTo(frontX, frontY); c.lineTo(headX + 6, headY + 18); c.stroke();
-        c.strokeStyle = forkColor;
-        c.lineWidth = 6.8;
-        c.beginPath(); c.moveTo(headX + 8, headY + 25); c.lineTo(headX, headY - 1); c.stroke();
-
-        // Short Aggressive Subframe & Stubby Tail Fender
-        c.fillStyle = bikeColor;
-        c.beginPath();
-        c.moveTo(-16, -36); c.lineTo(18, -42); c.lineTo(28, -32); c.lineTo(4, -33);
-        c.closePath();
-        c.fill();
-
-        // Flat-Top Stunt Seat
-        c.fillStyle = seatColor;
-        c.beginPath();
-        c.moveTo(3, -43); c.lineTo(46, -46); c.lineTo(44, -39); c.lineTo(5, -38);
-        c.closePath();
-        c.fill();
-
-        // Short Spiky Front Fender + Angular Talaria Headlight Mask
-        c.fillStyle = bikeColor;
-        c.beginPath();
-        c.moveTo(headX + 4, headY + 15); c.lineTo(headX + 31, headY + 17); c.lineTo(headX + 25, headY + 22); c.lineTo(headX + 3, headY + 19);
-        c.closePath();
-        c.fill();
-        c.fillStyle = '#18181b';
-        c.beginPath();
-        c.moveTo(headX + 1, headY - 3); c.lineTo(headX + 12, headY + 2); c.lineTo(headX + 9, headY + 13); c.lineTo(headX + 1, headY + 11);
-        c.closePath();
-        c.fill();
-        c.fillStyle = headlightColor;
-        c.beginPath(); c.moveTo(headX + 8, headY + 2); c.lineTo(headX + 12, headY + 4); c.lineTo(headX + 10, headY + 10); c.lineTo(headX + 7, headY + 9); c.closePath(); c.fill();
-
-      } else {
-        // --- STARK VARG EX (Full-Size Aggressive MX Dirtbike + Ribbed Carbon Battery + Sweeping Shrouds) ---
-        const pivotX = 38;
-        const pivotY = -10;
-
-        // Drive chain
-        c.strokeStyle = '#ca8a04';
-        c.lineWidth = 2;
-        c.beginPath(); c.moveTo(0, -8.5); c.lineTo(pivotX, pivotY - 5); c.stroke();
-        c.beginPath(); c.moveTo(0, 8.5); c.lineTo(pivotX, pivotY + 5); c.stroke();
-
-        // Sculpted Silver MX Swingarm
-        c.strokeStyle = '#d4d4d8';
-        c.lineWidth = 7.5;
-        c.lineCap = 'round';
-        c.beginPath(); c.moveTo(0, 0); c.lineTo(pivotX, pivotY); c.stroke();
-
-        // Red/Gold MX Monoshock
-        c.strokeStyle = '#ef4444';
-        c.lineWidth = 3.8;
-        c.beginPath(); c.moveTo(23, -7); c.lineTo(37, -36); c.stroke();
-
-        // Sculpted Matte-Black Varg 80HP Battery Core with Vertical Cooling Ribs
-        c.fillStyle = '#18181b';
-        c.beginPath();
-        c.moveTo(35, -2); c.lineTo(75, -6); c.lineTo(79, -46); c.lineTo(39, -44);
-        c.closePath();
-        c.fill();
-        c.strokeStyle = '#3f3f46';
-        c.lineWidth = 1.5;
-        c.stroke();
-        // Vertical Varg Cooling Fins
-        c.strokeStyle = '#27272a';
-        c.lineWidth = 1.6;
-        for (let fx = 46; fx <= 70; fx += 6) {
-          c.beginPath(); c.moveTo(fx, -10); c.lineTo(fx + 2, -38); c.stroke();
-        }
-        // Orange High-Voltage Phase Cable + Carbon Motor Pod
+        // Brushless Motor Hub + Orange Phase Cable
+        c.fillStyle = '#a1a1aa';
+        c.beginPath(); c.arc(pegX + 2, pegY - 6, 8.5, 0, Math.PI * 2); c.fill();
         c.strokeStyle = '#f97316';
         c.lineWidth = 2.2;
-        c.beginPath(); c.moveTo(46, -15); c.quadraticCurveTo(55, -26, 64, -19); c.stroke();
-        c.fillStyle = '#3f3f46';
-        c.beginPath(); c.arc(44, -10, 8, 0, Math.PI * 2); c.fill();
+        c.beginPath(); c.moveTo(pegX + 6, pegY - 12); c.quadraticCurveTo(pegX + 15, pegY - 18, pegX + 12, pegY - 26); c.stroke();
 
-        // Tall Inverted MX Front Forks & Triple Clamp
-        c.strokeStyle = '#e4e4e7';
-        c.lineWidth = 5.2;
-        c.beginPath(); c.moveTo(frontX, frontY); c.lineTo(headX + 6, headY + 19); c.stroke();
-        c.strokeStyle = forkColor;
-        c.lineWidth = 7.8;
-        c.beginPath(); c.moveTo(headX + 10, headY + 28); c.lineTo(headX, headY); c.stroke();
-
-        // Razor-Sharp Long MX Rear Tail Fender
+        // Aggressive Sweeping Varg Bodywork & Razor Tail
         c.fillStyle = bikeColor;
         c.beginPath();
-        c.moveTo(-30, -43); c.lineTo(26, -49); c.lineTo(36, -32); c.lineTo(6, -36);
+        c.moveTo(-22, sp.seatY + 2);
+        c.lineTo(28, sp.seatY + 3);
+        c.lineTo(sp.headX - 2, sp.headY + 6);
+        c.lineTo(sp.headX + 4, sp.headY + 18);
+        c.lineTo(pegX + 22, sp.seatY + 28);
+        c.lineTo(14, sp.seatY + 14);
         c.closePath();
         c.fill();
 
-        // Sweeping Angular Stark Varg Shrouds
-        c.beginPath();
-        c.moveTo(34, -44); c.lineTo(75, -56); c.lineTo(88, -36); c.lineTo(56, -28);
-        c.closePath();
-        c.fill();
-
-        // High Swept MX Front Fender
-        c.beginPath();
-        c.moveTo(headX + 4, headY + 15);
-        c.quadraticCurveTo(headX + 28, headY + 5, headX + 46, headY + 23);
-        c.lineTo(headX + 37, headY + 25);
-        c.quadraticCurveTo(headX + 21, headY + 14, headX + 2, headY + 20);
-        c.closePath();
-        c.fill();
-
-        // Sleek MX Front Number Plate + Slim LED Bar
-        c.fillStyle = '#f8fafc';
-        c.beginPath(); c.roundRect(headX + 1, headY - 4, 8, 17, 2); c.fill();
-        c.fillStyle = headlightColor;
-        c.beginPath(); c.roundRect(headX + 7, headY + 1, 4, 8, 1.5); c.fill();
-
-        // Long Flat MX Gripper Seat
+        // Gripper MX Seat
         c.fillStyle = seatColor;
         c.beginPath();
-        c.moveTo(-2, -46);
-        c.quadraticCurveTo(33, -48, 65, -56);
-        c.lineTo(61, -49);
-        c.quadraticCurveTo(29, -41, 2, -41);
+        c.moveTo(2, sp.seatY - 1);
+        c.lineTo(54, sp.seatY - 1);
+        c.lineTo(sp.headX - 8, sp.headY + 10);
+        c.lineTo(48, sp.seatY + 5);
+        c.lineTo(4, sp.seatY + 5);
         c.closePath();
         c.fill();
+
+        // Number Plate + LED Strip
+        c.fillStyle = bikeColor;
+        c.fillRect(sp.headX, sp.headY - 2, 8, 15);
+        c.fillStyle = headlightColor;
+        c.fillRect(sp.headX + 6.5, sp.headY + 1, 2.5, 9);
       }
 
-      // Handlebars & Grips (Common)
+      // 4. INVERTED FRONT FORKS & HIGH MX FRONT FENDER
+      const forkMidX = sp.headX + (frontX - sp.headX) * 0.56;
+      const forkMidY = sp.headY + (frontY - sp.headY) * 0.56;
+
+      // Upper Fork Tube
+      c.strokeStyle = forkColor;
+      c.lineWidth = 6.5;
+      c.lineCap = 'round';
+      c.beginPath(); c.moveTo(sp.headX, sp.headY + 2); c.lineTo(forkMidX, forkMidY); c.stroke();
+
+      // Lower Chrome Stanchion
+      c.strokeStyle = '#e4e4e7';
+      c.lineWidth = 4.5;
+      c.beginPath(); c.moveTo(forkMidX, forkMidY); c.lineTo(frontX, frontY); c.stroke();
+
+      // High MX Front Fender
+      c.fillStyle = bikeColor;
+      c.beginPath();
+      c.moveTo(sp.headX + 4, sp.headY + 10);
+      c.quadraticCurveTo(sp.headX + 26, sp.headY + 4, sp.headX + 44, sp.headY + 18);
+      c.quadraticCurveTo(sp.headX + 24, sp.headY + 12, sp.headX + 4, sp.headY + 16);
+      c.closePath();
+      c.fill();
+
+      // Handlebars & Grips
       c.strokeStyle = '#27272a';
       c.lineWidth = 4;
-      c.beginPath(); c.moveTo(headX, headY); c.lineTo(barX, barY); c.stroke();
-      c.fillStyle = '#09090b';
+      c.beginPath(); c.moveTo(sp.headX, sp.headY); c.lineTo(barX, barY); c.stroke();
+      c.fillStyle = '#18181b';
       c.beginPath(); c.arc(barX, barY, 3.8, 0, Math.PI * 2); c.fill();
 
       // Footpeg
       c.fillStyle = '#d4d4d8';
       c.fillRect(pegX - 4, pegY - 2, 8, 4);
 
-      // 6. ARTICULATED STUNT RIDER
+      // 5. STYLIZED ARTICULATED STUNT RIDER
       if (showRider) {
-        const outfits = {
-          beach: { shirt: '#f8fafc', pants: '#7dd3fc', helmet: '#18181b', goggle: '#38bdf8', skin: '#d6a37a' },
-          hoodie: { shirt: '#18181b', pants: '#27272a', helmet: '#09090b', goggle: '#f97316', skin: '#c9936b' },
-          jersey: { shirt: '#dc2626', pants: '#1e293b', helmet: '#f8fafc', goggle: '#ef4444', skin: '#d6a37a' },
-          tech: { shirt: '#e2e8f0', pants: '#18181b', helmet: '#18181b', goggle: '#a855f7', skin: '#d6a37a' }
-        };
-        const o = outfits[outfit] || outfits.beach;
-
-        const standLift = activeStunt === 'seatstand' ? 24 * stuntBlend : 0;
-        const hipX = 22 + leanInput * 5;
-        const hipY = sp.seatY - standLift;
-        const kneeX = pegX + 8;
-        const kneeY = -27 - standLift * 0.45;
-        const shoulderX = hipX + 10 + leanInput * 8;
-        const shoulderY = hipY - 30;
-
-        // Leg (Thigh + Shin + Sneaker)
-        c.strokeStyle = o.pants;
-        c.lineWidth = 10;
-        c.lineCap = 'round';
-        c.beginPath(); c.moveTo(hipX, hipY); c.lineTo(kneeX, kneeY); c.stroke();
-        c.strokeStyle = outfit === 'beach' ? o.skin : o.pants;
-        c.lineWidth = 8.5;
-        c.beginPath(); c.moveTo(kneeX, kneeY); c.lineTo(pegX, pegY - 2); c.stroke();
-
-        // High-Top Sneaker
-        c.fillStyle = '#18181b';
-        c.beginPath(); c.roundRect(pegX - 6, pegY - 6, 15, 7, 3); c.fill();
-        c.fillStyle = '#ffffff';
-        c.fillRect(pegX - 6, pegY - 1, 15, 2.2);
-
-        // Torso
-        c.strokeStyle = o.shirt;
-        c.lineWidth = 14;
-        c.beginPath(); c.moveTo(hipX, hipY); c.lineTo(shoulderX, shoulderY); c.stroke();
-
-        // Crossbody Bag Accent
-        c.strokeStyle = '#18181b';
-        c.lineWidth = 2.5;
-        c.beginPath(); c.moveTo(shoulderX - 3, shoulderY + 3); c.lineTo(hipX + 4, hipY - 3); c.stroke();
-
-        // Arms (Stunt Aware)
-        let handX = barX;
-        let handY = barY;
-        if (activeStunt === 'nohander') {
-          handX = shoulderX - 18 * stuntBlend + (1 - stuntBlend) * (barX - shoulderX);
-          handY = shoulderY - 18 * stuntBlend + (1 - stuntBlend) * (barY - shoulderY);
-        } else if (activeStunt === 'onehander') {
-          handX = shoulderX - 12 * stuntBlend + (1 - stuntBlend) * (barX - shoulderX);
-          handY = shoulderY - 22 * stuntBlend + (1 - stuntBlend) * (barY - shoulderY);
-        }
-
-        const elbowX = (shoulderX + handX) * 0.5 - 3;
-        const elbowY = (shoulderY + handY) * 0.5 + 6;
-        c.strokeStyle = outfit === 'beach' ? o.skin : o.shirt;
-        c.lineWidth = 7;
-        c.beginPath(); c.moveTo(shoulderX, shoulderY); c.lineTo(elbowX, elbowY); c.lineTo(handX, handY); c.stroke();
-
-        // Glove
-        c.fillStyle = '#18181b';
-        c.beginPath(); c.arc(handX, handY, 4.2, 0, Math.PI * 2); c.fill();
-
-        // Full-Face MX Helmet & Goggles
-        const headCX = shoulderX + 4;
-        const headCY = shoulderY - 15;
-        c.fillStyle = o.helmet;
-        c.beginPath(); c.arc(headCX, headCY, 11.5, 0, Math.PI * 2); c.fill();
-        // Helmet Visor Peak
-        c.beginPath();
-        c.moveTo(headCX + 2, headCY - 10);
-        c.lineTo(headCX + 17, headCY - 8);
-        c.lineTo(headCX + 9, headCY - 4);
-        c.closePath();
-        c.fill();
-        // Chin Bar
-        c.beginPath(); c.roundRect(headCX + 3, headCY + 1, 10, 6.5, 2.5); c.fill();
-        // Goggles
-        c.fillStyle = o.goggle;
-        c.beginPath(); c.roundRect(headCX + 4, headCY - 5, 8.5, 5.2, 2); c.fill();
+        drawDetailedRider(c, {
+          rider: rider || state.rider,
+          sp, barX, barY, pegX, pegY,
+          activeStunt, stuntBlend, leanInput
+        });
       }
 
       c.restore();
@@ -2748,26 +2567,404 @@
       // Optional AI Name Tag
       if (nameTag) {
         c.save();
-        c.font = '800 11px Inter, sans-serif';
-        const tw = c.measureText(nameTag).width + 14;
-        const tagY = groundY - 115 * scale;
+        c.font = '800 10px Inter, sans-serif';
+        const tw = c.measureText(nameTag).width;
+        const tx = x + 16;
+        const ty = groundY - 122 * scale;
         c.fillStyle = 'rgba(0, 0, 0, 0.55)';
-        c.beginPath(); c.roundRect(x - tw * 0.5 + 24, tagY - 14, tw, 20, 6); c.fill();
+        c.beginPath(); c.roundRect(tx - tw / 2 - 6, ty - 10, tw + 12, 16, 6); c.fill();
         c.fillStyle = '#ffffff';
         c.textAlign = 'center';
-        c.fillText(nameTag, x + 24, tagY);
+        c.fillText(nameTag, tx, ty + 1.5);
         c.restore();
       }
     }
 
+    function drawDetailedRider(c, cfg) {
+      const { rider, sp, barX, barY, pegX, pegY, activeStunt, stuntBlend, leanInput } = cfg;
+      const isSanta = rider.type === 'santa';
+      const topCol = isSanta ? '#dc2626' : (rider.topColor || '#ffffff');
+      const pantsCol = isSanta ? '#dc2626' : (rider.pantsColor || '#98c3f0');
+      const printCol = rider.printColor || '#ff94fb';
+      const skinCol = rider.skinColor || '#c98e63';
+      const isShortPants = !isSanta && (rider.pants === 'jorts' || rider.pants === 'shorts');
+      const isLongSleeve = isSanta || rider.top === 'hoodie' || rider.top === 'techfleece' || rider.top === 'trackjacket';
+
+      const standLift = activeStunt === 'seatstand' ? 23 * stuntBlend : 0;
+      const hipX = 20 + leanInput * 5;
+      const hipY = sp.seatY - standLift + 2;
+      const kneeX = pegX + 9;
+      const kneeY = -27 - standLift * 0.4;
+      const ankleX = pegX + 1;
+      const ankleY = pegY - 4;
+      const shoulderX = hipX + 14 + leanInput * 7;
+      const shoulderY = hipY - 28;
+
+      function drawLimb(x1, y1, x2, y2, w1, w2, fill, stroke = '#18181b') {
+        const dx = x2 - x1;
+        const dy = y2 - y1;
+        const len = Math.hypot(dx, dy) || 1;
+        const nx = -dy / len;
+        const ny = dx / len;
+        c.fillStyle = fill;
+        c.strokeStyle = stroke;
+        c.lineWidth = 1.25;
+        c.lineJoin = 'round';
+        c.beginPath();
+        c.moveTo(x1 + nx * w1, y1 + ny * w1);
+        c.lineTo(x2 + nx * w2, y2 + ny * w2);
+        c.lineTo(x2 - nx * w2, y2 - ny * w2);
+        c.lineTo(x1 - nx * w1, y1 - ny * w1);
+        c.closePath();
+        c.fill();
+        c.stroke();
+      }
+
+      let handX = barX;
+      let handY = barY;
+      if (activeStunt === 'nohander') {
+        handX = shoulderX - 18 * stuntBlend + (1 - stuntBlend) * (barX - shoulderX);
+        handY = shoulderY - 17 * stuntBlend + (1 - stuntBlend) * (barY - shoulderY);
+      } else if (activeStunt === 'onehander') {
+        handX = shoulderX - 11 * stuntBlend + (1 - stuntBlend) * (barX - shoulderX);
+        handY = shoulderY - 22 * stuntBlend + (1 - stuntBlend) * (barY - shoulderY);
+      }
+      const elbowX = (shoulderX + handX) * 0.5 - 3;
+      const elbowY = (shoulderY + handY) * 0.5 + 7;
+
+      // 1. FAR ARM
+      if (activeStunt !== 'nohander') {
+        const farHandX = activeStunt === 'onehander' ? barX : handX + 2;
+        const farHandY = activeStunt === 'onehander' ? barY : handY - 2;
+        const farElbX = (shoulderX + farHandX) * 0.5;
+        const farElbY = (shoulderY + farHandY) * 0.5 + 5;
+        drawLimb(shoulderX + 3, shoulderY + 1, farElbX, farElbY, 4.2, 3.6, isLongSleeve ? topCol : skinCol, 'rgba(0,0,0,0.45)');
+        drawLimb(farElbX, farElbY, farHandX, farHandY, 3.5, 3.0, isLongSleeve ? topCol : skinCol, 'rgba(0,0,0,0.45)');
+      }
+
+      // 2. LOWER LEG, SOCKS & PANTS
+      if (isShortPants) {
+        drawLimb(kneeX, kneeY, ankleX, ankleY, 5.2, 4.0, skinCol);
+        const sockTopX = kneeX + (ankleX - kneeX) * 0.56;
+        const sockTopY = kneeY + (ankleY - kneeY) * 0.56;
+        drawLimb(sockTopX, sockTopY, ankleX, ankleY + 1, 4.5, 4.1, '#f8fafc', '#cbd5e1');
+        c.strokeStyle = '#cbd5e1';
+        c.lineWidth = 0.9;
+        c.beginPath();
+        c.moveTo(sockTopX - 3.5, sockTopY + 2.5);
+        c.lineTo(sockTopX + 3.5, sockTopY + 1.8);
+        c.stroke();
+      } else {
+        const wTop = rider.pants === 'baggy' ? 7.6 : 6.0;
+        const wBot = rider.pants === 'flares' ? 8.2 : (rider.pants === 'baggy' ? 7.2 : 5.2);
+        drawLimb(kneeX, kneeY, ankleX, ankleY + 1, wTop, wBot, pantsCol);
+        if (isSanta) {
+          drawLimb(ankleX, ankleY - 3, ankleX, ankleY + 2, 6.2, 6.2, '#ffffff', '#e4e4e7');
+        }
+      }
+
+      // 3. SKATE SNEAKER
+      c.save();
+      c.translate(ankleX, ankleY + 1);
+      c.rotate(0.14);
+      c.fillStyle = '#18181b';
+      c.strokeStyle = '#09090b';
+      c.lineWidth = 1.1;
+      c.beginPath();
+      c.moveTo(-6.5, -3);
+      c.lineTo(3, -3.5);
+      c.quadraticCurveTo(9, -1.5, 13.5, 1.5);
+      c.lineTo(13.5, 4.5);
+      c.lineTo(-6.5, 4.5);
+      c.closePath();
+      c.fill();
+      c.stroke();
+      c.strokeStyle = '#ffffff';
+      c.lineWidth = 1.6;
+      c.beginPath();
+      c.moveTo(-4, 0.5);
+      c.quadraticCurveTo(1.5, -1.2, 7.5, 2.2);
+      c.stroke();
+      c.fillStyle = '#f8fafc';
+      c.fillRect(-6.8, 3.2, 20.6, 2.5);
+      c.fillStyle = '#27272a';
+      c.fillRect(-6.8, 5.2, 20.6, 1.1);
+      c.restore();
+
+      // 4. UPPER LEG (THIGH / JORTS / JEANS)
+      const thighW1 = rider.pants === 'baggy' ? 8.8 : 7.6;
+      const thighW2 = rider.pants === 'baggy' ? 7.8 : (rider.pants === 'jorts' ? 7.2 : 6.4);
+      const thighEndX = isShortPants ? (kneeX + (ankleX - kneeX) * 0.14) : kneeX;
+      const thighEndY = isShortPants ? (kneeY + (ankleY - kneeY) * 0.14) : kneeY;
+      drawLimb(hipX - 2, hipY + 1, thighEndX, thighEndY, thighW1, thighW2, pantsCol);
+
+      if (rider.pants === 'jorts' && !isSanta) {
+        c.strokeStyle = '#e2e8f0';
+        c.lineWidth = 1.2;
+        c.beginPath();
+        for (let i = -5; i <= 5; i += 2.5) {
+          c.moveTo(thighEndX + i, thighEndY + 2);
+          c.lineTo(thighEndX + i - 0.5, thighEndY + 5);
+        }
+        c.stroke();
+      }
+
+      // 5. TORSO / TOP
+      const torsoAngle = Math.atan2(shoulderY - hipY, shoulderX - hipX);
+      const torsoLen = Math.hypot(shoulderX - hipX, shoulderY - hipY);
+      c.save();
+      c.translate(hipX, hipY);
+      c.rotate(torsoAngle);
+
+      const topWidthBack = rider.top === 'oversized' || rider.top === 'hoodie' ? 11.5 : 9.8;
+      const topWidthFront = rider.top === 'oversized' || rider.top === 'hoodie' ? 9.5 : 8.2;
+      c.fillStyle = topCol;
+      c.strokeStyle = '#18181b';
+      c.lineWidth = 1.3;
+      c.beginPath();
+      c.moveTo(-4, -topWidthBack);
+      c.quadraticCurveTo(torsoLen * 0.5, -topWidthBack - 1.5, torsoLen + 4, -8.5);
+      c.lineTo(torsoLen + 4, 7.5);
+      c.quadraticCurveTo(torsoLen * 0.5, topWidthFront + 1, -3, topWidthFront - 1);
+      c.closePath();
+      c.fill();
+      c.stroke();
+
+      if (isSanta) {
+        c.fillStyle = '#ffffff';
+        c.fillRect(-4, -topWidthBack, 5, topWidthBack + topWidthFront - 1);
+        c.fillStyle = '#18181b';
+        c.fillRect(6, -topWidthBack + 0.5, 4.5, topWidthBack + topWidthFront - 2);
+        c.fillStyle = '#facc15';
+        c.fillRect(6.5, -2, 3.5, 4.5);
+      } else if (rider.top === 'hearttee') {
+        c.strokeStyle = printCol;
+        c.lineWidth = 2.1;
+        c.beginPath();
+        c.arc(torsoLen * 0.45, -4.5, 3.2, 0, Math.PI * 2);
+        c.moveTo(torsoLen * 0.45 - 4.5, -4.5);
+        c.lineTo(torsoLen * 0.45 + 4.5, -4.5);
+        c.moveTo(torsoLen * 0.45, -8.5);
+        c.lineTo(torsoLen * 0.45, -0.5);
+        c.stroke();
+      } else if (rider.top === 'worldbadge') {
+        c.strokeStyle = printCol;
+        c.lineWidth = 1.6;
+        c.beginPath(); c.arc(torsoLen * 0.48, -4.2, 4.2, 0, Math.PI * 2); c.stroke();
+        c.beginPath(); c.ellipse(torsoLen * 0.48, -4.2, 2.0, 4.2, 0, 0, Math.PI * 2); c.stroke();
+        c.beginPath(); c.moveTo(torsoLen * 0.48 - 4.2, -4.2); c.lineTo(torsoLen * 0.48 + 4.2, -4.2); c.stroke();
+      } else if (rider.top === 'techfleece') {
+        c.strokeStyle = '#18181b';
+        c.lineWidth = 1.6;
+        c.beginPath();
+        c.moveTo(torsoLen * 0.65, -8.5);
+        c.lineTo(torsoLen * 0.48, 0);
+        c.lineTo(torsoLen * 0.65, 7.5);
+        c.stroke();
+        c.strokeStyle = printCol;
+        c.lineWidth = 1.4;
+        c.beginPath(); c.moveTo(torsoLen * 0.25, -5.5); c.lineTo(torsoLen * 0.45, -5.5); c.stroke();
+      } else if (rider.top === 'trackjacket') {
+        c.strokeStyle = printCol;
+        c.lineWidth = 1.8;
+        c.beginPath();
+        c.moveTo(0, -6.5); c.lineTo(torsoLen + 2, -6.5);
+        c.moveTo(0, -3.5); c.lineTo(torsoLen + 2, -3.5);
+        c.stroke();
+      } else if (rider.top === 'hoodie') {
+        c.fillStyle = topCol;
+        c.strokeStyle = '#18181b';
+        c.lineWidth = 1.3;
+        c.beginPath();
+        c.ellipse(torsoLen + 1, -8.5, 6.5, 4.5, -0.25, 0, Math.PI * 2);
+        c.fill();
+        c.stroke();
+      }
+      c.restore();
+
+      // 6. NECK, HEAD, BALACLAVA & HELMET
+      const headCX = shoulderX + 5;
+      const headCY = shoulderY - 15;
+
+      drawLimb(shoulderX + 2, shoulderY - 2, headCX - 1, headCY + 7, 4.2, 3.8,
+        rider.skiMask === 'balaclava' ? rider.skiMaskColor : skinCol, '#18181b');
+
+      const headBaseCol = rider.skiMask === 'balaclava' ? rider.skiMaskColor : skinCol;
+      c.fillStyle = headBaseCol;
+      c.strokeStyle = '#18181b';
+      c.lineWidth = 1.25;
+      c.beginPath();
+      c.arc(headCX, headCY, 10.5, 0, Math.PI * 2);
+      c.fill();
+      c.stroke();
+      c.fillStyle = headBaseCol;
+      c.beginPath();
+      c.moveTo(headCX + 9.2, headCY - 2);
+      c.lineTo(headCX + 12.2, headCY + 1);
+      c.lineTo(headCX + 9.2, headCY + 3.2);
+      c.closePath();
+      c.fill();
+
+      if (rider.skiMask === 'balaclava') {
+        c.fillStyle = skinCol;
+        c.beginPath();
+        c.roundRect(headCX + 3.2, headCY - 4.4, 7.2, 3.6, 1.8);
+        c.fill();
+        c.fillStyle = '#09090b';
+        c.beginPath(); c.arc(headCX + 7.2, headCY - 2.6, 1.2, 0, Math.PI * 2); c.fill();
+      } else {
+        c.fillStyle = '#09090b';
+        c.beginPath(); c.arc(headCX + 7.2, headCY - 2.4, 1.35, 0, Math.PI * 2); c.fill();
+      }
+
+      if (isSanta) {
+        c.fillStyle = '#ffffff';
+        c.strokeStyle = '#e4e4e7';
+        c.lineWidth = 1;
+        c.beginPath();
+        c.moveTo(headCX + 3, headCY + 2);
+        c.quadraticCurveTo(headCX + 14, headCY + 6, headCX + 10, headCY + 14);
+        c.quadraticCurveTo(headCX + 4, headCY + 15, headCX + 1, headCY + 7);
+        c.closePath();
+        c.fill();
+        c.stroke();
+      }
+
+      const hCol = rider.helmetColor || '#0c0c0e';
+      const vCol = rider.visorColor || '#ffffff';
+
+      if (isSanta) {
+        c.fillStyle = '#dc2626';
+        c.beginPath();
+        c.moveTo(headCX - 11, headCY - 4);
+        c.quadraticCurveTo(headCX - 4, headCY - 24, headCX - 16, headCY - 14);
+        c.lineTo(headCX + 10, headCY - 5);
+        c.closePath();
+        c.fill();
+        c.fillStyle = '#ffffff';
+        c.beginPath(); c.roundRect(headCX - 12, headCY - 8, 24, 5, 2.5); c.fill();
+        c.beginPath(); c.arc(headCX - 16, headCY - 14, 3.8, 0, Math.PI * 2); c.fill();
+      } else if (rider.helmet === 'fullface') {
+        c.fillStyle = hCol;
+        c.strokeStyle = '#27272a';
+        c.lineWidth = 1.2;
+        c.beginPath();
+        c.arc(headCX, headCY, 12.2, Math.PI * 0.65, Math.PI * 2.02);
+        c.lineTo(headCX + 14.5, headCY + 2);
+        c.lineTo(headCX + 13.5, headCY + 8.5);
+        c.lineTo(headCX + 1, headCY + 9.5);
+        c.closePath();
+        c.fill();
+        c.stroke();
+        c.fillStyle = hCol;
+        c.beginPath();
+        c.moveTo(headCX + 2, headCY - 11.5);
+        c.lineTo(headCX + 19, headCY - 9.5);
+        c.lineTo(headCX + 11, headCY - 4.5);
+        c.closePath();
+        c.fill();
+        c.fillStyle = vCol;
+        c.strokeStyle = '#18181b';
+        c.lineWidth = 1;
+        c.beginPath();
+        c.roundRect(headCX + 4.5, headCY - 5.8, 9.2, 5.8, 2);
+        c.fill();
+        c.stroke();
+      } else if (rider.helmet === 'skatelid') {
+        c.fillStyle = hCol;
+        c.strokeStyle = '#27272a';
+        c.lineWidth = 1.2;
+        c.beginPath();
+        c.arc(headCX - 0.5, headCY - 1, 12.2, Math.PI * 0.85, Math.PI * 2.05);
+        c.lineTo(headCX + 11, headCY - 3);
+        c.quadraticCurveTo(headCX, headCY - 5, headCX - 11, headCY + 4);
+        c.closePath();
+        c.fill();
+        c.stroke();
+        c.strokeStyle = '#27272a';
+        c.lineWidth = 1.5;
+        c.beginPath(); c.moveTo(headCX - 1, headCY + 2); c.lineTo(headCX + 2, headCY + 10.5); c.stroke();
+      } else if (rider.helmet === 'germanhalf') {
+        c.fillStyle = hCol;
+        c.strokeStyle = '#27272a';
+        c.lineWidth = 1.2;
+        c.beginPath();
+        c.moveTo(headCX - 14, headCY - 1);
+        c.quadraticCurveTo(headCX - 10, headCY - 14, headCX + 2, headCY - 13);
+        c.quadraticCurveTo(headCX + 12, headCY - 12, headCX + 14.5, headCY - 5.5);
+        c.lineTo(headCX + 9.5, headCY - 4.5);
+        c.quadraticCurveTo(headCX - 2, headCY - 5, headCX - 11, headCY + 2.5);
+        c.closePath();
+        c.fill();
+        c.stroke();
+        c.strokeStyle = '#27272a';
+        c.lineWidth = 1.5;
+        c.beginPath(); c.moveTo(headCX - 1, headCY); c.lineTo(headCX + 2, headCY + 10.5); c.stroke();
+      } else {
+        c.fillStyle = hCol;
+        c.strokeStyle = '#27272a';
+        c.lineWidth = 1.2;
+        c.beginPath();
+        c.arc(headCX - 0.5, headCY - 1.5, 12.4, Math.PI * 0.82, Math.PI * 1.98);
+        c.lineTo(headCX + 15.5, headCY - 5.5);
+        c.lineTo(headCX + 11.5, headCY - 3.5);
+        c.quadraticCurveTo(headCX + 2, headCY - 6.5, headCX - 4, headCY + 1);
+        c.lineTo(headCX - 10.5, headCY + 4.5);
+        c.closePath();
+        c.fill();
+        c.stroke();
+        c.strokeStyle = 'rgba(255,255,255,0.22)';
+        c.lineWidth = 1.3;
+        c.beginPath();
+        c.moveTo(headCX - 7, headCY - 7); c.lineTo(headCX - 1, headCY - 9);
+        c.moveTo(headCX + 1, headCY - 9.5); c.lineTo(headCX + 7, headCY - 8.5);
+        c.stroke();
+        c.strokeStyle = '#27272a';
+        c.lineWidth = 1.4;
+        c.beginPath();
+        c.moveTo(headCX - 4, headCY); c.lineTo(headCX + 1, headCY + 10.5);
+        c.moveTo(headCX + 2, headCY - 2); c.lineTo(headCX + 1, headCY + 10.5);
+        c.stroke();
+      }
+
+      // 7. NEAR ARM
+      if (isLongSleeve) {
+        drawLimb(shoulderX, shoulderY + 1, elbowX, elbowY, 5.2, 4.4, topCol);
+        drawLimb(elbowX, elbowY, handX, handY, 4.3, 3.4, topCol);
+        if (rider.top === 'trackjacket' && !isSanta) {
+          c.strokeStyle = printCol;
+          c.lineWidth = 1.4;
+          c.beginPath(); c.moveTo(shoulderX, shoulderY - 1); c.lineTo(elbowX, elbowY - 1); c.lineTo(handX, handY - 1); c.stroke();
+        }
+      } else {
+        drawLimb(shoulderX, shoulderY + 1, elbowX, elbowY, 4.4, 3.7, skinCol);
+        drawLimb(elbowX, elbowY, handX, handY, 3.6, 3.0, skinCol);
+        const sleeveX = shoulderX + (elbowX - shoulderX) * 0.62;
+        const sleeveY = shoulderY + 1 + (elbowY - (shoulderY + 1)) * 0.62;
+        drawLimb(shoulderX - 1, shoulderY, sleeveX, sleeveY, 6.4, 5.8, topCol);
+        if (rider.top === 'hearttee') {
+          c.strokeStyle = printCol;
+          c.lineWidth = 1.2;
+          c.beginPath();
+          c.arc(shoulderX + (sleeveX - shoulderX) * 0.55, shoulderY + (sleeveY - shoulderY) * 0.55, 2.0, 0, Math.PI * 2);
+          c.stroke();
+        }
+      }
+
+      c.fillStyle = '#18181b';
+      c.strokeStyle = '#09090b';
+      c.lineWidth = 1;
+      c.beginPath(); c.arc(handX, handY, 4.3, 0, Math.PI * 2); c.fill(); c.stroke();
+    }
+
     function drawWalkingRider(c, x, groundY, w) {
-      const outfits = {
-        beach: { shirt: '#f8fafc', pants: '#7dd3fc', helmet: '#18181b', goggle: '#38bdf8' },
-        hoodie: { shirt: '#18181b', pants: '#27272a', helmet: '#09090b', goggle: '#f97316' },
-        jersey: { shirt: '#dc2626', pants: '#1e293b', helmet: '#f8fafc', goggle: '#ef4444' },
-        tech: { shirt: '#e2e8f0', pants: '#18181b', helmet: '#18181b', goggle: '#a855f7' }
-      };
-      const o = outfits[state.outfit] || outfits.beach;
+      const r = state.rider;
+      const isSanta = r.type === 'santa';
+      const topCol = isSanta ? '#dc2626' : (r.topColor || '#ffffff');
+      const pantsCol = isSanta ? '#dc2626' : (r.pantsColor || '#98c3f0');
+      const skinCol = r.skinColor || '#c98e63';
+      const isShortPants = !isSanta && (r.pants === 'jorts' || r.pants === 'shorts');
+      const isLongSleeve = isSanta || r.top === 'hoodie' || r.top === 'techfleece' || r.top === 'trackjacket';
 
       c.save();
       c.translate(x, groundY - w.yOffset);
@@ -2781,32 +2978,66 @@
 
       const swing = w.isMoving ? Math.sin(w.walkCycle) * 14 : 0;
 
-      // Shadow
       c.fillStyle = 'rgba(0,0,0,0.28)';
       c.beginPath(); c.ellipse(0, 2, 14, 4.5, 0, 0, Math.PI * 2); c.fill();
 
-      // Legs
-      c.strokeStyle = o.pants;
-      c.lineWidth = 8.5;
-      c.lineCap = 'round';
-      c.beginPath(); c.moveTo(0, -34); c.lineTo(-swing, -4); c.stroke();
-      c.beginPath(); c.moveTo(0, -34); c.lineTo(swing, -4); c.stroke();
+      function drawWalkLeg(footX, isFront) {
+        const kneeX = footX * 0.55 + (isFront ? 2 : -1);
+        const kneeY = -19;
+        c.lineCap = 'round';
+        if (isShortPants) {
+          c.strokeStyle = skinCol;
+          c.lineWidth = 6.5;
+          c.beginPath(); c.moveTo(kneeX, kneeY); c.lineTo(footX, -4); c.stroke();
+          c.strokeStyle = '#f8fafc';
+          c.lineWidth = 6.8;
+          c.beginPath(); c.moveTo(kneeX + (footX - kneeX) * 0.55, -11); c.lineTo(footX, -4); c.stroke();
+        } else {
+          c.strokeStyle = pantsCol;
+          c.lineWidth = 8.5;
+          c.beginPath(); c.moveTo(kneeX, kneeY); c.lineTo(footX, -4); c.stroke();
+        }
+        c.strokeStyle = pantsCol;
+        c.lineWidth = 9.2;
+        c.beginPath(); c.moveTo(0, -34); c.lineTo(kneeX, kneeY); c.stroke();
+        c.fillStyle = '#18181b';
+        c.beginPath(); c.roundRect(footX - 5, -5.5, 13, 5.5, 2); c.fill();
+        c.fillStyle = '#ffffff';
+        c.fillRect(footX - 5, -1.5, 13, 1.8);
+      }
 
-      // Torso
-      c.strokeStyle = o.shirt;
-      c.lineWidth = 13;
-      c.beginPath(); c.moveTo(0, -34); c.lineTo(2, -62); c.stroke();
+      drawWalkLeg(-swing, false);
+      drawWalkLeg(swing, true);
 
-      // Arm
-      c.strokeStyle = o.shirt;
+      c.fillStyle = topCol;
+      c.strokeStyle = '#18181b';
+      c.lineWidth = 1.25;
+      c.beginPath(); c.roundRect(-8, -62, 17, 30, 6); c.fill(); c.stroke();
+
+      c.strokeStyle = isLongSleeve ? topCol : skinCol;
       c.lineWidth = 6.5;
-      c.beginPath(); c.moveTo(2, -58); c.lineTo(2 - swing * 0.7, -38); c.stroke();
+      c.beginPath(); c.moveTo(1, -56); c.lineTo(1 - swing * 0.7, -36); c.stroke();
+      if (!isLongSleeve) {
+        c.strokeStyle = topCol;
+        c.lineWidth = 8;
+        c.beginPath(); c.moveTo(1, -57); c.lineTo(1 - swing * 0.28, -48); c.stroke();
+      }
 
-      // Helmet
-      c.fillStyle = o.helmet;
-      c.beginPath(); c.arc(3, -76, 11, 0, Math.PI * 2); c.fill();
-      c.fillStyle = o.goggle;
-      c.beginPath(); c.roundRect(7, -81, 8, 5, 2); c.fill();
+      const hBase = r.skiMask === 'balaclava' ? r.skiMaskColor : skinCol;
+      c.fillStyle = hBase;
+      c.strokeStyle = '#18181b';
+      c.lineWidth = 1.2;
+      c.beginPath(); c.arc(2, -74, 10, 0, Math.PI * 2); c.fill(); c.stroke();
+      if (r.skiMask === 'balaclava') {
+        c.fillStyle = skinCol;
+        c.beginPath(); c.roundRect(5, -78, 6.5, 3.2, 1.5); c.fill();
+      }
+      c.fillStyle = isSanta ? '#dc2626' : (r.helmetColor || '#0c0c0e');
+      c.beginPath(); c.arc(2, -75, 11.5, Math.PI * 0.85, Math.PI * 2.05); c.fill();
+      if (r.helmet === 'fullface' && !isSanta) {
+        c.fillStyle = r.visorColor || '#ffffff';
+        c.beginPath(); c.roundRect(6, -79, 8, 5, 2); c.fill();
+      }
 
       c.restore();
     }
@@ -2817,11 +3048,11 @@
       if (rect.width <= 0 || rect.height <= 0) return;
 
       gCtx.clearRect(0, 0, rect.width, rect.height);
-      const centerX = rect.width * 0.42;
-      const floorY = rect.height * 0.78;
-      const stageScale = Math.min(2.05, Math.max(1.25, rect.width / 380));
+      const isRiderTab = state.activeGarageTab === 'rider';
+      const centerX = isRiderTab ? rect.width * 0.34 : rect.width * 0.42;
+      const floorY = isRiderTab ? rect.height * 0.84 : rect.height * 0.78;
+      const stageScale = Math.min(isRiderTab ? 2.25 : 2.05, Math.max(1.25, rect.width / (isRiderTab ? 340 : 380)));
 
-      // Subtle Floor Reflection
       gCtx.save();
       gCtx.translate(0, floorY * 2 + 4);
       gCtx.scale(1, -0.35);
@@ -2835,14 +3066,13 @@
         rimColor: state.rimColor,
         seatColor: state.seatColor,
         headlightColor: state.headlightColor,
-        outfit: state.outfit,
+        rider: state.rider,
         bikeModel: state.bikeModel,
-        showRider: false,
+        showRider: isRiderTab,
         scale: stageScale
       });
       gCtx.restore();
 
-      // Main Showroom Bike
       drawEMotoAndRider(gCtx, centerX, floorY, {
         pitchDeg: 0,
         rearWheelRot: 0,
@@ -2852,32 +3082,37 @@
         rimColor: state.rimColor,
         seatColor: state.seatColor,
         headlightColor: state.headlightColor,
-        outfit: state.outfit,
+        rider: state.rider,
         bikeModel: state.bikeModel,
-        showRider: false,
+        showRider: isRiderTab,
         scale: stageScale
       });
     }
 
-    function renderGame() {
+    // ============================================================================
+    // MAIN RENDER PIPELINE
+    // ============================================================================
+    function render() {
       ctx.clearRect(0, 0, width, height);
 
-      const roadY = height * 0.70;
+      const roadY = height * 0.67;
+      const playerLaneY = roadY + 72;
       const pxPerMeter = 42;
 
       ctx.save();
-      const shakeX = (Math.random() - 0.5) * state.cameraShake;
-      const shakeY = (Math.random() - 0.5) * state.cameraShake;
+      const shakeX = state.cameraShake > 0 ? (Math.random() - 0.5) * state.cameraShake : 0;
+      const shakeY = state.cameraShake > 0 ? (Math.random() - 0.5) * state.cameraShake : 0;
 
-      // Apply Camera Zoom Centered on Road
-      ctx.translate(width * 0.5 + shakeX, roadY + shakeY);
+      // Apply Camera Zoom centered cleanly around the road & player
+      const camCenterX = width * 0.5;
+      const camCenterY = playerLaneY - 38;
+      ctx.translate(camCenterX + shakeX, camCenterY + shakeY);
       ctx.scale(state.cameraZoom, state.cameraZoom);
-      ctx.translate(-width * 0.5, -roadY);
+      ctx.translate(-camCenterX, -camCenterY);
 
-      drawEnvironment(roadY, pxPerMeter);
+      drawEnvironment(roadY);
 
       const playerAnchorX = width * 0.5 - 48 + state.cameraOffsetX;
-      const playerLaneY = roadY + 40;
 
       // AI Crew Riders
       if (state.showCrew) {
@@ -2889,7 +3124,7 @@
             bikeColor: ai.bikeColor,
             forkColor: ai.forkColor,
             rimColor: ai.rimColor,
-            outfit: ai.outfit,
+            rider: ai.rider,
             bikeModel: ai.bikeModel,
             scale: 0.92,
             nameTag: ai.name
@@ -2910,7 +3145,7 @@
           rimColor: state.rimColor,
           seatColor: state.seatColor,
           headlightColor: state.headlightColor,
-          outfit: state.outfit,
+          rider: state.rider,
           bikeModel: state.bikeModel,
           showRider: false,
           layFlatBlend: b.layFlatBlend
@@ -2929,7 +3164,7 @@
           rimColor: state.rimColor,
           seatColor: state.seatColor,
           headlightColor: state.headlightColor,
-          outfit: state.outfit,
+          rider: state.rider,
           bikeModel: state.bikeModel,
           activeStunt: b.activeStunt,
           stuntBlend: b.stuntBlend,
@@ -2938,65 +3173,28 @@
         });
       }
 
-      // Sparks & Asphalt Dust Particles
+      // Render Scrape Sparks
       for (const p of particles) {
-        const px = playerAnchorX + (p.x - state.worldX) * pxPerMeter;
-        const py = playerLaneY - p.y * 8;
-        ctx.globalAlpha = Math.max(0, p.life / p.maxLife);
         ctx.fillStyle = p.color;
-        ctx.beginPath(); ctx.arc(px, py, p.size, 0, Math.PI * 2); ctx.fill();
+        ctx.globalAlpha = Math.max(0, p.life / p.maxLife);
+        ctx.fillRect(playerAnchorX - 18 + p.x, playerLaneY - 6 + p.y, p.size, p.size);
       }
       ctx.globalAlpha = 1;
-
       ctx.restore();
-    }
 
-    function updateHUD() {
-      if (state.screen !== 'playing') return;
-      const b = state.bike;
-      hudScore.textContent = Math.floor(state.score).toLocaleString();
-      hudFlowMult.textContent = `x${state.flowMult}`;
-      hudFlowBar.style.width = `${Math.min(100, Math.floor(state.flowProgress * 100))}%`;
-      hudDist.textContent = Math.floor(state.currentWheelieFt).toLocaleString();
-      hudBest.textContent = state.bestDistFt.toLocaleString();
-      hudSpeed.textContent = Math.round(b.speedMs * 2.23694);
-
-      const angleInt = Math.max(0, Math.min(95, Math.round(b.pitchDeg)));
-      hudAngle.textContent = `${angleInt}°`;
-      const needleAngle = -90 + (Math.min(90, b.pitchDeg) / 90) * 180;
-      gaugeNeedle.setAttribute('transform', `rotate(${needleAngle.toFixed(1)} 90 88)`);
-
-      if (state.onFoot) {
-        hudTrickStatus.textContent = 'Walk back to your bike!';
-      } else if (b.isScraping) {
-        hudTrickStatus.textContent = 'TAIL SCRAPE! Sparks flying!';
-      } else if (b.inBalanceZone) {
-        hudTrickStatus.textContent = b.activeStunt !== 'none' ? `12 O'CLOCK + ${b.activeStunt.toUpperCase()}` : 'BALANCE POINT LOCKED!';
-      } else if (b.isWheelie) {
-        hudTrickStatus.textContent = 'Wheelie active — feather [Space] & [S]';
-      } else {
-        hudTrickStatus.textContent = 'Hold [W] for Gas • [Space] to Wheelie';
-      }
-    }
-
-    // ============================================================================
-    // MAIN ANIMATION LOOP
-    // ============================================================================
-    let lastTime = 0;
-    function gameLoop(timestamp) {
-      if (!lastTime) lastTime = timestamp;
-      const dt = Math.min(0.05, (timestamp - lastTime) / 1000);
-      lastTime = timestamp;
-
-      pollGamepad();
-      updatePhysics(dt);
-      if (state.screen === 'playing' && !state.paused) {
-        updateAIRiders(dt);
-        updateParticles(dt);
-      }
-      renderGame();
       renderGarageStage();
-      updateHUD();
+    }
+
+    // ============================================================================
+    // GAME LOOP BOOTSTRAP
+    // ============================================================================
+    let lastTime = performance.now();
+    function gameLoop(now) {
+      const dt = Math.min(0.05, (now - lastTime) / 1000);
+      lastTime = now;
+
+      updateSimulation(dt);
+      render();
 
       requestAnimationFrame(gameLoop);
     }
@@ -3004,7 +3202,9 @@
     window.onload = function () {
       resizeCanvas();
       updatePowerModeUI();
-      updateGamepadStatusUI();
+      syncGarageUI();
+      syncAudioButtons();
+      lastTime = performance.now();
       requestAnimationFrame(gameLoop);
     };
   </script>
