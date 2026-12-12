@@ -2205,10 +2205,16 @@
         showRider = true, layFlatBlend = 0, scale = 1, nameTag = null
       } = opts;
 
-      const isLightBee = bikeModel === 'lightbee';
-      const isTalaria = bikeModel === 'talaria';
-      const wheelR = isLightBee ? 22 : 24;
-      const wheelbase = isLightBee ? 90 : 98;
+      // Model-specific chassis proportions
+      const specs = {
+        varg:     { wheelR: 25,   wheelbase: 102, headOffX: 20, headY: -62, seatY: -49, pegX: 42, pegY: -6  },
+        lightbee: { wheelR: 21,   wheelbase: 86,  headOffX: 16, headY: -53, seatY: -44, pegX: 35, pegY: -5  },
+        ultrabee: { wheelR: 23.5, wheelbase: 96,  headOffX: 18, headY: -58, seatY: -47, pegX: 40, pegY: -6  },
+        talaria:  { wheelR: 22,   wheelbase: 90,  headOffX: 17, headY: -55, seatY: -45, pegX: 37, pegY: -6  }
+      };
+      const sp = specs[bikeModel] || specs.varg;
+      const wheelR = sp.wheelR;
+      const wheelbase = sp.wheelbase;
 
       c.save();
       c.translate(x, groundY);
@@ -2238,104 +2244,412 @@
       const frontY = -frontForkComp * 0.55;
       drawSpokedWheel(c, frontX, frontY, wheelR, frontWheelRot, rimColor, false);
 
-      // 2. Swingarm & Drive Chain
-      const pivotX = 36;
-      const pivotY = -10;
-      c.strokeStyle = '#ca8a04';
-      c.lineWidth = 2;
-      c.beginPath(); c.moveTo(0, -8); c.lineTo(pivotX, pivotY - 5); c.stroke();
-      c.beginPath(); c.moveTo(0, 8); c.lineTo(pivotX, pivotY + 5); c.stroke();
-
-      c.strokeStyle = '#d4d4d8';
-      c.lineWidth = 7;
-      c.lineCap = 'round';
-      c.beginPath(); c.moveTo(0, 0); c.lineTo(pivotX, pivotY); c.stroke();
-
-      // Rear Monoshock
-      c.strokeStyle = '#ef4444';
-      c.lineWidth = 3.5;
-      c.beginPath(); c.moveTo(22, -7); c.lineTo(36, -34); c.stroke();
-
-      // 3. Battery Box & Brushless Motor
-      c.fillStyle = '#18181b';
-      c.beginPath();
-      if (isLightBee) {
-        c.moveTo(36, -4); c.lineTo(66, -12); c.lineTo(74, -46); c.lineTo(44, -42);
-      } else {
-        c.moveTo(34, -2); c.lineTo(72, -6); c.lineTo(76, -44); c.lineTo(38, -42);
-      }
-      c.closePath();
-      c.fill();
-      c.strokeStyle = '#3f3f46';
-      c.lineWidth = 1.5;
-      c.stroke();
-
-      // Orange Phase Cable & Gearbox/Motor Accent
-      c.strokeStyle = '#f97316';
-      c.lineWidth = 2;
-      c.beginPath(); c.moveTo(46, -16); c.quadraticCurveTo(54, -26, 62, -20); c.stroke();
-
-      c.fillStyle = isTalaria ? '#a1a1aa' : '#52525b';
-      c.beginPath(); c.arc(44, -10, isTalaria ? 9.5 : 7.5, 0, Math.PI * 2); c.fill();
-
-      // 4. Inverted Front Forks & Triple Clamp
-      const headX = wheelbase - 20;
-      const headY = -58;
-      c.strokeStyle = '#e4e4e7';
-      c.lineWidth = 5;
-      c.beginPath(); c.moveTo(frontX, frontY); c.lineTo(headX + 6, headY + 18); c.stroke();
-      c.strokeStyle = forkColor;
-      c.lineWidth = 7.5;
-      c.beginPath(); c.moveTo(headX + 10, headY + 26); c.lineTo(headX, headY); c.stroke();
-
-      // 5. Plastics, Rear Tail Fender, Shroud & Front Fender
-      c.fillStyle = bikeColor;
-      // Rear tail fender
-      c.beginPath();
-      c.moveTo(-26, -40);
-      c.lineTo(24, -46);
-      c.lineTo(34, -30);
-      c.lineTo(6, -34);
-      c.closePath();
-      c.fill();
-
-      // Tank shroud
-      c.beginPath();
-      c.moveTo(34, -42);
-      c.lineTo(72, -52);
-      c.lineTo(84, -34);
-      c.lineTo(54, -28);
-      c.closePath();
-      c.fill();
-
-      // High MX Front Fender
-      c.beginPath();
-      c.moveTo(headX + 4, headY + 14);
-      c.quadraticCurveTo(headX + 26, headY + 6, headX + 42, headY + 22);
-      c.lineTo(headX + 34, headY + 24);
-      c.quadraticCurveTo(headX + 20, headY + 14, headX + 2, headY + 19);
-      c.closePath();
-      c.fill();
-
-      // Number Plate & LED Headlight
-      c.fillStyle = '#f8fafc';
-      c.beginPath(); c.roundRect(headX + 1, headY - 4, 8, 16, 2); c.fill();
-      c.fillStyle = headlightColor;
-      c.beginPath(); c.roundRect(headX + 7, headY + 1, 4, 7, 1.5); c.fill();
-
-      // Gripper Seat
-      c.fillStyle = seatColor;
-      c.beginPath();
-      c.moveTo(0, -43);
-      c.quadraticCurveTo(32, -45, 62, -53);
-      c.lineTo(58, -46);
-      c.quadraticCurveTo(28, -39, 4, -39);
-      c.closePath();
-      c.fill();
-
-      // Handlebars & Grips
-      const barX = headX - 4;
+      const headX = wheelbase - sp.headOffX;
+      const headY = sp.headY;
+      const barX = headX - 5;
       const barY = headY - 12;
+      const pegX = sp.pegX;
+      const pegY = sp.pegY;
+
+      // ========================================================================
+      // 2. DISTINCT BIKE MODELS (Frame, Swingarm, Battery, Forks & Bodywork)
+      // ========================================================================
+      if (bikeModel === 'lightbee') {
+        // --- SUR-RON LIGHT BEE X (Open Forged Twin-Spar Frame + Vertical 60V Battery + Dual-Crown MTB Forks) ---
+        const pivotX = 33;
+        const pivotY = -8;
+
+        // Drive chain
+        c.strokeStyle = '#ca8a04';
+        c.lineWidth = 1.8;
+        c.beginPath(); c.moveTo(0, -7); c.lineTo(pivotX, pivotY - 4); c.stroke();
+        c.beginPath(); c.moveTo(0, 7); c.lineTo(pivotX, pivotY + 4); c.stroke();
+
+        // Slim black/gunmetal MTB-style swingarm
+        c.strokeStyle = '#27272a';
+        c.lineWidth = 5.5;
+        c.lineCap = 'round';
+        c.beginPath(); c.moveTo(0, 0); c.lineTo(pivotX, pivotY); c.stroke();
+        c.strokeStyle = '#52525b';
+        c.lineWidth = 2;
+        c.beginPath(); c.moveTo(4, -2); c.lineTo(pivotX - 3, pivotY - 2); c.stroke();
+
+        // Compact coil rear shock
+        c.strokeStyle = '#facc15';
+        c.lineWidth = 3;
+        c.beginPath(); c.moveTo(20, -6); c.lineTo(34, -26); c.stroke();
+
+        // Exposed vertical 60V battery pack with top latch lid
+        c.fillStyle = '#18181b';
+        c.beginPath();
+        c.moveTo(40, -10); c.lineTo(59, -15); c.lineTo(66, -49); c.lineTo(47, -45);
+        c.closePath();
+        c.fill();
+        c.strokeStyle = '#3f3f46';
+        c.lineWidth = 1.4;
+        c.stroke();
+        // Battery top lid accent
+        c.fillStyle = bikeColor;
+        c.beginPath();
+        c.moveTo(45, -45); c.lineTo(68, -50); c.lineTo(67, -54); c.lineTo(44, -49);
+        c.closePath();
+        c.fill();
+
+        // Iconic Sur-Ron Forged Twin-Spar Open Frame (with visible inner triangle)
+        c.strokeStyle = bikeColor === '#18181b' ? '#3f3f46' : bikeColor;
+        c.lineWidth = 5.2;
+        c.lineJoin = 'round';
+        c.beginPath();
+        c.moveTo(pivotX, pivotY);
+        c.lineTo(headX, headY + 4);       // Upper twin spar
+        c.lineTo(56, -8);                 // Front downtube
+        c.lineTo(pivotX, pivotY);         // Bottom cradle
+        c.stroke();
+        // Inner forged strut
+        c.lineWidth = 3.5;
+        c.beginPath(); c.moveTo(39, -24); c.lineTo(57, -14); c.stroke();
+
+        // Exposed primary belt cover + compact mid-drive motor
+        c.fillStyle = '#27272a';
+        c.beginPath(); c.arc(42, -9, 6.5, 0, Math.PI * 2); c.fill();
+        c.strokeStyle = '#a1a1aa';
+        c.lineWidth = 1.5;
+        c.stroke();
+
+        // Skinny angled rear subframe tube + short stubby rear mudguard
+        c.strokeStyle = '#27272a';
+        c.lineWidth = 3.5;
+        c.beginPath(); c.moveTo(34, -28); c.lineTo(10, -40); c.lineTo(36, -38); c.stroke();
+        c.fillStyle = '#18181b';
+        c.beginPath();
+        c.moveTo(-12, -31); c.quadraticCurveTo(0, -37, 14, -39); c.lineTo(12, -35); c.lineTo(-10, -28);
+        c.closePath();
+        c.fill();
+
+        // Short, narrow e-moto saddle seat
+        c.fillStyle = seatColor;
+        c.beginPath();
+        c.moveTo(8, -41); c.quadraticCurveTo(26, -42, 43, -46); c.lineTo(41, -39); c.lineTo(10, -37);
+        c.closePath();
+        c.fill();
+
+        // Dual-Crown Downhill MTB Forks (skinny twin clamps + lower sliders)
+        c.strokeStyle = '#18181b';
+        c.lineWidth = 4.2;
+        c.beginPath(); c.moveTo(frontX, frontY); c.lineTo(headX + 6, headY + 20); c.stroke();
+        c.strokeStyle = forkColor;
+        c.lineWidth = 4.5;
+        c.beginPath(); c.moveTo(headX + 7, headY + 24); c.lineTo(headX - 1, headY - 4); c.stroke();
+        // Dual crown bridges
+        c.fillStyle = '#d4d4d8';
+        c.fillRect(headX - 3, headY - 2, 9, 3.2);
+        c.fillRect(headX + 1, headY + 12, 9, 3.2);
+
+        // Short stubby MTB front mudguard + compact Baja square LED headlight
+        c.fillStyle = bikeColor;
+        c.beginPath();
+        c.moveTo(headX + 4, headY + 16); c.quadraticCurveTo(headX + 18, headY + 12, headX + 28, headY + 20);
+        c.lineTo(headX + 23, headY + 23); c.lineTo(headX + 4, headY + 20);
+        c.closePath();
+        c.fill();
+        // Baja square light pod
+        c.fillStyle = '#18181b';
+        c.beginPath(); c.roundRect(headX + 5, headY + 2, 8, 8, 2); c.fill();
+        c.fillStyle = headlightColor;
+        c.fillRect(headX + 10, headY + 3.5, 3.5, 5);
+
+      } else if (bikeModel === 'ultrabee') {
+        // --- SUR-RON ULTRA BEE (Brushed Aluminum Perimeter Frame + Dual-Sport Cowl + Stepped Enduro Seat) ---
+        const pivotX = 37;
+        const pivotY = -10;
+
+        // Drive chain
+        c.strokeStyle = '#ca8a04';
+        c.lineWidth = 2;
+        c.beginPath(); c.moveTo(0, -8); c.lineTo(pivotX, pivotY - 5); c.stroke();
+        c.beginPath(); c.moveTo(0, 8); c.lineTo(pivotX, pivotY + 5); c.stroke();
+
+        // Beefy forged silver swingarm with cutout slot
+        c.strokeStyle = '#d4d4d8';
+        c.lineWidth = 7.5;
+        c.lineCap = 'round';
+        c.beginPath(); c.moveTo(0, 0); c.lineTo(pivotX, pivotY); c.stroke();
+        c.strokeStyle = '#52525b';
+        c.lineWidth = 2;
+        c.beginPath(); c.moveTo(11, -3); c.lineTo(26, -7); c.stroke();
+
+        // Piggyback Rear Shock
+        c.strokeStyle = '#22c55e';
+        c.lineWidth = 3.8;
+        c.beginPath(); c.moveTo(22, -7); c.lineTo(36, -34); c.stroke();
+
+        // Enclosed 74V Battery Cradle
+        c.fillStyle = '#18181b';
+        c.beginPath();
+        c.moveTo(36, -4); c.lineTo(70, -8); c.lineTo(74, -44); c.lineTo(40, -40);
+        c.closePath();
+        c.fill();
+
+        // Signature Brushed-Aluminum Perimeter Spar Frame
+        c.strokeStyle = '#e4e4e7';
+        c.lineWidth = 6;
+        c.lineJoin = 'round';
+        c.beginPath();
+        c.moveTo(pivotX, pivotY);
+        c.lineTo(48, -32);
+        c.lineTo(headX - 2, headY + 8);
+        c.stroke();
+
+        // Motor housing
+        c.fillStyle = '#3f3f46';
+        c.beginPath(); c.arc(43, -10, 8, 0, Math.PI * 2); c.fill();
+
+        // Inverted Enduro Front Forks
+        c.strokeStyle = '#e4e4e7';
+        c.lineWidth = 5;
+        c.beginPath(); c.moveTo(frontX, frontY); c.lineTo(headX + 6, headY + 18); c.stroke();
+        c.strokeStyle = forkColor;
+        c.lineWidth = 7.2;
+        c.beginPath(); c.moveTo(headX + 9, headY + 26); c.lineTo(headX, headY); c.stroke();
+
+        // Chunky Enduro Tail + Tail Light Bracket + Side Number Plates
+        c.fillStyle = bikeColor;
+        c.beginPath();
+        c.moveTo(-24, -39); c.lineTo(24, -45); c.lineTo(36, -29); c.lineTo(6, -33);
+        c.closePath();
+        c.fill();
+        // Rear LED taillight + plate holder stub
+        c.fillStyle = '#ef4444';
+        c.fillRect(-24, -39, 5, 3);
+        c.strokeStyle = '#27272a';
+        c.lineWidth = 2.5;
+        c.beginPath(); c.moveTo(-16, -36); c.lineTo(-22, -26); c.stroke();
+
+        // White side number plate inset
+        c.fillStyle = '#f8fafc';
+        c.beginPath();
+        c.moveTo(4, -39); c.lineTo(27, -41); c.lineTo(31, -32); c.lineTo(10, -34);
+        c.closePath();
+        c.fill();
+
+        // Angular Ultra Bee Tank Shrouds
+        c.fillStyle = bikeColor;
+        c.beginPath();
+        c.moveTo(38, -40); c.lineTo(72, -50); c.lineTo(80, -32); c.lineTo(54, -27);
+        c.closePath();
+        c.fill();
+
+        // High Enduro Front Fender
+        c.beginPath();
+        c.moveTo(headX + 4, headY + 14);
+        c.quadraticCurveTo(headX + 24, headY + 8, headX + 38, headY + 21);
+        c.lineTo(headX + 31, headY + 23);
+        c.lineTo(headX + 3, headY + 18);
+        c.closePath();
+        c.fill();
+
+        // Dual-Sport Angular Headlight Cowl + Visor Lip
+        c.fillStyle = bikeColor;
+        c.beginPath();
+        c.moveTo(headX - 1, headY - 8); c.lineTo(headX + 10, headY - 3); c.lineTo(headX + 11, headY + 13); c.lineTo(headX, headY + 13);
+        c.closePath();
+        c.fill();
+        c.fillStyle = headlightColor;
+        c.beginPath(); c.roundRect(headX + 7, headY + 1, 5, 9, 1.5); c.fill();
+
+        // Stepped Enduro Seat
+        c.fillStyle = seatColor;
+        c.beginPath();
+        c.moveTo(-2, -42); c.lineTo(26, -43); c.lineTo(56, -50); c.lineTo(54, -44); c.lineTo(2, -38);
+        c.closePath();
+        c.fill();
+
+      } else if (bikeModel === 'talaria') {
+        // --- TALARIA STING R MX4 (Wide Hydroformed Backbone + CNC Aluminum Gearbox + Angular Mask) ---
+        const pivotX = 35;
+        const pivotY = -9;
+
+        // Drive chain
+        c.strokeStyle = '#ca8a04';
+        c.lineWidth = 2;
+        c.beginPath(); c.moveTo(0, -7.5); c.lineTo(pivotX, pivotY - 4.5); c.stroke();
+        c.beginPath(); c.moveTo(0, 7.5); c.lineTo(pivotX, pivotY + 4.5); c.stroke();
+
+        // Matte-black box-section swingarm
+        c.strokeStyle = '#3f3f46';
+        c.lineWidth = 6.5;
+        c.lineCap = 'round';
+        c.beginPath(); c.moveTo(0, 0); c.lineTo(pivotX, pivotY); c.stroke();
+
+        // Rear Shock
+        c.strokeStyle = '#38bdf8';
+        c.lineWidth = 3.2;
+        c.beginPath(); c.moveTo(20, -7); c.lineTo(35, -31); c.stroke();
+
+        // Wide Hydroformed Talaria Backbone Frame (Chunky single-spar sweep)
+        c.fillStyle = '#18181b';
+        c.beginPath();
+        c.moveTo(pivotX - 2, pivotY + 3);
+        c.lineTo(58, -4);
+        c.lineTo(headX + 2, headY + 14);
+        c.lineTo(headX - 4, headY + 4);
+        c.lineTo(36, -34);
+        c.closePath();
+        c.fill();
+        c.strokeStyle = '#52525b';
+        c.lineWidth = 1.6;
+        c.stroke();
+
+        // Signature Silver CNC-Machined Gearbox Housing (in front of swingarm pivot)
+        c.fillStyle = '#d4d4d8';
+        c.beginPath(); c.roundRect(35, -17, 17, 14, 5); c.fill();
+        c.fillStyle = '#71717a';
+        c.beginPath(); c.arc(43, -10, 4.5, 0, Math.PI * 2); c.fill();
+
+        // Vented Colored Battery Top Cover & Side Accent Strip
+        c.fillStyle = bikeColor;
+        c.beginPath();
+        c.moveTo(41, -39); c.lineTo(66, -49); c.lineTo(71, -41); c.lineTo(44, -33);
+        c.closePath();
+        c.fill();
+        // Diagonal Cooling Vents
+        c.strokeStyle = '#09090b';
+        c.lineWidth = 1.6;
+        for (let i = 0; i < 3; i++) {
+          c.beginPath();
+          c.moveTo(48 + i * 6, -38 - i * 1.5);
+          c.lineTo(52 + i * 6, -42 - i * 1.5);
+          c.stroke();
+        }
+
+        // Inverted Forks
+        c.strokeStyle = '#e4e4e7';
+        c.lineWidth = 4.6;
+        c.beginPath(); c.moveTo(frontX, frontY); c.lineTo(headX + 6, headY + 18); c.stroke();
+        c.strokeStyle = forkColor;
+        c.lineWidth = 6.8;
+        c.beginPath(); c.moveTo(headX + 8, headY + 25); c.lineTo(headX, headY - 1); c.stroke();
+
+        // Short Aggressive Subframe & Stubby Tail Fender
+        c.fillStyle = bikeColor;
+        c.beginPath();
+        c.moveTo(-16, -36); c.lineTo(18, -42); c.lineTo(28, -32); c.lineTo(4, -33);
+        c.closePath();
+        c.fill();
+
+        // Flat-Top Stunt Seat
+        c.fillStyle = seatColor;
+        c.beginPath();
+        c.moveTo(3, -43); c.lineTo(46, -46); c.lineTo(44, -39); c.lineTo(5, -38);
+        c.closePath();
+        c.fill();
+
+        // Short Spiky Front Fender + Angular Talaria Headlight Mask
+        c.fillStyle = bikeColor;
+        c.beginPath();
+        c.moveTo(headX + 4, headY + 15); c.lineTo(headX + 31, headY + 17); c.lineTo(headX + 25, headY + 22); c.lineTo(headX + 3, headY + 19);
+        c.closePath();
+        c.fill();
+        c.fillStyle = '#18181b';
+        c.beginPath();
+        c.moveTo(headX + 1, headY - 3); c.lineTo(headX + 12, headY + 2); c.lineTo(headX + 9, headY + 13); c.lineTo(headX + 1, headY + 11);
+        c.closePath();
+        c.fill();
+        c.fillStyle = headlightColor;
+        c.beginPath(); c.moveTo(headX + 8, headY + 2); c.lineTo(headX + 12, headY + 4); c.lineTo(headX + 10, headY + 10); c.lineTo(headX + 7, headY + 9); c.closePath(); c.fill();
+
+      } else {
+        // --- STARK VARG EX (Full-Size Aggressive MX Dirtbike + Ribbed Carbon Battery + Sweeping Shrouds) ---
+        const pivotX = 38;
+        const pivotY = -10;
+
+        // Drive chain
+        c.strokeStyle = '#ca8a04';
+        c.lineWidth = 2;
+        c.beginPath(); c.moveTo(0, -8.5); c.lineTo(pivotX, pivotY - 5); c.stroke();
+        c.beginPath(); c.moveTo(0, 8.5); c.lineTo(pivotX, pivotY + 5); c.stroke();
+
+        // Sculpted Silver MX Swingarm
+        c.strokeStyle = '#d4d4d8';
+        c.lineWidth = 7.5;
+        c.lineCap = 'round';
+        c.beginPath(); c.moveTo(0, 0); c.lineTo(pivotX, pivotY); c.stroke();
+
+        // Red/Gold MX Monoshock
+        c.strokeStyle = '#ef4444';
+        c.lineWidth = 3.8;
+        c.beginPath(); c.moveTo(23, -7); c.lineTo(37, -36); c.stroke();
+
+        // Sculpted Matte-Black Varg 80HP Battery Core with Vertical Cooling Ribs
+        c.fillStyle = '#18181b';
+        c.beginPath();
+        c.moveTo(35, -2); c.lineTo(75, -6); c.lineTo(79, -46); c.lineTo(39, -44);
+        c.closePath();
+        c.fill();
+        c.strokeStyle = '#3f3f46';
+        c.lineWidth = 1.5;
+        c.stroke();
+        // Vertical Varg Cooling Fins
+        c.strokeStyle = '#27272a';
+        c.lineWidth = 1.6;
+        for (let fx = 46; fx <= 70; fx += 6) {
+          c.beginPath(); c.moveTo(fx, -10); c.lineTo(fx + 2, -38); c.stroke();
+        }
+        // Orange High-Voltage Phase Cable + Carbon Motor Pod
+        c.strokeStyle = '#f97316';
+        c.lineWidth = 2.2;
+        c.beginPath(); c.moveTo(46, -15); c.quadraticCurveTo(55, -26, 64, -19); c.stroke();
+        c.fillStyle = '#3f3f46';
+        c.beginPath(); c.arc(44, -10, 8, 0, Math.PI * 2); c.fill();
+
+        // Tall Inverted MX Front Forks & Triple Clamp
+        c.strokeStyle = '#e4e4e7';
+        c.lineWidth = 5.2;
+        c.beginPath(); c.moveTo(frontX, frontY); c.lineTo(headX + 6, headY + 19); c.stroke();
+        c.strokeStyle = forkColor;
+        c.lineWidth = 7.8;
+        c.beginPath(); c.moveTo(headX + 10, headY + 28); c.lineTo(headX, headY); c.stroke();
+
+        // Razor-Sharp Long MX Rear Tail Fender
+        c.fillStyle = bikeColor;
+        c.beginPath();
+        c.moveTo(-30, -43); c.lineTo(26, -49); c.lineTo(36, -32); c.lineTo(6, -36);
+        c.closePath();
+        c.fill();
+
+        // Sweeping Angular Stark Varg Shrouds
+        c.beginPath();
+        c.moveTo(34, -44); c.lineTo(75, -56); c.lineTo(88, -36); c.lineTo(56, -28);
+        c.closePath();
+        c.fill();
+
+        // High Swept MX Front Fender
+        c.beginPath();
+        c.moveTo(headX + 4, headY + 15);
+        c.quadraticCurveTo(headX + 28, headY + 5, headX + 46, headY + 23);
+        c.lineTo(headX + 37, headY + 25);
+        c.quadraticCurveTo(headX + 21, headY + 14, headX + 2, headY + 20);
+        c.closePath();
+        c.fill();
+
+        // Sleek MX Front Number Plate + Slim LED Bar
+        c.fillStyle = '#f8fafc';
+        c.beginPath(); c.roundRect(headX + 1, headY - 4, 8, 17, 2); c.fill();
+        c.fillStyle = headlightColor;
+        c.beginPath(); c.roundRect(headX + 7, headY + 1, 4, 8, 1.5); c.fill();
+
+        // Long Flat MX Gripper Seat
+        c.fillStyle = seatColor;
+        c.beginPath();
+        c.moveTo(-2, -46);
+        c.quadraticCurveTo(33, -48, 65, -56);
+        c.lineTo(61, -49);
+        c.quadraticCurveTo(29, -41, 2, -41);
+        c.closePath();
+        c.fill();
+      }
+
+      // Handlebars & Grips (Common)
       c.strokeStyle = '#27272a';
       c.lineWidth = 4;
       c.beginPath(); c.moveTo(headX, headY); c.lineTo(barX, barY); c.stroke();
@@ -2343,8 +2657,6 @@
       c.beginPath(); c.arc(barX, barY, 3.8, 0, Math.PI * 2); c.fill();
 
       // Footpeg
-      const pegX = 40;
-      const pegY = -6;
       c.fillStyle = '#d4d4d8';
       c.fillRect(pegX - 4, pegY - 2, 8, 4);
 
@@ -2360,9 +2672,9 @@
 
         const standLift = activeStunt === 'seatstand' ? 24 * stuntBlend : 0;
         const hipX = 22 + leanInput * 5;
-        const hipY = -48 - standLift;
-        const kneeX = 48;
-        const kneeY = -28 - standLift * 0.45;
+        const hipY = sp.seatY - standLift;
+        const kneeX = pegX + 8;
+        const kneeY = -27 - standLift * 0.45;
         const shoulderX = hipX + 10 + leanInput * 8;
         const shoulderY = hipY - 30;
 
