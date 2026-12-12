@@ -6,6 +6,7 @@
   <title>ClutchUP</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2318181b'/%3E%3Ccircle cx='16' cy='46' r='9' fill='none' stroke='%23f97316' stroke-width='4'/%3E%3Ccircle cx='16' cy='46' r='2.5' fill='%23ffffff'/%3E%3Ccircle cx='49' cy='25' r='9' fill='none' stroke='%23f97316' stroke-width='4'/%3E%3Ccircle cx='49' cy='25' r='2.5' fill='%23ffffff'/%3E%3Cpath d='M16 46 L28 36 L38 22 L49 25 M28 36 L22 25 L34 21 L41 14' fill='none' stroke='%23ffffff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M12 33 L25 32 L36 19 L44 17' fill='none' stroke='%23ef4444' stroke-width='4.5' stroke-linecap='round'/%3E%3C/svg%3E" />
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
   <style>
     * {
@@ -936,6 +937,140 @@
     let fbUser = null;
     let fbReady = false;
 
+    // Cross-Device Realtime Relay (works on Vercel & external hosts with zero setup)
+    const RELAY_BROKERS = [
+      'wss://broker.emqx.io:8084/mqtt',
+      'wss://broker.hivemq.com:8884/mqtt'
+    ];
+    const RELAY_PREFIX = 'clutchup_live_v2';
+    let mqttClient = null;
+    let mqttConnected = false;
+    let mqttBrokerIdx = 0;
+    let mqttSubscribedRoom = null;
+
+    function getPersistentLocalUid() {
+      try {
+        let id = localStorage.getItem('clutchup_uid_v1');
+        if (!id) {
+          id = 'u_' + ((typeof crypto !== 'undefined' && crypto.randomUUID)
+            ? crypto.randomUUID().slice(0, 14)
+            : (Math.random().toString(36).slice(2) + Date.now().toString(36)));
+          localStorage.setItem('clutchup_uid_v1', id);
+        }
+        return id;
+      } catch (e) {
+        return 'u_' + sessionId.slice(0, 14);
+      }
+    }
+    const localUid = getPersistentLocalUid();
+
+    function getOnlineUid() {
+      return fbUser ? fbUser.uid : localUid;
+    }
+
+    function updateOnlineStatusPill() {
+      const totalOnline = onlinePlayers.size + 1;
+      const riderWord = totalOnline === 1 ? 'RIDER' : 'RIDERS';
+      if (fbReady || mqttConnected) {
+        hudOnlineCount.textContent = `ONLINE: ${totalOnline} ${riderWord} • LIVE`;
+      } else {
+        hudOnlineCount.textContent = `ONLINE: CONNECTING...`;
+      }
+    }
+
+    function initRealtimeRelay() {
+      if (fbReady || mqttClient || typeof window.mqtt === 'undefined') return;
+      const brokerUrl = RELAY_BROKERS[mqttBrokerIdx % RELAY_BROKERS.length];
+      let connectFallbackTimer = null;
+
+      try {
+        mqttClient = window.mqtt.connect(brokerUrl, {
+          clientId: 'cu_' + sessionId.slice(0, 12) + '_' + Math.floor(Math.random() * 999),
+          clean: true,
+          connectTimeout: 5000,
+          reconnectPeriod: 2500,
+          keepalive: 20
+        });
+
+        connectFallbackTimer = setTimeout(() => {
+          if (!mqttConnected && mqttClient) {
+            try { mqttClient.end(true); } catch (e) {}
+            mqttClient = null;
+            mqttBrokerIdx++;
+            if (mqttBrokerIdx < RELAY_BROKERS.length * 2) {
+              initRealtimeRelay();
+            }
+          }
+        }, 5500);
+
+        mqttClient.on('connect', () => {
+          if (connectFallbackTimer) clearTimeout(connectFallbackTimer);
+          mqttConnected = true;
+          mqttClient.subscribe(`${RELAY_PREFIX}/lb/+`, { qos: 0 });
+          if (onlineRoomMapId) {
+            mqttSubscribedRoom = `${RELAY_PREFIX}/room/${onlineRoomMapId}/+`;
+            mqttClient.subscribe(mqttSubscribedRoom, { qos: 0 });
+            lastOnlineBroadcast = 0;
+            broadcastOnlineState();
+          }
+          if (state.username && (state.highScore > 0 || state.bestDistFt > 0)) {
+            submitLeaderboardEntry(true);
+          }
+          updateOnlineStatusPill();
+          if (!leaderboardOverlay.classList.contains('hidden')) renderLeaderboardModal();
+        });
+
+        mqttClient.on('message', (topic, message) => {
+          try {
+            const raw = message.toString();
+            if (!raw) return;
+            const d = JSON.parse(raw);
+
+            // Global Leaderboard Update
+            if (topic.startsWith(`${RELAY_PREFIX}/lb/`)) {
+              if (!d || !d.username) return;
+              const entryUid = d.uid || topic.split('/').pop();
+              const idx = leaderboardEntries.findIndex((e) => e.uid === entryUid);
+              const normalized = { ...d, uid: entryUid };
+              if (idx >= 0) {
+                if ((normalized.highScore || 0) >= (leaderboardEntries[idx].highScore || 0)) {
+                  leaderboardEntries[idx] = normalized;
+                }
+              } else {
+                leaderboardEntries.push(normalized);
+              }
+              if (!leaderboardOverlay.classList.contains('hidden')) renderLeaderboardModal();
+              return;
+            }
+
+            // Live Online Rideout Room Update
+            if (onlineRoomMapId && topic.startsWith(`${RELAY_PREFIX}/room/${onlineRoomMapId}/`)) {
+              const sid = topic.split('/').pop();
+              if (!sid || sid === sessionId) return;
+              if (d.left) {
+                onlinePlayers.delete(sid);
+                updateOnlineStatusPill();
+              } else {
+                const op = upsertOnlinePlayer(sid, d);
+                snapToOnlinePackIfNeeded(op);
+              }
+            }
+          } catch (e) { /* ignore malformed packet */ }
+        });
+
+        mqttClient.on('close', () => {
+          mqttConnected = false;
+          updateOnlineStatusPill();
+        });
+
+        mqttClient.on('error', () => {
+          mqttConnected = false;
+        });
+      } catch (e) {
+        console.warn('Realtime relay unavailable:', e);
+      }
+    }
+
     let unsubLeaderboard = null;
     let unsubOnlineRoom = null;
     let onlineRoomMapId = null;
@@ -1564,7 +1699,7 @@
       if (!force && now - lastLeaderboardSubmit < 1500) return;
       lastLeaderboardSubmit = now;
 
-      const myUid = fbUser ? fbUser.uid : 'local_player';
+      const myUid = getOnlineUid();
       const entry = {
         uid: myUid,
         username: state.username,
@@ -1579,24 +1714,29 @@
       if (idx >= 0) leaderboardEntries[idx] = entry;
       else if (entry.highScore > 0 || entry.bestDistFt > 0) leaderboardEntries.push(entry);
 
-      if (!fbReady || !fbUser || !fbDb) return;
-      try {
-        const ref = doc(fbDb, 'artifacts', appId, 'public', 'data', 'leaderboard', fbUser.uid);
-        await setDoc(ref, entry, { merge: true });
-      } catch (e) {
-        console.warn('Leaderboard submit failed:', e);
+      if (fbReady && fbUser && fbDb) {
+        try {
+          const ref = doc(fbDb, 'artifacts', appId, 'public', 'data', 'leaderboard', fbUser.uid);
+          await setDoc(ref, entry, { merge: true });
+        } catch (e) {
+          console.warn('Leaderboard submit failed:', e);
+        }
+      } else if (mqttConnected && mqttClient && (entry.highScore > 0 || entry.bestDistFt > 0)) {
+        try {
+          mqttClient.publish(`${RELAY_PREFIX}/lb/${myUid}`, JSON.stringify(entry), { qos: 0, retain: true });
+        } catch (e) {}
       }
     }
 
     function renderLeaderboardModal() {
       const statusEl = document.getElementById('lbStatusBadge');
       if (statusEl) {
-        statusEl.textContent = fbReady
-          ? 'Global Rankings • Live Cloud'
-          : 'Local Rankings • Cloud Sync Inactive on This Host';
+        statusEl.textContent = (fbReady || mqttConnected)
+          ? 'Global Rankings • Live Online'
+          : 'Connecting to Global Rankings...';
       }
 
-      const myUid = fbUser ? fbUser.uid : 'local_player';
+      const myUid = getOnlineUid();
       const merged = [...leaderboardEntries];
       if (state.username && (state.highScore > 0 || state.bestDistFt > 0)) {
         const existingIdx = merged.findIndex((e) => e.uid === myUid);
@@ -1674,6 +1814,15 @@
       if (unsubOnlineRoom) {
         unsubOnlineRoom();
         unsubOnlineRoom = null;
+      }
+      if (mqttClient && mqttConnected && onlineRoomMapId) {
+        try {
+          mqttClient.publish(`${RELAY_PREFIX}/room/${onlineRoomMapId}/${sessionId}`, JSON.stringify({ left: true }), { qos: 0 });
+          if (mqttSubscribedRoom) {
+            mqttClient.unsubscribe(mqttSubscribedRoom);
+            mqttSubscribedRoom = null;
+          }
+        } catch (e) {}
       }
       if (localBc) {
         try { localBc.postMessage({ type: 'leave', sid: sessionId }); localBc.close(); } catch (e) {}
@@ -1777,10 +1926,7 @@
         ensureRampsAhead(state.worldX);
         showBanner(`SPAWNED WITH @${firstActivePlayer.username.toUpperCase()}`, 'Right next to each other!', 'text-emerald-300');
       }
-      const totalOnline = onlinePlayers.size + 1;
-      hudOnlineCount.textContent = fbReady
-        ? `ONLINE: ${totalOnline} ${totalOnline === 1 ? 'RIDER' : 'RIDERS'}`
-        : `ONLINE (LOCAL): ${totalOnline} ${totalOnline === 1 ? 'RIDER' : 'RIDERS'}`;
+      updateOnlineStatusPill();
     }
 
     let broadcastSeq = 0;
@@ -1789,9 +1935,9 @@
       onlineRoomMapId = mapId;
       hasAutoSpawnedWithPack = false;
       hudOnlinePill.classList.remove('hidden');
-      hudOnlineCount.textContent = fbReady ? 'ONLINE: 1 RIDER' : 'ONLINE (LOCAL): 1 RIDER';
+      updateOnlineStatusPill();
 
-      // Same-browser tab sync fallback via BroadcastChannel (works even without cloud config)
+      // Same-browser tab sync fallback via BroadcastChannel
       if (typeof BroadcastChannel !== 'undefined') {
         try {
           localBc = new BroadcastChannel(`clutchup_online_${mapId}`);
@@ -1810,6 +1956,11 @@
       }
 
       if (!fbReady || !fbUser || !fbDb) {
+        if (!mqttClient) initRealtimeRelay();
+        if (mqttClient && mqttConnected) {
+          mqttSubscribedRoom = `${RELAY_PREFIX}/room/${mapId}/+`;
+          mqttClient.subscribe(mqttSubscribedRoom, { qos: 0 });
+        }
         lastOnlineBroadcast = 0;
         broadcastOnlineState();
         return;
@@ -1848,13 +1999,13 @@
     function broadcastOnlineState() {
       if (state.rideMode !== 'online' || state.screen !== 'play' || !onlineRoomMapId) return;
       const now = Date.now();
-      if (now - lastOnlineBroadcast < 125) return;
+      if (now - lastOnlineBroadcast < 100) return;
       lastOnlineBroadcast = now;
       broadcastSeq++;
 
       const b = state.bike;
       const payload = {
-        uid: fbUser ? fbUser.uid : sessionId,
+        uid: getOnlineUid(),
         sid: sessionId,
         seq: broadcastSeq,
         username: state.username || 'Rider',
@@ -1879,9 +2030,14 @@
         try { localBc.postMessage({ type: 'state', sid: sessionId, payload }); } catch (e) {}
       }
 
-      if (!fbReady || !fbUser || !fbDb) return;
-      const myRef = doc(fbDb, 'artifacts', appId, 'public', 'data', `online_${onlineRoomMapId}`, sessionId);
-      setDoc(myRef, payload, { merge: true }).catch(() => {});
+      if (fbReady && fbUser && fbDb) {
+        const myRef = doc(fbDb, 'artifacts', appId, 'public', 'data', `online_${onlineRoomMapId}`, sessionId);
+        setDoc(myRef, payload, { merge: true }).catch(() => {});
+      } else if (mqttConnected && mqttClient) {
+        try {
+          mqttClient.publish(`${RELAY_PREFIX}/room/${onlineRoomMapId}/${sessionId}`, JSON.stringify(payload), { qos: 0 });
+        } catch (e) {}
+      }
     }
 
     async function initFirebase() {
@@ -1893,6 +2049,7 @@
 
       try {
         if (typeof __firebase_config === 'undefined') {
+          initRealtimeRelay();
           if (!state.username) usernameOverlay.classList.remove('hidden');
           return;
         }
@@ -1941,6 +2098,7 @@
         });
       } catch (e) {
         console.warn('Firebase initialization skipped/error:', e);
+        initRealtimeRelay();
         if (!state.username) usernameOverlay.classList.remove('hidden');
       }
     }
@@ -3229,13 +3387,16 @@
       if (state.rideMode === 'online') {
         const nowMs = Date.now();
         for (const [sid, op] of onlinePlayers.entries()) {
-          if (nowMs - (op.localSeenAt || nowMs) > 15000) {
+          if (nowMs - (op.localSeenAt || nowMs) > 10000) {
             onlinePlayers.delete(sid);
+            updateOnlineStatusPill();
             continue;
           }
-          op.worldX += (op.targetWorldX - op.worldX) * Math.min(1, dt * 8);
-          op.yOffset += (op.targetYOffset - op.yOffset) * Math.min(1, dt * 10);
-          op.pitchDeg += (op.targetPitchDeg - op.pitchDeg) * Math.min(1, dt * 10);
+          // Smooth dead-reckoning between 100ms packets so riders glide at 60fps
+          op.targetWorldX += (op.speedMs || 0) * dt;
+          op.worldX += (op.targetWorldX - op.worldX) * Math.min(1, dt * 10);
+          op.yOffset += (op.targetYOffset - op.yOffset) * Math.min(1, dt * 12);
+          op.pitchDeg += (op.targetPitchDeg - op.pitchDeg) * Math.min(1, dt * 12);
           op.wheelRot += (Math.max(0, op.speedMs) / 0.31) * dt;
           op.stuntTimer += dt;
           const tBlend = op.activeStunt && op.activeStunt !== 'none' ? 1 : 0;
