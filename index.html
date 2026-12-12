@@ -88,129 +88,136 @@
             <div>Stunt Lot</div>
             <div class="text-[9px] text-white/55 font-semibold">Industrial Yard</div>
           </button>
+          <button data-map="sandiego" class="map-opt col-span-2 sm:col-span-4 px-3 py-2 rounded-xl border border-amber-400/50 bg-gradient-to-r from-sky-500/25 via-amber-500/20 to-orange-500/25 hover:from-sky-500/35 hover:to-orange-500/35 text-white font-extrabold text-[11px] text-left transition active:scale-95 backdrop-blur-md flex items-center justify-between">
+            <div>
+              <div class="flex items-center gap-1.5">
+                <span>Sunny San Diego</span>
+                <span class="px-1.5 py-0.5 rounded-md bg-gradient-to-r from-amber-400 to-yellow-300 text-gray-950 text-[9px] font-black tracking-wider uppercase shadow">SPECIAL</span>
+              </div>
+              <div class="text-[9px] text-amber-100/80 font-semibold">Coronado Bridge • Bayfront Skyline • Mission Beach</div>
+            </div>
+            <span class="text-sm">☀️</span>
+          </button>
         </div>
       </div>
 
-      <div class="mt-5 w-full max-w-xs flex flex-col gap-3">
-        <button id="btnMenuPlay" class="group w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-orange-500 to-amber-400 hover:from-orange-400 hover:to-amber-300 text-gray-950 font-black text-base uppercase tracking-wider shadow-[0_10px_30px_rgba(249,115,22,0.45)] flex items-center justify-between transition active:scale-95">
+      <!-- 3 MAIN MENU BUTTONS -->
+      <div class="mt-5 w-full max-w-xs flex flex-col gap-2.5">
+        <button id="btnMenuPlay" class="group w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-orange-500 via-amber-500 to-yellow-400 hover:brightness-110 text-gray-950 font-black text-base uppercase tracking-wider shadow-[0_8px_28px_rgba(249,115,22,0.45)] flex items-center justify-between transition active:scale-95">
           <span>Play Ride-Out</span>
-          <span class="text-xs font-extrabold bg-black/15 px-2.5 py-1 rounded-lg group-hover:translate-x-0.5 transition">GO →</span>
+          <span class="text-lg group-hover:translate-x-1 transition-transform">→</span>
         </button>
 
-        <button id="btnMenuGarage" class="w-full py-3 px-5 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/20 backdrop-blur-md text-white font-extrabold text-sm uppercase tracking-wider flex items-center justify-between transition active:scale-95">
-          <span>Garage</span>
-          <span class="text-xs font-bold text-amber-300">Bikes &amp; Rider →</span>
+        <button id="btnMenuGarage" class="w-full py-3 px-6 rounded-2xl bg-white/12 hover:bg-white/20 border border-white/20 backdrop-blur-md text-white font-extrabold text-sm uppercase tracking-wider flex items-center justify-between transition active:scale-95">
+          <span>Garage &amp; Rider</span>
+          <span class="text-xs text-amber-300 font-bold">Customize</span>
         </button>
 
-        <button id="btnMenuSettings" class="w-full py-3 px-5 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/20 backdrop-blur-md text-white font-extrabold text-sm uppercase tracking-wider flex items-center justify-between transition active:scale-95">
+        <button id="btnMenuSettings" class="w-full py-3 px-6 rounded-2xl bg-black/50 hover:bg-black/70 border border-white/15 backdrop-blur-md text-white/90 font-extrabold text-sm uppercase tracking-wider flex items-center justify-between transition active:scale-95">
           <span>Settings</span>
-          <span class="text-xs font-bold text-white/60">Physics &amp; Controls →</span>
+          <span class="text-xs text-white/55 font-bold">Audio • Cam</span>
         </button>
       </div>
 
-      <div class="mt-6 flex items-center gap-4 text-xs font-bold text-white/75 hud-shadow">
-        <div>Best Wheelie: <span id="menuBestDist" class="text-amber-300 font-black">0 ft</span></div>
+      <div class="mt-4 flex items-center gap-3 text-xs font-bold text-white/65 hud-shadow">
+        <span>Best Wheelie: <strong id="menuBestDist" class="text-amber-300">0 ft</strong></span>
         <span>•</span>
-        <div>[W/↑] Gas • [Space] Wheelie • [S/↓] Brake</div>
+        <span>[W] Gas • [Space] Wheelie</span>
       </div>
     </div>
   </div>
 
-  <!-- GAMEPLAY HUD WRAPPER -->
-  <div id="gameplayHud" class="hidden">
+  <!-- GAMEPLAY HUD WRAPPER (Hidden on Main Menu) -->
+  <div id="gameplayHud" class="hidden fixed inset-0 z-20 pointer-events-none">
 
-    <!-- TOP-LEFT HUD: Score, Flow Multiplier, Ride-out Feed -->
-    <div class="pointer-events-none fixed top-4 left-5 z-20 flex flex-col items-start">
-      <div id="hudScore" class="text-4xl sm:text-5xl font-black tracking-tight leading-none hud-shadow">0</div>
-      
-      <div class="flex items-center gap-2.5 mt-1.5">
-        <span id="hudFlowMult" class="text-sm sm:text-base font-extrabold text-orange-400 hud-shadow">x1</span>
-        <div class="w-28 sm:w-36 h-1.5 bg-black/35 rounded-full overflow-hidden backdrop-blur-sm border border-white/10">
-          <div id="hudFlowBar" class="h-full bg-gradient-to-r from-orange-500 to-amber-300 rounded-full transition-all duration-75" style="width: 0%;"></div>
+    <!-- TOP-LEFT HUD: Score, Flow Multiplier & Location Info -->
+    <div class="pointer-events-none fixed top-4 left-5 z-20 flex flex-col items-start hud-shadow">
+      <div id="hudScore" class="text-4xl sm:text-5xl font-black tracking-tight leading-none">0</div>
+      <div class="mt-1.5 flex items-center gap-2">
+        <span id="hudFlowMult" class="text-xs sm:text-sm font-black text-red-400">x1</span>
+        <div class="w-24 sm:w-28 h-1.5 rounded-full bg-white/25 overflow-hidden">
+          <div id="hudFlowBar" class="h-full bg-gradient-to-r from-orange-400 to-yellow-300 rounded-full transition-all duration-75" style="width: 0%;"></div>
         </div>
-        <span class="text-xs font-semibold text-white/80 hud-shadow">Flow</span>
+        <span class="text-[11px] font-bold text-white/75">Flow</span>
       </div>
-
-      <div class="mt-2.5 flex flex-col gap-0.5 text-xs sm:text-sm font-bold leading-snug hud-shadow">
-        <div class="text-white/95">Joined a ride out: <span id="hudRiderCount">12</span> riders</div>
-        <div id="hudMapName" class="text-white/90">Beach Boulevard</div>
-        <div id="hudTrickStatus" class="text-amber-300 font-extrabold transition-opacity duration-150">Ready to wheelie</div>
+      <div class="mt-2 space-y-0.5 text-[11px] sm:text-xs font-bold leading-snug text-white/95">
+        <div>Joined a ride out: 12 riders</div>
+        <div id="hudMapName" class="text-white/85">Beach Boulevard</div>
+        <div id="hudTrickStatus" class="text-amber-300">Hold [Space] to Clutch Up</div>
       </div>
     </div>
 
-    <!-- TOP-CENTER HUD: Semicircular Wheelie Angle Gauge -->
-    <div class="pointer-events-none fixed top-3 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center">
+    <!-- TOP-CENTER HUD: Semicircular Wheelie Angle Dial -->
+    <div class="pointer-events-none fixed top-2 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center">
       <div class="relative w-36 h-20 sm:w-44 sm:h-24 flex items-end justify-center">
-        <svg viewBox="0 0 180 96" class="w-full h-full overflow-visible drop-shadow-lg">
-          <path d="M 12 88 A 78 78 0 0 1 168 88 L 138 88 A 48 48 0 0 0 42 88 Z" fill="rgba(20, 23, 28, 0.84)" stroke="rgba(255,255,255,0.16)" stroke-width="1.5"/>
-          <path id="gaugeBalanceArc" d="M 118 24 A 66 66 0 0 1 146 52" fill="none" stroke="#f59e0b" stroke-width="8" stroke-linecap="butt" opacity="0.85"/>
-          <path d="M 148 55 A 66 66 0 0 1 156 86" fill="none" stroke="#ef4444" stroke-width="10" stroke-linecap="butt"/>
+        <svg viewBox="0 0 180 100" class="w-full h-full drop-shadow-lg overflow-visible">
+          <!-- Dial Backdrop -->
+          <path d="M 16 88 A 74 74 0 0 1 164 88 Z" fill="rgba(22, 26, 33, 0.82)" stroke="rgba(255,255,255,0.16)" stroke-width="2" />
+          <!-- Base Arc -->
+          <path d="M 24 88 A 66 66 0 0 1 156 88" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="8" stroke-linecap="butt" />
+          <!-- Sweet Spot Balance Point Arc (55° - 78°) -->
+          <path d="M 116 28 A 66 66 0 0 1 146 53" fill="none" stroke="#fbbf24" stroke-width="8" />
+          <!-- Scrape / Danger Loop Zone (78° - 90°) -->
+          <path d="M 146 53 A 66 66 0 0 1 156 88" fill="none" stroke="#ef4444" stroke-width="8" />
+          <!-- Tick Marks -->
           <g stroke="rgba(255,255,255,0.45)" stroke-width="1.5">
-            <line x1="18" y1="86" x2="26" y2="86" />
-            <line x1="28" y1="48" x2="35" y2="52" />
-            <line x1="54" y1="22" x2="58" y2="29" />
-            <line x1="90" y1="12" x2="90" y2="20" />
-            <line x1="126" y1="22" x2="122" y2="29" />
-            <line x1="152" y1="48" x2="145" y2="52" />
+            <line x1="24" y1="88" x2="32" y2="88" />
+            <line x1="90" y1="22" x2="90" y2="30" />
+            <line x1="156" y1="88" x2="148" y2="88" />
           </g>
-          <path d="M 79 14 L 101 14 L 98 22 L 82 22 Z" fill="#ffffff"/>
-          <line x1="10" y1="88" x2="170" y2="88" stroke="rgba(255,255,255,0.25)" stroke-width="1.5"/>
+          <!-- Rotating Angle Needle -->
           <g id="gaugeNeedle" transform="rotate(-90 90 88)">
-            <line x1="90" y1="88" x2="90" y2="16" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
-            <circle cx="90" cy="88" r="5" fill="#ef4444" stroke="#ffffff" stroke-width="1.5"/>
+            <line x1="90" y1="88" x2="90" y2="28" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" />
+            <circle cx="90" cy="88" r="5" fill="#ef4444" stroke="#ffffff" stroke-width="1.5" />
           </g>
         </svg>
-        <div class="absolute bottom-2.5 inset-x-0 text-center">
-          <span id="hudAngle" class="text-base sm:text-lg font-extrabold tracking-tight text-white">0°</span>
-        </div>
+        <div id="hudAngle" class="absolute bottom-2.5 text-base sm:text-lg font-black tracking-tight hud-shadow">0°</div>
       </div>
     </div>
 
-    <!-- TOP-RIGHT HUD: Distance, Best Record, Garage & Pause Buttons -->
-    <div class="fixed top-4 right-5 z-20 flex items-start gap-3">
-      <div class="pointer-events-none flex flex-col items-end">
-        <div class="flex items-baseline gap-1 hud-shadow">
+    <!-- TOP-RIGHT HUD: Wheelie Distance, Audio, Garage & Pause -->
+    <div class="fixed top-4 right-5 z-20 flex items-start gap-2.5 pointer-events-auto">
+      <div class="pointer-events-none text-right hud-shadow mr-1">
+        <div class="flex items-baseline justify-end gap-1">
           <span id="hudDist" class="text-3xl sm:text-4xl font-black tracking-tight leading-none">0</span>
-          <span class="text-xs sm:text-sm font-bold text-white/85">ft</span>
+          <span class="text-xs font-bold text-white/80">ft</span>
         </div>
-        <div class="text-[11px] sm:text-xs font-semibold text-white/80 mt-1 hud-shadow">
+        <div class="text-[10px] sm:text-[11px] font-bold text-white/75 mt-0.5">
           Best <span id="hudBest">0</span> ft
         </div>
       </div>
 
-      <div class="flex items-center gap-2">
-        <button id="btnAudio" title="Toggle Motor Audio" class="w-9 h-9 rounded-full bg-black/45 hover:bg-black/65 border border-white/15 flex items-center justify-center transition active:scale-95 shadow-md">
-          <svg id="iconAudioOn" class="w-4 h-4 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14"/>
-          </svg>
-          <svg id="iconAudioOff" class="w-4 h-4 text-red-400 hidden" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM23 9l-6 6M17 9l6 6"/>
-          </svg>
-        </button>
+      <button id="btnAudio" title="Toggle Sound" class="w-9 h-9 rounded-full bg-black/45 hover:bg-black/65 border border-white/15 flex items-center justify-center transition active:scale-95">
+        <svg id="iconAudioOn" class="w-4 h-4 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14"/>
+        </svg>
+        <svg id="iconAudioOff" class="w-4 h-4 text-red-400 hidden" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM23 9l-6 6M17 9l6 6"/>
+        </svg>
+      </button>
 
-        <button id="btnGarage" title="Customize Bike & Tune" class="px-3 h-9 rounded-full bg-black/45 hover:bg-black/65 border border-white/15 text-xs font-bold tracking-wide flex items-center gap-1.5 transition active:scale-95 shadow-md">
-          <svg class="w-3.5 h-3.5 text-amber-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
-            <circle cx="12" cy="12" r="3"/>
-          </svg>
-          <span class="hidden sm:inline">Tune</span>
-        </button>
+      <button id="btnGarage" title="Garage &amp; Tune" class="px-3 h-9 rounded-full bg-black/45 hover:bg-black/65 border border-white/15 flex items-center gap-1.5 text-xs font-extrabold text-amber-300 transition active:scale-95">
+        <span>⚙ Tune</span>
+      </button>
 
-        <button id="btnPause" title="Pause Game" class="w-9 h-9 rounded-full bg-black/55 hover:bg-black/75 border border-white/15 flex items-center justify-center transition active:scale-95 shadow-md">
-          <span class="font-black text-xs tracking-widest">II</span>
-        </button>
-      </div>
+      <button id="btnPause" title="Pause" class="w-9 h-9 rounded-full bg-black/45 hover:bg-black/65 border border-white/15 flex items-center justify-center transition active:scale-95">
+        <svg class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 24 24">
+          <rect x="6" y="5" width="4" height="14" rx="1.5" />
+          <rect x="14" y="5" width="4" height="14" rx="1.5" />
+        </svg>
+      </button>
     </div>
 
-    <!-- MIDDLE-LEFT HUD: Silver Thumbwheel Rocker & Power Mode Selector -->
-    <div class="fixed left-4 top-1/2 -translate-y-1/2 z-20 flex flex-col items-center">
-      <div class="relative w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-black/80 border border-white/15 shadow-2xl flex items-center justify-center">
-        <div class="silver-rocker w-8 h-16 sm:w-9 sm:h-20 rounded-full flex flex-col justify-between items-center py-1.5 px-1 border border-gray-400">
-          <button id="btnRockerUp" title="Increase HP Mode" aria-label="Increase HP Mode" class="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-gray-100 hover:bg-white active:bg-gray-300 shadow flex items-center justify-center text-gray-800 transition">
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/></svg>
+    <!-- LEFT SIDE HUD: Silver HP Mode Thumbwheel Rocker -->
+    <div class="fixed left-4 top-1/2 -translate-y-1/2 z-20 flex flex-col items-center pointer-events-auto">
+      <div class="relative w-14 h-28 rounded-full bg-black/45 border border-white/15 flex flex-col items-center justify-center p-1.5 shadow-xl">
+        <div class="silver-rocker w-10 h-24 rounded-full flex flex-col items-center justify-between py-1.5">
+          <button id="btnRockerUp" title="Increase HP Mode" class="w-7 h-7 rounded-full bg-white/80 hover:bg-white active:scale-90 flex items-center justify-center text-gray-900 font-black text-xs shadow transition">
+            ▲
           </button>
-          <button id="btnRockerDown" title="Decrease HP Mode" aria-label="Decrease HP Mode" class="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-gray-100 hover:bg-white active:bg-gray-300 shadow flex items-center justify-center text-gray-800 transition">
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          <div class="w-5 h-0.5 bg-gray-500/50 rounded-full"></div>
+          <button id="btnRockerDown" title="Decrease HP Mode" class="w-7 h-7 rounded-full bg-white/80 hover:bg-white active:scale-90 flex items-center justify-center text-gray-900 font-black text-xs shadow transition">
+            ▼
           </button>
         </div>
       </div>
@@ -306,6 +313,10 @@
           <button data-map="city" class="pause-map-opt py-1.5 px-2 rounded-xl border border-white/15 bg-white/5 text-[11px] font-bold">Midnight City</button>
           <button data-map="canyon" class="pause-map-opt py-1.5 px-2 rounded-xl border border-white/15 bg-white/5 text-[11px] font-bold">SoCal Canyon</button>
           <button data-map="stuntlot" class="pause-map-opt py-1.5 px-2 rounded-xl border border-white/15 bg-white/5 text-[11px] font-bold">Stunt Lot</button>
+          <button data-map="sandiego" class="pause-map-opt col-span-2 py-1.5 px-2.5 rounded-xl border border-amber-400/50 bg-gradient-to-r from-sky-500/20 to-amber-500/20 text-[11px] font-extrabold text-amber-200 flex items-center justify-center gap-1.5">
+            <span>☀️ Sunny San Diego</span>
+            <span class="px-1.5 py-0.5 rounded bg-amber-400 text-gray-950 text-[9px] font-black uppercase">SPECIAL</span>
+          </button>
         </div>
         <div class="mt-4 grid grid-cols-1 gap-1.5 text-left text-xs bg-white/5 p-3.5 rounded-2xl border border-white/10">
           <div><span class="text-emerald-300 font-extrabold">[W / ↑ / RT]</span> Gas &amp; Cruise</div>
@@ -991,6 +1002,11 @@
         name: 'Industrial Stunt Lot',
         badge: 'Industrial Stunt Yard • Live',
         rampAccent: '#ef4444'
+      },
+      sandiego: {
+        name: 'Sunny San Diego',
+        badge: 'SPECIAL • Sunny San Diego Ride-Out',
+        rampAccent: '#fbbf24'
       }
     };
 
@@ -1532,15 +1548,29 @@
 
       document.querySelectorAll('.map-opt').forEach((btn) => {
         const active = btn.dataset.map === mapId;
-        btn.className = active
-          ? 'map-opt px-2.5 py-2 rounded-xl border border-orange-400 bg-orange-500/25 text-white font-extrabold text-[11px] text-left transition active:scale-95 backdrop-blur-md'
-          : 'map-opt px-2.5 py-2 rounded-xl border border-white/15 bg-black/45 hover:bg-white/10 text-white/80 font-extrabold text-[11px] text-left transition active:scale-95 backdrop-blur-md';
+        const isSpecial = btn.dataset.map === 'sandiego';
+        if (isSpecial) {
+          btn.className = active
+            ? 'map-opt col-span-2 sm:col-span-4 px-3 py-2 rounded-xl border-2 border-amber-300 bg-gradient-to-r from-sky-500/40 via-amber-500/35 to-orange-500/40 text-white font-extrabold text-[11px] text-left transition active:scale-95 backdrop-blur-md flex items-center justify-between shadow-[0_0_20px_rgba(251,191,36,0.35)]'
+            : 'map-opt col-span-2 sm:col-span-4 px-3 py-2 rounded-xl border border-amber-400/45 bg-gradient-to-r from-sky-500/20 via-amber-500/15 to-orange-500/20 hover:from-sky-500/30 hover:to-orange-500/30 text-white font-extrabold text-[11px] text-left transition active:scale-95 backdrop-blur-md flex items-center justify-between';
+        } else {
+          btn.className = active
+            ? 'map-opt px-2.5 py-2 rounded-xl border border-orange-400 bg-orange-500/25 text-white font-extrabold text-[11px] text-left transition active:scale-95 backdrop-blur-md'
+            : 'map-opt px-2.5 py-2 rounded-xl border border-white/15 bg-black/45 hover:bg-white/10 text-white/80 font-extrabold text-[11px] text-left transition active:scale-95 backdrop-blur-md';
+        }
       });
       document.querySelectorAll('.pause-map-opt').forEach((btn) => {
         const active = btn.dataset.map === mapId;
-        btn.className = active
-          ? 'pause-map-opt py-1.5 px-2 rounded-xl border border-orange-400 bg-orange-500/20 text-[11px] font-bold'
-          : 'pause-map-opt py-1.5 px-2 rounded-xl border border-white/15 bg-white/5 text-[11px] font-bold';
+        const isSpecial = btn.dataset.map === 'sandiego';
+        if (isSpecial) {
+          btn.className = active
+            ? 'pause-map-opt col-span-2 py-1.5 px-2.5 rounded-xl border-2 border-amber-300 bg-gradient-to-r from-sky-500/35 to-amber-500/35 text-[11px] font-extrabold text-white flex items-center justify-center gap-1.5'
+            : 'pause-map-opt col-span-2 py-1.5 px-2.5 rounded-xl border border-amber-400/45 bg-gradient-to-r from-sky-500/15 to-amber-500/15 text-[11px] font-extrabold text-amber-200 flex items-center justify-center gap-1.5';
+        } else {
+          btn.className = active
+            ? 'pause-map-opt py-1.5 px-2 rounded-xl border border-orange-400 bg-orange-500/20 text-[11px] font-bold'
+            : 'pause-map-opt py-1.5 px-2 rounded-xl border border-white/15 bg-white/5 text-[11px] font-bold';
+        }
       });
     }
 
@@ -3928,6 +3958,199 @@
       drawStandardRoad(roadY, '#52525b', '#f8fafc', '#3f3f46', '#27272a');
     }
 
+    function drawSanDiegoMap(roadY) {
+      const horizonY = roadY - 122;
+      const bayBottomY = roadY - 72;
+      const sandBottomY = roadY - 22;
+
+      // 1. Bright Sunny California Sky
+      const skyGrad = ctx.createLinearGradient(0, -height, 0, horizonY);
+      skyGrad.addColorStop(0, '#0284c7');
+      skyGrad.addColorStop(0.52, '#38bdf8');
+      skyGrad.addColorStop(0.86, '#7dd3fc');
+      skyGrad.addColorStop(1, '#fef3c7');
+      ctx.fillStyle = skyGrad;
+      ctx.fillRect(-width, -height, width * 3, horizonY + height);
+
+      // Radiant California Sun
+      const sunX = width * 0.78;
+      const sunY = horizonY - 108;
+      ctx.fillStyle = 'rgba(254, 240, 138, 0.22)';
+      ctx.beginPath(); ctx.arc(sunX, sunY, 64, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = 'rgba(254, 249, 195, 0.45)';
+      ctx.beginPath(); ctx.arc(sunX, sunY, 40, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#fffbeb';
+      ctx.beginPath(); ctx.arc(sunX, sunY, 24, 0, Math.PI * 2); ctx.fill();
+
+      drawSunsetClouds(horizonY, 'rgba(255, 255, 255, 0.65)');
+
+      // 2. Distant Downtown San Diego Waterfront Skyline & Coronado Bridge
+      const skylineScroll = (state.worldX * 5.5) % 1600;
+      for (let rep = -1; rep < 3; rep++) {
+        const baseX = rep * 1600 - skylineScroll;
+
+        // Downtown San Diego Towers (glass blue & emerald-capped landmark towers)
+        const towers = [
+          { dx: 120, w: 36, h: 78, col: '#475569', top: '#38bdf8' },
+          { dx: 162, w: 44, h: 108, col: '#334155', top: '#2dd4bf' },
+          { dx: 214, w: 34, h: 92, col: '#475569', top: '#94a3b8' },
+          { dx: 256, w: 50, h: 118, col: '#1e293b', top: '#38bdf8' },
+          { dx: 314, w: 42, h: 86, col: '#334155', top: '#fbbf24' },
+          { dx: 364, w: 38, h: 68, col: '#475569', top: '#cbd5e1' }
+        ];
+        for (const t of towers) {
+          ctx.fillStyle = t.col;
+          ctx.fillRect(baseX + t.dx, horizonY - t.h, t.w, t.h + 4);
+          ctx.fillStyle = t.top;
+          ctx.fillRect(baseX + t.dx + 3, horizonY - t.h, t.w - 6, 4);
+          ctx.fillStyle = 'rgba(224, 242, 254, 0.35)';
+          for (let wy = horizonY - t.h + 10; wy < horizonY - 8; wy += 12) {
+            ctx.fillRect(baseX + t.dx + 6, wy, t.w - 12, 3);
+          }
+        }
+
+        // Iconic Coronado Bridge sweeping blue arch over the bay
+        const brX = baseX + 540;
+        const brW = 540;
+        ctx.strokeStyle = '#0369a1';
+        ctx.lineWidth = 7;
+        ctx.beginPath();
+        ctx.moveTo(brX, horizonY + 4);
+        ctx.quadraticCurveTo(brX + brW * 0.5, horizonY - 72, brX + brW, horizonY + 4);
+        ctx.stroke();
+
+        ctx.strokeStyle = '#7dd3fc';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(brX, horizonY + 1);
+        ctx.quadraticCurveTo(brX + brW * 0.5, horizonY - 75, brX + brW, horizonY + 1);
+        ctx.stroke();
+
+        // Bridge Concrete Piers
+        ctx.fillStyle = '#0284c7';
+        for (let i = 1; i <= 6; i++) {
+          const t = i / 7;
+          const px = brX + brW * t;
+          const archY = horizonY + 4 - 4 * t * (1 - t) * 38;
+          ctx.fillRect(px - 4, archY, 8, (horizonY + 10) - archY);
+        }
+
+        // Belmont Park Wooden Roller Coaster Silhouette (Mission Beach)
+        const rcX = baseX + 1160;
+        ctx.strokeStyle = 'rgba(248, 250, 252, 0.75)';
+        ctx.lineWidth = 2.6;
+        ctx.beginPath();
+        ctx.moveTo(rcX, horizonY + 2);
+        ctx.quadraticCurveTo(rcX + 55, horizonY - 64, rcX + 110, horizonY - 22);
+        ctx.quadraticCurveTo(rcX + 160, horizonY - 52, rcX + 210, horizonY - 12);
+        ctx.quadraticCurveTo(rcX + 250, horizonY - 36, rcX + 295, horizonY + 2);
+        ctx.stroke();
+        ctx.lineWidth = 1.1;
+        for (let i = 15; i < 285; i += 16) {
+          const topH = 22 + Math.sin(i * 0.045) * 18;
+          ctx.beginPath();
+          ctx.moveTo(rcX + i, horizonY + 2);
+          ctx.lineTo(rcX + i, horizonY - topH);
+          ctx.stroke();
+        }
+      }
+
+      // 3. Sparkling San Diego Bay & Sailboats
+      const bayGrad = ctx.createLinearGradient(0, horizonY, 0, bayBottomY);
+      bayGrad.addColorStop(0, '#0284c7');
+      bayGrad.addColorStop(1, '#06b6d4');
+      ctx.fillStyle = bayGrad;
+      ctx.fillRect(-width, horizonY, width * 3, bayBottomY - horizonY);
+
+      // Sun Sparkles on Water
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.65)';
+      for (let i = 0; i < 9; i++) {
+        const sx = sunX - 35 + ((i * 29) % 70);
+        const sy = horizonY + 6 + i * 4.5;
+        ctx.fillRect(sx, sy, 22 - i * 1.6, 2);
+      }
+
+      // White Sailboats on the Bay
+      const sailScroll = (state.worldX * 9) % 1500;
+      for (let i = 0; i < 4; i++) {
+        const bx = ((i * 380 + 180 - sailScroll) % 1500 + 1500) % 1500 - 300;
+        const by = horizonY + 18 + (i % 2) * 10;
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.moveTo(bx, by - 16);
+        ctx.lineTo(bx + 11, by - 2);
+        ctx.lineTo(bx, by - 2);
+        ctx.closePath();
+        ctx.fill();
+        ctx.fillStyle = '#0f172a';
+        ctx.fillRect(bx - 6, by - 2, 19, 3.5);
+      }
+
+      // Shoreline Surf Foam
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
+      ctx.fillRect(-width, bayBottomY - 3, width * 3, 3.5);
+
+      // 4. Golden Sand, Surf Shacks & "SAN DIEGO" Boardwalk
+      ctx.fillStyle = '#fde68a';
+      ctx.fillRect(-width, bayBottomY, width * 3, sandBottomY - bayBottomY);
+
+      // Colorful Beach Umbrellas & Surfboards stuck in the sand
+      const propScroll = (state.worldX * 24) % 1500;
+      const sdColors = ['#f97316', '#06b6d4', '#ec4899', '#facc15', '#10b981'];
+      for (let i = 0; i < 7; i++) {
+        const ux = ((i * 220 + 90 - propScroll) % 1500 + 1500) % 1500 - 300;
+        const uy = bayBottomY + 26 + (i % 2) * 8;
+        // Surfboard sticking up in sand
+        ctx.fillStyle = sdColors[(i + 2) % sdColors.length];
+        ctx.beginPath();
+        ctx.ellipse(ux + 24, uy - 9, 3.5, 12, 0.12, 0, Math.PI * 2);
+        ctx.fill();
+        // Umbrella
+        ctx.strokeStyle = '#78716c';
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(ux, uy); ctx.lineTo(ux, uy - 15); ctx.stroke();
+        ctx.fillStyle = sdColors[i % sdColors.length];
+        ctx.beginPath(); ctx.arc(ux, uy - 13, 14, Math.PI, 0); ctx.fill();
+      }
+
+      // Sunlit Concrete Boardwalk & Welcome Signposts
+      ctx.fillStyle = '#e7e5e4';
+      ctx.fillRect(-width, sandBottomY, width * 3, 22);
+      ctx.fillStyle = '#d6d3d1';
+      ctx.fillRect(-width, sandBottomY + 18, width * 3, 4);
+
+      const signScroll = (state.worldX * 36) % 1200;
+      for (let i = 0; i < 2; i++) {
+        const sx = ((i * 600 + 260 - signScroll) % 1200 + 1200) % 1200 - 250;
+        ctx.fillStyle = '#0284c7';
+        ctx.fillRect(sx - 2, sandBottomY - 46, 4, 48);
+        ctx.fillStyle = '#0ea5e9';
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.roundRect(sx - 42, sandBottomY - 62, 84, 20, 5);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '900 8.5px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('SAN DIEGO', sx, sandBottomY - 49);
+      }
+
+      // 5. Tall Sunny California Palm Trees
+      const palmSpan = 18 * 240;
+      const palmScroll = (state.worldX * 32) % palmSpan;
+      for (const tree of palmTrees) {
+        const px = ((tree.x - palmScroll) % palmSpan + palmSpan) % palmSpan - 400;
+        if (px > -width && px < width * 2) {
+          drawPalmTree(px, sandBottomY + 4, tree.height * 1.05, tree.lean);
+        }
+      }
+
+      // 6. Sunlit Coastal Highway Asphalt & Lush Green Verge
+      drawStandardRoad(roadY, '#52525b', '#facc15', '#4d7c0f', '#365314');
+    }
+
     function drawStandardRoad(roadY, asphaltCol, dashCol, vergeTop, vergeBot) {
       const roadHeight = 108;
       ctx.fillStyle = asphaltCol;
@@ -3970,6 +4193,7 @@
       if (state.mapId === 'city') drawCityMap(roadY);
       else if (state.mapId === 'canyon') drawCanyonMap(roadY);
       else if (state.mapId === 'stuntlot') drawStuntLotMap(roadY);
+      else if (state.mapId === 'sandiego') drawSanDiegoMap(roadY);
       else drawBeachMap(roadY);
     }
 
