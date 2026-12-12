@@ -173,10 +173,14 @@
           <path d="M 16 88 A 74 74 0 0 1 164 88 Z" fill="rgba(22, 26, 33, 0.82)" stroke="rgba(255,255,255,0.16)" stroke-width="2" />
           <!-- Base Arc -->
           <path d="M 24 88 A 66 66 0 0 1 156 88" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="8" stroke-linecap="butt" />
-          <!-- Sweet Spot Balance Point Arc (55° - 78°) -->
-          <path d="M 116 28 A 66 66 0 0 1 146 53" fill="none" stroke="#fbbf24" stroke-width="8" />
-          <!-- Scrape / Danger Loop Zone (78° - 90°) -->
-          <path d="M 146 53 A 66 66 0 0 1 156 88" fill="none" stroke="#ef4444" stroke-width="8" />
+          <!-- Green Target Balance Point Zone (52° - 68°) -->
+          <path d="M 106 24 A 66 66 0 0 1 137.5 42.2" fill="none" stroke="#22c55e" stroke-width="8.5" />
+          <!-- Yellow High-Wheelie Zone (68° - 79°) -->
+          <path d="M 137.5 42.2 A 66 66 0 0 1 151.2 63.3" fill="none" stroke="#fbbf24" stroke-width="8" />
+          <!-- Red Scrape / Danger Loop Zone (79° - 90°) -->
+          <path d="M 151.2 63.3 A 66 66 0 0 1 156 88" fill="none" stroke="#ef4444" stroke-width="8" />
+          <!-- Target Balance Point Notch (60° center of Green Zone) -->
+          <line x1="120" y1="36" x2="126" y2="25.6" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" />
           <!-- Tick Marks -->
           <g stroke="rgba(255,255,255,0.45)" stroke-width="1.5">
             <line x1="24" y1="88" x2="32" y2="88" />
@@ -294,8 +298,11 @@
         <button id="btnWalkRight" class="px-4 py-3 rounded-2xl bg-zinc-800/90 hover:bg-zinc-700 active:bg-zinc-600 border border-white/25 font-extrabold text-xs tracking-wider uppercase shadow-lg transition">
           Walk [D] →
         </button>
-        <button id="btnMountBike" class="px-5 py-3 rounded-2xl bg-orange-500 hover:bg-orange-400 active:bg-orange-300 text-gray-950 border border-white/30 font-black text-xs tracking-wider uppercase shadow-lg transition">
+        <button id="btnMountBike" class="px-4 py-3 rounded-2xl bg-orange-500 hover:bg-orange-400 active:bg-orange-300 text-gray-950 border border-white/30 font-black text-xs tracking-wider uppercase shadow-lg transition">
           Hop On [E]
+        </button>
+        <button id="btnResetBike" class="px-4 py-3 rounded-2xl bg-sky-500 hover:bg-sky-400 active:bg-sky-300 text-gray-950 border border-white/30 font-black text-xs tracking-wider uppercase shadow-lg transition">
+          Reset [R]
         </button>
       </div>
     </div>
@@ -311,7 +318,7 @@
       <div class="glass-panel px-5 py-3 rounded-2xl shadow-2xl border border-red-400/40 text-center">
         <div id="onFootTitle" class="text-base sm:text-xl font-black tracking-tight text-red-400 uppercase">LOOPED OUT!</div>
         <div class="text-xs text-white/85 font-semibold mt-0.5">
-          Use <span class="text-amber-300 font-extrabold">[A / D]</span> or <span class="text-amber-300 font-extrabold">[← / →]</span> to walk to your bike (<span id="onFootBikeGap" class="text-white font-extrabold">0 ft</span>) &amp; press <span class="text-emerald-300 font-extrabold">[E]</span> to hop on!
+          Walk to your bike (<span id="onFootBikeGap" class="text-white font-extrabold">0 ft</span>) &amp; press <span class="text-emerald-300 font-extrabold">[E]</span>, or press <span class="text-sky-300 font-extrabold">[R / D-Pad →]</span> to reset!
         </div>
         <div class="mt-2 flex items-center justify-center gap-4 text-[11px] text-white/70 font-bold">
           <span>Lost Run: <strong id="onFootScore" class="text-white">0</strong></span>
@@ -341,6 +348,7 @@
           <div><span class="text-amber-300 font-extrabold">[Space / A / RB]</span> Clutch-Up Wheelie</div>
           <div><span class="text-red-400 font-extrabold">[S / ↓ / LT]</span> Rear Brake (Tap to save!)</div>
           <div><span class="text-sky-300 font-extrabold">[1 - 5]</span> Throw Stunts &amp; Chain Combos</div>
+          <div><span class="text-cyan-300 font-extrabold">[R / D-Pad →]</span> Instant Bike Reset</div>
         </div>
         <div id="pauseGamepadStatus" class="mt-2.5 text-[11px] font-bold text-white/55">No controller connected — plug in or press any button</div>
         <div class="mt-5 flex flex-col gap-2.5">
@@ -1300,6 +1308,7 @@
         leanInput: 0,
         isScraping: false,
         inBalancePoint: false,
+        inYellowZone: false,
         inRedZone: false,
         downedWorldX: 0,
         downedVelMs: 0,
@@ -2148,8 +2157,8 @@
       state.cameraShake = 14;
 
       const b = state.bike;
-      b.downedWorldX = state.worldX + 2.6;
-      b.downedVelMs = Math.max(5.5, b.speedMs * 0.72);
+      b.downedWorldX = state.worldX + 2.4;
+      b.downedVelMs = Math.min(9.5, Math.max(4.5, b.speedMs * 0.52));
       b.layFlatBlend = 0;
       b.activeStunt = 'none';
       b.stuntBlend = 0;
@@ -2196,6 +2205,49 @@
       rideControlsRow.classList.toggle('hidden', !state.showTouchControls);
       stuntButtonsRow.classList.toggle('hidden', !state.showTouchControls);
       showBanner('BACK ON THE BARS!', 'Hit [W] Gas & [Space] to Wheelie', 'text-emerald-300');
+    }
+
+    function resetBike() {
+      if (state.screen !== 'play' || state.paused || state.isGarageOpen) return;
+      audio.resume();
+      const b = state.bike;
+      if (state.onFoot) {
+        state.worldX = state.walker.worldX;
+      }
+      state.onFoot = false;
+      state.crashed = false;
+      b.speedMs = 0;
+      b.pitchDeg = 0;
+      b.pitchVelDeg = 0;
+      b.yOffset = 0;
+      b.velY = 0;
+      b.inAir = false;
+      b.airTime = 0;
+      b.frontForkComp = 0;
+      b.landingSquash = 0;
+      b.layFlatBlend = 0;
+      b.downedWorldX = state.worldX;
+      b.downedVelMs = 0;
+      b.activeStunt = 'none';
+      b.stuntBlend = 0;
+      b.trickCombo = 0;
+      b.lastComboStunt = 'none';
+      b.inBalancePoint = false;
+      b.inYellowZone = false;
+      b.inRedZone = false;
+      b.isScraping = false;
+
+      state.score = 0;
+      state.currentWheelieFt = 0;
+      state.flowMult = 1;
+      state.flowProgress = 0;
+
+      onFootBanner.classList.add('hidden');
+      walkControlsRow.classList.add('hidden');
+      rideControlsRow.classList.toggle('hidden', !state.showTouchControls);
+      stuntButtonsRow.classList.toggle('hidden', !state.showTouchControls);
+      updateStuntButtonsUI();
+      showBanner('BIKE RESET!', 'Back upright & ready to ride', 'text-sky-300');
     }
 
     // ============================================================================
@@ -2682,6 +2734,8 @@
     bindHoldButton('btnWalkLeft', 'walkLeft');
     bindHoldButton('btnWalkRight', 'walkRight');
     document.getElementById('btnMountBike').addEventListener('click', tryMountBike);
+    const btnResetBikeEl = document.getElementById('btnResetBike');
+    if (btnResetBikeEl) btnResetBikeEl.addEventListener('click', resetBike);
 
     // Keyboard Controls
     window.addEventListener('keydown', (e) => {
@@ -2726,7 +2780,8 @@
       if (k === '4') toggleStunt('kneeknocker');
       if (k === '5') toggleStunt('legswag');
       if (k === 'q') stepPowerMode(-1);
-      if (k === 'r') stepPowerMode(1);
+      if (k === ']') stepPowerMode(1);
+      if (k === 'r') resetBike();
       if (k === 't' && state.rideMode === 'online') warpToOnlinePack();
     });
 
@@ -2789,8 +2844,7 @@
 
       const lx = gp.axes[0] || 0;
       const dLeft = btn(14) ? -1 : 0;
-      const dRight = btn(15) ? 1 : 0;
-      gamepadState.leanAxis = Math.abs(lx) > 0.16 ? lx : (dLeft + dRight);
+      gamepadState.leanAxis = Math.abs(lx) > 0.16 ? lx : dLeft;
 
       if (justPressed(9)) { // Start / Options
         if (state.screen === 'menu' && !state.isGarageOpen) enterGame();
@@ -2801,6 +2855,7 @@
       }
 
       if (state.screen === 'play' && !state.paused && !state.isGarageOpen) {
+        if (justPressed(15)) resetBike();       // D-Pad Right -> Reset Bike
         if (justPressed(12)) stepPowerMode(1);  // D-Pad Up
         if (justPressed(13)) stepPowerMode(-1); // D-Pad Down
         if (justPressed(2)) toggleStunt('nohander');    // X / Square
@@ -3009,27 +3064,40 @@
       }
 
       // Wheelie Rotational Physics around Rear Axle
-      const balanceAngle = 68 - b.leanInput * 5;
+      // Green Zone (52°–68°) is the true Balance Point target (centered at 60°)
+      const balanceAngle = 60 - b.leanInput * 4;
       const radFromBP = (b.pitchDeg - balanceAngle) * Math.PI / 180;
-      const inRedZonePhys = !b.inAir && b.pitchDeg >= 78;
-      // Red Zone (78°-91°): harder to hold — stronger over-center pull, high-angle wobble & twitchier throttle
-      const redZoneDepth = inRedZonePhys ? Math.min(1, (b.pitchDeg - 78) / 13) : 0;
-      const redZonePull = inRedZonePhys ? (75 + redZoneDepth * 145) : 0;
+      const inGreenZonePhys = !b.inAir && b.pitchDeg >= 52 && b.pitchDeg < 68;
+      const inYellowZonePhys = !b.inAir && b.pitchDeg >= 68 && b.pitchDeg < 79;
+      const inRedZonePhys = !b.inAir && b.pitchDeg >= 79;
+
+      // Yellow Zone (68°–79°): moderately challenging, less hard than Red
+      const yellowDepth = inYellowZonePhys ? Math.min(1, (b.pitchDeg - 68) / 11) : 0;
+      const yellowPull = inYellowZonePhys ? (28 + yellowDepth * 44) : 0;
+      const yellowWobble = inYellowZonePhys ? Math.sin(performance.now() * 0.012) * (12 + yellowDepth * 12) : 0;
+
+      // Red Zone (79°–92°): hardest to hold — strong over-center pull, high-angle wobble & twitchier throttle
+      const redZoneDepth = inRedZonePhys ? Math.min(1, (b.pitchDeg - 79) / 13) : 0;
+      const redZonePull = inRedZonePhys ? (80 + redZoneDepth * 145) : 0;
       const redZoneWobble = inRedZonePhys ? Math.sin(performance.now() * 0.017) * (36 + redZoneDepth * 38) : 0;
-      const gravityTorque = b.inAir ? (Math.sin(radFromBP) * 45) : (Math.sin(radFromBP) * 280 + redZonePull + redZoneWobble);
+
+      const gravityTorque = b.inAir
+        ? (Math.sin(radFromBP) * 45)
+        : (Math.sin(radFromBP) * (inGreenZonePhys ? 205 : 270) + yellowPull + yellowWobble + redZonePull + redZoneWobble);
 
       let wheelieLiftTorque = 0;
-      const redSensitivity = inRedZonePhys ? 1.28 : 1.0;
+      const zoneSensitivity = inRedZonePhys ? 1.28 : (inYellowZonePhys ? 1.12 : 1.0);
       if (wheelieVal > 0) {
         const speedFactor = Math.max(0.45, 1.15 - (b.speedMs / maxSpeedMs) * 0.45);
-        wheelieLiftTorque = pm.wheelieTorque * (b.inAir ? 13.5 : 24.5) * speedFactor * redSensitivity;
+        wheelieLiftTorque = pm.wheelieTorque * (b.inAir ? 13.5 : 24.5) * speedFactor * zoneSensitivity;
       } else if (throttleVal > 0 && b.pitchDeg > 14) {
-        wheelieLiftTorque = pm.wheelieTorque * (b.inAir ? 7.5 : 14.2) * throttleVal * redSensitivity;
+        wheelieLiftTorque = pm.wheelieTorque * (b.inAir ? 7.5 : 14.2) * throttleVal * zoneSensitivity;
       }
 
       const brakePitchTorque = brakeVal * (b.pitchDeg > 2 ? (b.inAir ? 240 : 420) : 0);
       const leanTorque = -b.leanInput * 72;
-      const angularDamp = -b.pitchVelDeg * (b.inAir ? 2.4 : (inRedZonePhys ? 2.15 : 3.1));
+      const dampFactor = b.inAir ? 2.4 : (inRedZonePhys ? 2.15 : (inYellowZonePhys ? 2.75 : (inGreenZonePhys ? 3.65 : 3.1)));
+      const angularDamp = -b.pitchVelDeg * dampFactor;
 
       const netPitchAccel = wheelieLiftTorque + gravityTorque - brakePitchTorque + leanTorque + angularDamp;
       b.pitchVelDeg += netPitchAccel * dt;
@@ -3061,15 +3129,12 @@
 
       b.frontForkComp = Math.max(0, b.frontForkComp - 36 * dt);
       b.landingSquash = Math.max(0, b.landingSquash - 4.2 * dt);
-
-      const targetBlend = (b.activeStunt !== 'none' && (b.pitchDeg > 14 || b.inAir)) ? 1 : 0;
-      b.stuntBlend += (targetBlend - b.stuntBlend) * Math.min(1, dt * 8);
-      if (b.activeStunt !== 'none') b.stuntTimer += dt;
-
-      // Scrape & Red Zone detection (only on ground)
+      // Scrape & Zone detection (only on ground)
       const wasInRedZone = b.inRedZone;
-      b.inRedZone = !b.inAir && b.pitchDeg >= 78 && b.pitchDeg < 92 && b.speedMs > 1.5;
-      b.isScraping = !b.inAir && b.pitchDeg >= 82 && b.pitchDeg < 92 && b.speedMs > 2;
+      b.inBalancePoint = !b.inAir && b.pitchDeg >= 52 && b.pitchDeg < 68;
+      b.inYellowZone = !b.inAir && b.pitchDeg >= 68 && b.pitchDeg < 79 && b.speedMs > 1.5;
+      b.inRedZone = !b.inAir && b.pitchDeg >= 79 && b.pitchDeg < 92 && b.speedMs > 1.5;
+      b.isScraping = !b.inAir && b.pitchDeg >= 83 && b.pitchDeg < 92 && b.speedMs > 2;
       if (b.inRedZone) {
         state.cameraShake = Math.max(state.cameraShake, b.isScraping ? 2.6 : 1.3);
         const nowMs = Date.now();
@@ -3092,7 +3157,6 @@
       }
 
       // Scoring, Distance & Flow Multiplier
-      b.inBalancePoint = b.pitchDeg >= 54 && b.pitchDeg < 78;
       if ((b.pitchDeg >= 18 || b.inAir) && b.speedMs > 1.5) {
         const distStepFt = b.speedMs * dt * 3.28084;
         state.currentWheelieFt += distStepFt;
@@ -3104,7 +3168,7 @@
         }
 
         const stuntBonus = b.activeStunt !== 'none' ? 2.0 : 1.0;
-        const zoneBonus = b.isScraping ? 4.5 : (b.inRedZone ? 3.5 : (b.inBalancePoint ? 1.8 : 1.0));
+        const zoneBonus = b.isScraping ? 4.5 : (b.inRedZone ? 3.5 : (b.inYellowZone ? 2.5 : (b.inBalancePoint ? 1.8 : 1.0)));
         const rate = 22 * state.flowMult * stuntBonus * zoneBonus;
         state.score += rate * dt;
 
@@ -3117,12 +3181,16 @@
           submitLeaderboardEntry();
         }
 
-        const flowChargeRate = b.inRedZone ? 58 : (b.inBalancePoint ? 34 : 18);
+        const flowChargeRate = b.inRedZone ? 58 : (b.inYellowZone ? 44 : (b.inBalancePoint ? 34 : 18));
         state.flowProgress += flowChargeRate * stuntBonus * dt;
         if (state.flowProgress >= 100 && state.flowMult < 10) {
           state.flowProgress = 0;
           state.flowMult++;
-          showBanner(`FLOW x${state.flowMult}!`, b.inRedZone ? 'Insane Red Zone Control!' : (b.inBalancePoint ? 'Locked in the Balance Point' : 'Keep it up!'), b.inRedZone ? 'text-red-400' : 'text-orange-300');
+          showBanner(
+            `FLOW x${state.flowMult}!`,
+            b.inRedZone ? 'Insane Red Zone Control!' : (b.inYellowZone ? 'High-Angle Yellow Zone!' : (b.inBalancePoint ? 'Locked in the Green Balance Point!' : 'Keep it up!')),
+            b.inRedZone ? 'text-red-400' : (b.inYellowZone ? 'text-amber-300' : 'text-emerald-300')
+          );
         }
       } else {
         if (state.currentWheelieFt > 10) {
@@ -3215,9 +3283,11 @@
       hudAngle.textContent = `${deg}°`;
       hudAngle.className = b.inRedZone
         ? 'absolute bottom-2.5 text-base sm:text-lg font-black tracking-tight hud-shadow text-red-400'
-        : (b.inBalancePoint
+        : (b.inYellowZone
           ? 'absolute bottom-2.5 text-base sm:text-lg font-black tracking-tight hud-shadow text-amber-300'
-          : 'absolute bottom-2.5 text-base sm:text-lg font-black tracking-tight hud-shadow text-white');
+          : (b.inBalancePoint
+            ? 'absolute bottom-2.5 text-base sm:text-lg font-black tracking-tight hud-shadow text-emerald-400'
+            : 'absolute bottom-2.5 text-base sm:text-lg font-black tracking-tight hud-shadow text-white'));
       const needleAngle = -90 + (deg / 90) * 180;
       gaugeNeedle.setAttribute('transform', `rotate(${needleAngle} 90 88)`);
 
@@ -3227,6 +3297,9 @@
       } else if (b.inRedZone) {
         hudTrickStatus.textContent = 'RED ZONE! 3.5x PTS 🔥';
         hudTrickStatus.className = 'text-red-400 font-black';
+      } else if (b.inYellowZone) {
+        hudTrickStatus.textContent = 'YELLOW ZONE! 2.5x PTS ⚡';
+        hudTrickStatus.className = 'text-amber-300 font-black';
       } else if (b.activeStunt !== 'none' && b.pitchDeg > 18) {
         const names = {
           nohander: 'No-Hander Active',
@@ -3239,8 +3312,8 @@
         hudTrickStatus.textContent = (names[b.activeStunt] || 'Stunt Active') + comboTag;
         hudTrickStatus.className = 'text-sky-300 font-extrabold';
       } else if (b.inBalancePoint) {
-        hudTrickStatus.textContent = 'Balance Point Locked!';
-        hudTrickStatus.className = 'text-amber-300 font-extrabold';
+        hudTrickStatus.textContent = 'BALANCE POINT! 1.8x PTS 🎯';
+        hudTrickStatus.className = 'text-emerald-400 font-extrabold';
       } else if (b.pitchDeg > 15) {
         hudTrickStatus.textContent = 'Wheelieing...';
         hudTrickStatus.className = 'text-emerald-300 font-bold';
