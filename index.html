@@ -283,7 +283,7 @@
     </div>
 
     <!-- DYNAMIC CENTER FEEDBACK TOAST -->
-    <div id="centerBanner" class="pointer-events-none fixed top-28 left-1/2 -translate-x-1/2 z-20 text-center opacity-0 transition-opacity duration-200">
+    <div id="centerBanner" class="pointer-events-none fixed top-44 left-1/2 -translate-x-1/2 z-20 text-center opacity-0 transition-opacity duration-200">
       <div id="bannerTitle" class="text-lg sm:text-2xl font-black uppercase tracking-wider text-amber-300 hud-shadow">BALANCE POINT!</div>
       <div id="bannerSub" class="text-xs font-bold text-white/90 hud-shadow">+2x Flow Multiplier</div>
     </div>
@@ -1327,15 +1327,19 @@
     }
 
     function spawnFloatingText(text, subText = '', color = '#fbbf24') {
+      // Nudge any existing popups slightly up so stacked combos stay readable
+      for (const existing of floatingTexts) {
+        existing.y -= 26;
+      }
       floatingTexts.push({
         text,
         subText,
         color,
-        x: (Math.random() - 0.5) * 26,
-        y: -118,
-        vy: -38,
-        life: 1.15,
-        maxLife: 1.15
+        x: 0,
+        y: 0,
+        vy: -22,
+        life: 1.35,
+        maxLife: 1.35
       });
     }
 
@@ -2863,6 +2867,7 @@
         drawDetailedRider(c, {
           rider: rider || state.rider,
           sp, barX, barY, pegX, pegY,
+          pitchDeg,
           activeStunt, stuntBlend, stuntTimer,
           leanInput, pitchLag, landingSquash
         });
@@ -2889,6 +2894,7 @@
     function drawDetailedRider(c, cfg) {
       const {
         rider, sp, barX, barY, pegX, pegY,
+        pitchDeg = 0,
         activeStunt, stuntBlend, stuntTimer = 0,
         leanInput = 0, pitchLag = 0, landingSquash = 0
       } = cfg;
@@ -3175,9 +3181,11 @@
       drawLimb(shoulderX + 2, shoulderY - 2, headCX - 1, headCY + 7, 4.2, 3.8,
         rider.skiMask === 'balaclava' ? rider.skiMaskColor : skinCol, '#18181b');
 
+      // Counter-rotate the head against bike pitch so the rider always looks straight ahead
+      const levelHeadRad = (Math.max(-20, Math.min(85, pitchDeg)) * Math.PI) / 180;
       c.save();
       c.translate(headCX, headCY);
-      c.rotate(headTilt);
+      c.rotate(levelHeadRad + headTilt * 0.35);
       c.translate(-headCX, -headCY);
 
       const headBaseCol = rider.skiMask === 'balaclava' ? rider.skiMaskColor : skinCol;
@@ -4354,25 +4362,40 @@
         ctx.fillRect(playerAnchorX - 18 + p.x, playerLaneY - 6 + p.y, p.size, p.size);
       }
 
-      // Render Floating Trick Combo Popups
+      ctx.globalAlpha = 1;
+      ctx.restore();
+
+      // Render Big Top-Center Points & Trick Combo Popups (Screen Space)
       for (const ft of floatingTexts) {
+        const progress = 1 - (ft.life / ft.maxLife);
+        const popScale = progress < 0.14 ? (0.75 + (progress / 0.14) * 0.32) : (1.07 - Math.min(0.07, (progress - 0.14) * 0.35));
+        const alpha = ft.life < 0.35 ? Math.max(0, ft.life / 0.35) : 1;
+        const cx = width * 0.5 + ft.x;
+        const cy = 128 + ft.y;
+
         ctx.save();
-        ctx.globalAlpha = Math.max(0, ft.life / ft.maxLife);
+        ctx.translate(cx, cy);
+        ctx.scale(popScale, popScale);
+        ctx.globalAlpha = alpha;
         ctx.textAlign = 'center';
-        ctx.font = '900 12px Inter, sans-serif';
-        ctx.fillStyle = '#000000';
-        ctx.fillText(ft.text, playerAnchorX + 26 + ft.x + 1, playerLaneY + ft.y + 1);
+
+        ctx.font = 'italic 900 32px Inter, sans-serif';
+        ctx.lineWidth = 6;
+        ctx.strokeStyle = 'rgba(0, 0, 0, 0.78)';
+        ctx.strokeText(ft.text, 0, 0);
         ctx.fillStyle = ft.color;
-        ctx.fillText(ft.text, playerAnchorX + 26 + ft.x, playerLaneY + ft.y);
+        ctx.fillText(ft.text, 0, 0);
+
         if (ft.subText) {
-          ctx.font = '800 9.5px Inter, sans-serif';
+          ctx.font = '900 20px Inter, sans-serif';
+          ctx.lineWidth = 4.5;
+          ctx.strokeStyle = 'rgba(0, 0, 0, 0.78)';
+          ctx.strokeText(ft.subText, 0, 26);
           ctx.fillStyle = '#ffffff';
-          ctx.fillText(ft.subText, playerAnchorX + 26 + ft.x, playerLaneY + ft.y + 12);
+          ctx.fillText(ft.subText, 0, 26);
         }
         ctx.restore();
       }
-      ctx.globalAlpha = 1;
-      ctx.restore();
 
       renderGarageStage();
     }
