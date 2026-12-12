@@ -3288,49 +3288,60 @@
 
       drawSunsetClouds(horizonY, 'rgba(255, 224, 185, 0.28)');
 
-      // Ocean
+      // Ocean + Sun Shimmer
       const oceanGrad = ctx.createLinearGradient(0, horizonY, 0, oceanBottomY);
       oceanGrad.addColorStop(0, '#1f747b');
       oceanGrad.addColorStop(1, '#3ca39e');
       ctx.fillStyle = oceanGrad;
       ctx.fillRect(-width, horizonY, width * 3, oceanBottomY - horizonY);
 
-      // Distant Pier Silhouette
+      ctx.fillStyle = 'rgba(255, 244, 214, 0.55)';
+      for (let i = 0; i < 6; i++) {
+        const sw = 48 - i * 5;
+        ctx.fillRect(sunX - sw * 0.5 + Math.sin(i * 2.1) * 5, horizonY + 5 + i * 6, sw, 2.2);
+      }
+
+      // Distant Pier Silhouette with Arcade House
       const pierScroll = (state.worldX * 8) % 1600;
       const pierX = ((650 - pierScroll) % 1600 + 1600) % 1600 - 300;
-      ctx.fillStyle = 'rgba(30, 41, 59, 0.45)';
-      ctx.fillRect(pierX, horizonY + 8, 190, 5);
-      for (let px = pierX + 10; px < pierX + 185; px += 22) {
-        ctx.fillRect(px, horizonY + 13, 3, 18);
+      ctx.fillStyle = 'rgba(30, 41, 59, 0.5)';
+      ctx.fillRect(pierX, horizonY + 8, 210, 5);
+      ctx.fillRect(pierX + 150, horizonY - 6, 36, 14);
+      for (let px = pierX + 10; px < pierX + 205; px += 22) {
+        ctx.fillRect(px, horizonY + 13, 3, 20);
       }
 
-      // Sailboats
+      // Ocean Sailboats
       const boatScroll = (state.worldX * 6) % 1400;
-      for (let i = 0; i < 3; i++) {
-        const bx = ((i * 460 + 180 - boatScroll) % 1400 + 1400) % 1400 - 200;
-        const by = horizonY + 18 + (i % 2) * 8;
+      for (let i = 0; i < 4; i++) {
+        const bx = ((i * 360 + 140 - boatScroll) % 1400 + 1400) % 1400 - 200;
+        const by = horizonY + 17 + (i % 2) * 9;
         ctx.fillStyle = '#f8fafc';
-        ctx.beginPath(); ctx.moveTo(bx, by); ctx.lineTo(bx + 12, by - 14); ctx.lineTo(bx + 14, by); ctx.closePath(); ctx.fill();
+        ctx.beginPath(); ctx.moveTo(bx, by); ctx.lineTo(bx + 12, by - 15); ctx.lineTo(bx + 14, by); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = '#fb923c';
+        ctx.beginPath(); ctx.moveTo(bx + 15, by); ctx.lineTo(bx + 15, by - 11); ctx.lineTo(bx + 22, by); ctx.closePath(); ctx.fill();
         ctx.fillStyle = '#334155';
-        ctx.fillRect(bx - 2, by, 18, 3);
+        ctx.fillRect(bx - 2, by, 24, 3.2);
       }
 
-      ctx.fillStyle = 'rgba(255, 255, 255, 0.78)';
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.8)';
       ctx.fillRect(-width, oceanBottomY - 3, width * 3, 3);
 
-      // Sandy Beach, Lifeguard Tower & Umbrellas
+      // Sandy Beach, Lifeguard Tower, Beach Towels & Umbrellas
       ctx.fillStyle = '#e7cfa5';
       ctx.fillRect(-width, oceanBottomY, width * 3, beachBottomY - oceanBottomY);
 
       const lgScroll = (state.worldX * 20) % 1400;
       const lgX = ((900 - lgScroll) % 1400 + 1400) % 1400 - 200;
       ctx.fillStyle = '#78716c';
-      ctx.fillRect(lgX - 10, oceanBottomY + 18, 3, 22);
-      ctx.fillRect(lgX + 13, oceanBottomY + 18, 3, 22);
+      ctx.fillRect(lgX - 10, oceanBottomY + 18, 3, 24);
+      ctx.fillRect(lgX + 13, oceanBottomY + 18, 3, 24);
       ctx.fillStyle = '#f8fafc';
-      ctx.fillRect(lgX - 13, oceanBottomY + 4, 32, 16);
+      ctx.fillRect(lgX - 14, oceanBottomY + 3, 34, 16);
+      ctx.fillStyle = '#38bdf8';
+      ctx.fillRect(lgX - 10, oceanBottomY + 7, 26, 6);
       ctx.fillStyle = '#ef4444';
-      ctx.fillRect(lgX - 15, oceanBottomY + 1, 36, 4);
+      ctx.fillRect(lgX - 16, oceanBottomY, 38, 4);
 
       const umbScroll = (state.worldX * 22) % 1500;
       const umbCols = ['#ef4444', '#f472b6', '#fbbf24', '#38bdf8'];
@@ -3338,7 +3349,7 @@
         const ux = ((i * 195 - umbScroll) % 1500 + 1500) % 1500 - 150;
         const uy = oceanBottomY + 30 + (i % 2) * 8;
         ctx.fillStyle = umbCols[(i + 1) % umbCols.length];
-        ctx.fillRect(ux - 14, uy + 2, 14, 5);
+        ctx.fillRect(ux - 16, uy + 2, 18, 5);
         ctx.strokeStyle = '#78716c';
         ctx.lineWidth = 2;
         ctx.beginPath(); ctx.moveTo(ux, uy); ctx.lineTo(ux, uy - 14); ctx.stroke();
@@ -3346,13 +3357,17 @@
         ctx.beginPath(); ctx.arc(ux, uy - 12, 12, Math.PI, 0); ctx.fill();
       }
 
-      // Boardwalk & Railing
+      // Concrete Boardwalk & Railing Posts
       ctx.fillStyle = '#d6cfc2';
       ctx.fillRect(-width, beachBottomY, width * 3, 22);
       ctx.fillStyle = '#b9b0a1';
       ctx.fillRect(-width, beachBottomY + 18, width * 3, 4);
       ctx.fillStyle = '#a8a29e';
-      ctx.fillRect(-width, beachBottomY - 8, width * 3, 2.5);
+      ctx.fillRect(-width, beachBottomY - 9, width * 3, 2.5);
+      const railScroll = (state.worldX * 36) % 70;
+      for (let rx = -width - railScroll; rx < width * 2; rx += 70) {
+        ctx.fillRect(rx, beachBottomY - 9, 2.5, 10);
+      }
 
       const palmSpan = 18 * 240;
       const palmScroll = (state.worldX * 30) % palmSpan;
@@ -3375,7 +3390,15 @@
       ctx.fillStyle = skyGrad;
       ctx.fillRect(-width, -height, width * 3, baseY + height);
 
-      // Crescent Moon & Stars
+      // Twinkling Night Stars
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.7)';
+      for (let i = 0; i < 36; i++) {
+        const sx = ((i * 97) % (width * 1.6)) - width * 0.2;
+        const sy = (roadY - 240) + ((i * 53) % 130);
+        ctx.fillRect(sx, sy, (i % 3 === 0 ? 2 : 1.2), (i % 3 === 0 ? 2 : 1.2));
+      }
+
+      // Crescent Moon
       ctx.fillStyle = '#fef9c3';
       ctx.beginPath(); ctx.arc(width * 0.2, roadY - 195, 22, 0, Math.PI * 2); ctx.fill();
       ctx.fillStyle = '#091127';
@@ -3389,15 +3412,15 @@
         const fx = rep * span - scrollFar;
         ctx.fillStyle = '#0f172a';
         for (let i = 0; i < 10; i++) {
-          const h = 90 + ((i * 53) % 115);
-          ctx.fillRect(fx + i * 120, baseY - h, 92, h);
+          const h = 95 + ((i * 53) % 125);
+          ctx.fillRect(fx + i * 120, baseY - h, 94, h);
         }
 
         const nx = rep * span - scrollNear;
         const neons = ['#38bdf8', '#f43f5e', '#a855f7', '#22c55e'];
         for (let i = 0; i < 8; i++) {
           const bx = nx + i * 150;
-          const h = 80 + ((i * 67) % 105);
+          const h = 85 + ((i * 67) % 110);
           ctx.fillStyle = '#18181b';
           ctx.fillRect(bx, baseY - h, 108, h);
           ctx.fillStyle = neons[i % neons.length];
@@ -3405,23 +3428,25 @@
           ctx.fillStyle = 'rgba(254, 240, 138, 0.35)';
           for (let wy = baseY - h + 14; wy < baseY - 12; wy += 14) {
             for (let wx = bx + 10; wx < bx + 92; wx += 18) {
-              ctx.fillRect(wx, wy, 9, 5);
+              if ((wx + wy + i) % 3 !== 0) ctx.fillRect(wx, wy, 9, 5);
             }
           }
         }
       }
 
-      // Streetlamps & Light Cones
+      // Overhead Streetlamps & Glowing Light Cones
       const lampScroll = (state.worldX * 36) % 320;
       for (let x = -width - lampScroll; x < width * 2; x += 320) {
         ctx.fillStyle = '#3f3f46';
-        ctx.fillRect(x, baseY - 110, 5, 112);
-        ctx.fillRect(x, baseY - 110, 26, 4);
-        ctx.fillStyle = 'rgba(56, 189, 248, 0.12)';
+        ctx.fillRect(x, baseY - 112, 5, 114);
+        ctx.fillRect(x, baseY - 112, 28, 4);
+        ctx.fillStyle = '#bae6fd';
+        ctx.fillRect(x + 18, baseY - 108, 10, 3);
+        ctx.fillStyle = 'rgba(56, 189, 248, 0.13)';
         ctx.beginPath();
         ctx.moveTo(x + 22, baseY - 106);
-        ctx.lineTo(x - 16, roadY + 25);
-        ctx.lineTo(x + 62, roadY + 25);
+        ctx.lineTo(x - 22, roadY + 30);
+        ctx.lineTo(x + 68, roadY + 30);
         ctx.closePath();
         ctx.fill();
       }
@@ -3441,7 +3466,7 @@
       ctx.fillStyle = skyGrad;
       ctx.fillRect(-width, -height, width * 3, baseY + height);
 
-      // Red Rock Mesas
+      // Far & Near Red Rock Mesas
       const span = 1200;
       const scroll = (state.worldX * 10) % span;
       for (let rep = -1; rep < 3; rep++) {
@@ -3449,8 +3474,8 @@
         ctx.fillStyle = '#7c2d12';
         ctx.beginPath();
         ctx.moveTo(bx, baseY);
-        ctx.lineTo(bx + 70, baseY - 130);
-        ctx.lineTo(bx + 260, baseY - 130);
+        ctx.lineTo(bx + 70, baseY - 135);
+        ctx.lineTo(bx + 260, baseY - 135);
         ctx.lineTo(bx + 340, baseY);
         ctx.closePath();
         ctx.fill();
@@ -3458,27 +3483,35 @@
         ctx.fillStyle = '#9a3412';
         ctx.beginPath();
         ctx.moveTo(bx + 440, baseY);
-        ctx.lineTo(bx + 520, baseY - 160);
-        ctx.lineTo(bx + 780, baseY - 160);
+        ctx.lineTo(bx + 520, baseY - 165);
+        ctx.lineTo(bx + 780, baseY - 165);
         ctx.lineTo(bx + 890, baseY);
         ctx.closePath();
         ctx.fill();
+
+        ctx.fillStyle = '#b45309';
+        ctx.fillRect(bx + 520, baseY - 120, 260, 12);
       }
 
       // Desert Floor & Saguaro Cacti
       ctx.fillStyle = '#d97706';
       ctx.fillRect(-width, baseY - 12, width * 3, 34);
-      const cacScroll = (state.worldX * 28) % 420;
+      const cacScroll = (state.worldX * 28) % 380;
       ctx.fillStyle = '#14532d';
-      for (let x = -width - cacScroll; x < width * 2; x += 420) {
-        ctx.fillRect(x, baseY - 42, 8, 42);
-        ctx.fillRect(x - 10, baseY - 30, 10, 6);
-        ctx.fillRect(x - 10, baseY - 38, 6, 12);
+      for (let x = -width - cacScroll; x < width * 2; x += 380) {
+        ctx.fillRect(x, baseY - 46, 8, 46);
+        ctx.fillRect(x - 10, baseY - 32, 10, 6);
+        ctx.fillRect(x - 10, baseY - 42, 6, 14);
         ctx.fillRect(x + 8, baseY - 26, 10, 6);
-        ctx.fillRect(x + 12, baseY - 36, 6, 14);
+        ctx.fillRect(x + 12, baseY - 38, 6, 16);
       }
 
-      // Steel Highway Guardrail
+      // Steel Highway Guardrail + Posts
+      ctx.fillStyle = '#94a3b8';
+      const postScroll = (state.worldX * 42) % 80;
+      for (let px = -width - postScroll; px < width * 2; px += 80) {
+        ctx.fillRect(px, roadY - 14, 4, 14);
+      }
       ctx.fillStyle = '#cbd5e1';
       ctx.fillRect(-width, roadY - 12, width * 3, 6);
       drawStandardRoad(roadY, '#44403c', '#fbbf24', '#b45309', '#78350f');
@@ -3493,34 +3526,63 @@
       ctx.fillStyle = skyGrad;
       ctx.fillRect(-width, -height, width * 3, baseY + height);
 
-      // Dusk Warehouses & Floodlight Towers
+      // Dusk Warehouses (Sawtooth Roofs), Water Towers & Floodlights
       const span = 1100;
       const scroll = (state.worldX * 14) % span;
       for (let rep = -1; rep < 3; rep++) {
         const bx = rep * span - scroll;
         ctx.fillStyle = '#27272a';
         ctx.fillRect(bx + 40, baseY - 96, 320, 96);
-        ctx.fillStyle = '#18181b';
-        ctx.fillRect(bx + 440, baseY - 115, 290, 115);
+        // Sawtooth roof
+        ctx.beginPath();
+        for (let s = 0; s < 4; s++) {
+          ctx.moveTo(bx + 40 + s * 80, baseY - 96);
+          ctx.lineTo(bx + 40 + s * 80 + 25, baseY - 118);
+          ctx.lineTo(bx + 40 + (s + 1) * 80, baseY - 96);
+        }
+        ctx.fill();
 
-        // Stadium Floodlight Tower
+        // Water Tower
+        ctx.strokeStyle = '#52525b';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(bx + 390, baseY); ctx.lineTo(bx + 400, baseY - 115);
+        ctx.moveTo(bx + 430, baseY); ctx.lineTo(bx + 420, baseY - 115);
+        ctx.stroke();
+        ctx.fillStyle = '#52525b';
+        ctx.fillRect(bx + 394, baseY - 146, 32, 32);
+
+        ctx.fillStyle = '#18181b';
+        ctx.fillRect(bx + 460, baseY - 115, 290, 115);
+
+        // Stadium Floodlight Tower + Beam
         const lx = bx + 860;
         ctx.strokeStyle = '#a1a1aa';
         ctx.lineWidth = 4;
         ctx.beginPath(); ctx.moveTo(lx, baseY); ctx.lineTo(lx, baseY - 155); ctx.stroke();
         ctx.fillStyle = '#fef9c3';
         ctx.fillRect(lx - 18, baseY - 165, 36, 12);
+        ctx.fillStyle = 'rgba(254, 249, 195, 0.1)';
+        ctx.beginPath();
+        ctx.moveTo(lx - 16, baseY - 153);
+        ctx.lineTo(lx - 110, roadY + 40);
+        ctx.lineTo(lx + 110, roadY + 40);
+        ctx.lineTo(lx + 16, baseY - 153);
+        ctx.closePath();
+        ctx.fill();
       }
 
-      // Graffiti Jersey Barriers
+      // Graffiti Concrete Jersey Barriers
       const barScroll = (state.worldX * 36) % 240;
       for (let x = -width - barScroll; x < width * 2; x += 240) {
         ctx.fillStyle = '#9ca3af';
-        ctx.fillRect(x, baseY, 180, 22);
+        ctx.fillRect(x, baseY, 185, 22);
         ctx.fillStyle = '#ef4444';
-        ctx.fillRect(x + 26, baseY + 6, 48, 6);
+        ctx.fillRect(x + 22, baseY + 6, 48, 6);
         ctx.fillStyle = '#38bdf8';
-        ctx.fillRect(x + 90, baseY + 8, 54, 5);
+        ctx.fillRect(x + 86, baseY + 8, 56, 5);
+        ctx.fillStyle = '#facc15';
+        ctx.fillRect(x + 152, baseY + 5, 20, 7);
       }
 
       drawStandardRoad(roadY, '#3f3f46', '#f8fafc', '#27272a', '#18181b');
@@ -3549,7 +3611,7 @@
 
       drawSunsetClouds(horizonY, 'rgba(255, 255, 255, 0.78)');
 
-      // Coronado Bridge & Waterfront Skyline Silhouette
+      // Coronado Bridge, Belmont Park Roller Coaster & Waterfront Skyline
       const span = 1500;
       const scroll = (state.worldX * 10) % span;
       for (let rep = -1; rep < 3; rep++) {
@@ -3582,16 +3644,40 @@
         ctx.fillRect(bx + 1218, horizonY - 76, 38, 76);
       }
 
-      // Sparkling San Diego Bay
+      // Sparkling San Diego Bay + Sailboats
       const bayGrad = ctx.createLinearGradient(0, horizonY, 0, bayBottomY);
       bayGrad.addColorStop(0, '#0284c7');
       bayGrad.addColorStop(1, '#06b6d4');
       ctx.fillStyle = bayGrad;
       ctx.fillRect(-width, horizonY, width * 3, bayBottomY - horizonY);
 
-      // Mission Beach Sand, Surfboards & SAN DIEGO Boardwalk Sign
+      const boatScroll = (state.worldX * 7) % 1300;
+      for (let i = 0; i < 4; i++) {
+        const sx = ((i * 340 + 90 - boatScroll) % 1300 + 1300) % 1300 - 200;
+        const sy = horizonY + 18 + (i % 2) * 10;
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(sx + 10, sy - 14); ctx.lineTo(sx + 13, sy); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = '#1e293b';
+        ctx.fillRect(sx - 2, sy, 18, 3);
+      }
+
+      // Mission Beach Sand, Surfboards, Umbrellas & SAN DIEGO Boardwalk Sign
       ctx.fillStyle = '#fde68a';
       ctx.fillRect(-width, bayBottomY, width * 3, sandBottomY - bayBottomY);
+
+      const surfScroll = (state.worldX * 22) % 1400;
+      const surfCols = ['#38bdf8', '#fb7185', '#facc15', '#22c55e'];
+      for (let i = 0; i < 6; i++) {
+        const ux = ((i * 240 - surfScroll) % 1400 + 1400) % 1400 - 150;
+        const uy = bayBottomY + 26;
+        ctx.fillStyle = surfCols[i % surfCols.length];
+        ctx.beginPath(); ctx.ellipse(ux + 18, uy, 4, 12, 0.15, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = '#78716c';
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(ux, uy + 8); ctx.lineTo(ux, uy - 10); ctx.stroke();
+        ctx.fillStyle = surfCols[(i + 2) % surfCols.length];
+        ctx.beginPath(); ctx.arc(ux, uy - 8, 12, Math.PI, 0); ctx.fill();
+      }
 
       ctx.fillStyle = '#e7e5e4';
       ctx.fillRect(-width, sandBottomY, width * 3, 22);
@@ -3599,11 +3685,13 @@
       const signScroll = (state.worldX * 32) % 1200;
       const sx = ((480 - signScroll) % 1200 + 1200) % 1200 - 200;
       ctx.fillStyle = '#0284c7';
-      ctx.fillRect(sx - 56, sandBottomY - 46, 112, 24);
+      ctx.strokeStyle = '#fef08a';
+      ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.roundRect(sx - 58, sandBottomY - 48, 116, 26, 6); ctx.fill(); ctx.stroke();
       ctx.fillStyle = '#fef08a';
-      ctx.font = '900 10px Inter, sans-serif';
+      ctx.font = '900 10.5px Inter, sans-serif';
       ctx.textAlign = 'center';
-      ctx.fillText('SAN DIEGO', sx, sandBottomY - 30);
+      ctx.fillText('SAN DIEGO', sx, sandBottomY - 31);
 
       const palmSpan = 18 * 240;
       const palmScroll = (state.worldX * 30) % palmSpan;
@@ -3971,24 +4059,52 @@
         if (sx + w < -width || sx > width * 2) continue;
 
         ctx.save();
-        ctx.fillStyle = '#27272a';
+        // Ground shadow under kicker
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.34)';
+        ctx.beginPath();
+        ctx.ellipse(sx + w * 0.56, playerLaneY + 5, w * 0.52, 5, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Steel frame body
+        const rampGrad = ctx.createLinearGradient(sx, playerLaneY - r.heightPx, sx + w, playerLaneY);
+        rampGrad.addColorStop(0, '#3f3f46');
+        rampGrad.addColorStop(1, '#18181b');
+        ctx.fillStyle = rampGrad;
         ctx.beginPath();
         ctx.moveTo(sx, playerLaneY + 3);
-        ctx.lineTo(sx + w, playerLaneY - r.heightPx);
+        ctx.quadraticCurveTo(sx + w * 0.55, playerLaneY - r.heightPx * 0.25, sx + w, playerLaneY - r.heightPx);
         ctx.lineTo(sx + w, playerLaneY + 3);
         ctx.closePath();
         ctx.fill();
 
-        // Hazard lip & side strut
-        ctx.strokeStyle = accent;
-        ctx.lineWidth = 4;
+        // Diagonal steel truss supports
+        ctx.strokeStyle = '#52525b';
+        ctx.lineWidth = 2;
         ctx.beginPath();
-        ctx.moveTo(sx, playerLaneY + 1);
-        ctx.lineTo(sx + w, playerLaneY - r.heightPx);
+        ctx.moveTo(sx + w * 0.48, playerLaneY + 2);
+        ctx.lineTo(sx + w * 0.48, playerLaneY - r.heightPx * 0.4);
+        ctx.moveTo(sx + w * 0.76, playerLaneY + 2);
+        ctx.lineTo(sx + w * 0.76, playerLaneY - r.heightPx * 0.72);
+        ctx.moveTo(sx + w * 0.48, playerLaneY + 2);
+        ctx.lineTo(sx + w * 0.76, playerLaneY - r.heightPx * 0.72);
         ctx.stroke();
 
+        // Hazard-striped launch deck lip
+        ctx.strokeStyle = accent;
+        ctx.lineWidth = 4.5;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(sx, playerLaneY + 1);
+        ctx.quadraticCurveTo(sx + w * 0.55, playerLaneY - r.heightPx * 0.25, sx + w, playerLaneY - r.heightPx);
+        ctx.stroke();
+
+        // Rear hazard stripes
         ctx.fillStyle = '#fbbf24';
-        ctx.fillRect(sx + w - 8, playerLaneY - r.heightPx + 4, 6, r.heightPx - 4);
+        ctx.fillRect(sx + w - 9, playerLaneY - r.heightPx + 3, 7, r.heightPx - 3);
+        ctx.fillStyle = '#18181b';
+        for (let hy = playerLaneY - r.heightPx + 7; hy < playerLaneY; hy += 9) {
+          ctx.fillRect(sx + w - 9, hy, 7, 4);
+        }
         ctx.restore();
       }
     }
@@ -3996,42 +4112,64 @@
     // ============================================================================
     // DETAILED BIKE MODELS (VARG, LIGHT BEE X, ULTRA BEE, TALARIA) & RIDER
     // ============================================================================
-    function drawWheel(c, cx, cy, r, rot, rimColor) {
+    function drawWheel(c, cx, cy, r, rot, rimColor, isRear = false) {
       c.save();
       c.translate(cx, cy);
       c.rotate(rot);
 
-      // Tire + subtle knobby lugs
-      c.fillStyle = '#18181b';
+      // Knobby Motocross Tire Tread
+      c.fillStyle = '#141416';
       c.beginPath(); c.arc(0, 0, r, 0, Math.PI * 2); c.fill();
-      c.strokeStyle = '#09090b';
-      c.lineWidth = 2.6;
-      c.setLineDash([4, 4]);
-      c.beginPath(); c.arc(0, 0, r + 0.5, 0, Math.PI * 2); c.stroke();
-      c.setLineDash([]);
+      c.fillStyle = '#09090b';
+      const lugs = 18;
+      for (let i = 0; i < lugs; i++) {
+        const a = (i / lugs) * Math.PI * 2;
+        c.save();
+        c.rotate(a);
+        c.fillRect(r - 1.5, -2.1, 3.2, 4.2);
+        c.restore();
+      }
 
-      // Rim
+      // Sidewall ring
+      c.strokeStyle = '#27272a';
+      c.lineWidth = 1.6;
+      c.beginPath(); c.arc(0, 0, r - 3.6, 0, Math.PI * 2); c.stroke();
+
+      // Anodized Supermoto / MX Rim
       c.strokeStyle = rimColor || '#3f3f46';
-      c.lineWidth = 3.2;
-      c.beginPath(); c.arc(0, 0, r - 5.5, 0, Math.PI * 2); c.stroke();
+      c.lineWidth = 3.8;
+      c.beginPath(); c.arc(0, 0, r - 6.2, 0, Math.PI * 2); c.stroke();
+      c.strokeStyle = 'rgba(255,255,255,0.22)';
+      c.lineWidth = 1;
+      c.beginPath(); c.arc(0, 0, r - 4.7, 0, Math.PI * 2); c.stroke();
 
-      // Spokes
+      // Cross-laced Spokes
       c.strokeStyle = '#d4d4d8';
       c.lineWidth = 1.05;
-      for (let i = 0; i < 12; i++) {
-        const a = (i / 12) * Math.PI * 2;
+      for (let i = 0; i < 14; i++) {
+        const a = (i / 14) * Math.PI * 2;
         c.beginPath();
-        c.moveTo(0, 0);
-        c.lineTo(Math.cos(a) * (r - 6.5), Math.sin(a) * (r - 6.5));
+        c.moveTo(Math.cos(a + 0.25) * 4, Math.sin(a + 0.25) * 4);
+        c.lineTo(Math.cos(a) * (r - 7.5), Math.sin(a) * (r - 7.5));
         c.stroke();
       }
 
-      // Brake rotor & hub
-      c.strokeStyle = '#9ca3af';
-      c.lineWidth = 1.6;
-      c.beginPath(); c.arc(0, 0, 9.5, 0, Math.PI * 2); c.stroke();
-      c.fillStyle = '#27272a';
-      c.beginPath(); c.arc(0, 0, 4.5, 0, Math.PI * 2); c.fill();
+      // Rear Sprocket or Drilled Brake Rotor
+      if (isRear) {
+        c.strokeStyle = '#eab308';
+        c.lineWidth = 2.6;
+        c.beginPath(); c.arc(0, 0, 11.5, 0, Math.PI * 2); c.stroke();
+      } else {
+        c.strokeStyle = '#cbd5e1';
+        c.lineWidth = 2;
+        c.beginPath(); c.arc(0, 0, 10.5, 0, Math.PI * 2); c.stroke();
+      }
+
+      // CNC Billet Hub
+      c.fillStyle = rimColor === '#3f3f46' ? '#dc2626' : rimColor;
+      c.beginPath(); c.arc(0, 0, 5.2, 0, Math.PI * 2); c.fill();
+      c.fillStyle = '#e5e7eb';
+      c.beginPath(); c.arc(0, 0, 2.3, 0, Math.PI * 2); c.fill();
       c.restore();
     }
 
@@ -4041,162 +4179,260 @@
         frontFender, rearFender, rearRot, frontRot, forkComp = 0
       } = opts;
 
-      const wheelR = bikeId === 'lightbee' ? 22 : 24;
-      const wb = bikeId === 'lightbee' ? 92 : 100;
+      const isLightBee = bikeId === 'lightbee';
+      const isUltraBee = bikeId === 'ultrabee';
+      const isTalaria = bikeId === 'talaria';
+      const wheelR = isLightBee ? 22 : 24.5;
+      const wb = isLightBee ? 93 : 102;
 
       // Wheels
-      drawWheel(c, 0, -wheelR, wheelR, rearRot, rimColor);
-      drawWheel(c, wb, -wheelR, wheelR, frontRot, rimColor);
+      drawWheel(c, 0, -wheelR, wheelR, rearRot, rimColor, true);
+      drawWheel(c, wb, -wheelR, wheelR, frontRot, rimColor, false);
 
-      // Swingarm & Gold Chain
-      c.strokeStyle = '#d4d4d8';
-      c.lineWidth = 6.5;
-      c.lineCap = 'round';
-      c.beginPath(); c.moveTo(0, -wheelR); c.lineTo(36, -26); c.stroke();
+      // Tapered Billet Aluminum Swingarm
+      c.fillStyle = isLightBee ? '#a1a1aa' : '#d4d4d8';
+      c.strokeStyle = '#52525b';
+      c.lineWidth = 1;
+      c.beginPath();
+      c.moveTo(-2, -wheelR - 3);
+      c.lineTo(38, -31);
+      c.lineTo(38, -21);
+      c.lineTo(-2, -wheelR + 3.5);
+      c.closePath();
+      c.fill();
+      c.stroke();
 
-      c.strokeStyle = '#ca8a04';
-      c.lineWidth = 1.8;
-      c.beginPath(); c.moveTo(0, -wheelR - 7); c.lineTo(36, -29); c.stroke();
-      c.beginPath(); c.moveTo(0, -wheelR + 7); c.lineTo(36, -23); c.stroke();
+      // Gold O-Ring Chain & Rear Brake Caliper
+      c.strokeStyle = '#eab308';
+      c.lineWidth = 1.9;
+      c.beginPath(); c.moveTo(0, -wheelR - 10); c.lineTo(39, -30); c.stroke();
+      c.beginPath(); c.moveTo(0, -wheelR + 10); c.lineTo(39, -22); c.stroke();
+      c.fillStyle = '#52525b';
+      c.beginPath(); c.roundRect(-8, -wheelR - 12, 10, 7, 2); c.fill();
 
-      // Rear Shock
-      c.strokeStyle = '#e5e7eb';
-      c.lineWidth = 3.5;
-      c.beginPath(); c.moveTo(24, -30); c.lineTo(34, -52); c.stroke();
+      // Coilover Rear Shock with Piggyback Reservoir
+      c.strokeStyle = '#27272a';
+      c.lineWidth = 4.2;
+      c.beginPath(); c.moveTo(23, -28); c.lineTo(35, -54); c.stroke();
+      c.strokeStyle = isLightBee ? '#f8fafc' : '#ef4444';
+      c.lineWidth = 2.6;
+      c.setLineDash([2.8, 2.4]);
+      c.beginPath(); c.moveTo(25, -31); c.lineTo(34, -51); c.stroke();
+      c.setLineDash([]);
 
-      if (bikeId === 'lightbee') {
-        // --- SUR-RON LIGHT BEE X (Connected Triangulated Subframe & Forged Twin-Spar) ---
-        // Forged Twin-Spar Aluminum Main Frame
-        c.strokeStyle = '#3f3f46';
-        c.lineWidth = 7;
-        c.beginPath(); c.moveTo(36, -26); c.lineTo(66, -68); c.stroke();
-        c.strokeStyle = '#71717a';
-        c.lineWidth = 2;
-        c.beginPath(); c.moveTo(36, -27); c.lineTo(66, -69); c.stroke();
+      // Footpeg Bracket & CNC Peg
+      c.fillStyle = '#e5e7eb';
+      c.fillRect(36, -24, 11, 4.5);
 
-        // Downtube & Cradle
+      if (isLightBee) {
+        // --- SUR-RON LIGHT BEE X (Forged Twin-Spar Frame + Connected Triangulated Subframe) ---
+        // Lower Cradle & Skid Plate
         c.strokeStyle = '#27272a';
-        c.lineWidth = 5.5;
-        c.beginPath(); c.moveTo(66, -66); c.lineTo(54, -26); c.lineTo(36, -26); c.stroke();
+        c.lineWidth = 5;
+        c.lineCap = 'round';
+        c.beginPath();
+        c.moveTo(67, -68); c.lineTo(57, -25); c.lineTo(36, -25);
+        c.stroke();
+        c.strokeStyle = '#71717a';
+        c.lineWidth = 2.5;
+        c.beginPath(); c.moveTo(59, -23); c.lineTo(42, -21); c.stroke();
+
+        // Forged Twin-Spar Aluminum Main Frame with Metallic Edge Highlight
+        c.strokeStyle = '#3f3f46';
+        c.lineWidth = 8;
+        c.beginPath(); c.moveTo(37, -26); c.lineTo(67, -69); c.stroke();
+        c.strokeStyle = '#a1a1aa';
+        c.lineWidth = 2;
+        c.beginPath(); c.moveTo(37, -28); c.lineTo(66, -70); c.stroke();
 
         // Connected Triangulated Subframe (locks seat cleanly to chassis)
         c.strokeStyle = '#52525b';
-        c.lineWidth = 4;
+        c.lineWidth = 4.2;
         c.beginPath();
-        c.moveTo(42, -52); c.lineTo(12, -56); // Upper seat rail
-        c.moveTo(36, -26); c.lineTo(16, -54); // Rear diagonal strut
-        c.moveTo(36, -26); c.lineTo(42, -52); // Front seat-post strut
+        c.moveTo(43, -53); c.lineTo(10, -57); // Upper seat rail
+        c.moveTo(36, -27); c.lineTo(14, -56); // Rear diagonal strut
+        c.moveTo(37, -27); c.lineTo(43, -53); // Front seat-post strut
+        c.moveTo(25, -42); c.lineTo(40, -42); // Cross-brace
         c.stroke();
 
-        // Upright 60V Battery Pack & Exposed Finned Controller
+        // Upright 60V Battery Pack & Flush Battery Lid
         c.fillStyle = bikeColor;
-        c.strokeStyle = 'rgba(255,255,255,0.22)';
+        c.strokeStyle = 'rgba(255,255,255,0.24)';
         c.lineWidth = 1.2;
-        c.beginPath(); c.roundRect(43, -60, 17, 32, 3); c.fill(); c.stroke();
-        c.fillStyle = '#38bdf8';
-        c.fillRect(46, -53, 11, 3);
-
-        // Exposed front controller on downtube
+        c.beginPath(); c.roundRect(43, -62, 18, 34, 3); c.fill(); c.stroke();
         c.fillStyle = '#18181b';
-        c.strokeStyle = '#52525b';
-        c.fillRect(58, -50, 8, 16);
-        c.strokeRect(58, -50, 8, 16);
+        c.fillRect(42, -65, 20, 5);
+        c.fillStyle = '#38bdf8';
+        c.fillRect(46, -54, 12, 3.2);
 
-        // Brushed Aluminum Primary Motor Housing
-        c.fillStyle = '#9ca3af';
-        c.beginPath(); c.arc(41, -26, 7.5, 0, Math.PI * 2); c.fill();
+        // Exposed Finned Front Controller on Downtube
+        c.fillStyle = '#18181b';
+        c.strokeStyle = '#71717a';
+        c.lineWidth = 1;
+        c.fillRect(59, -52, 8.5, 18);
+        c.strokeRect(59, -52, 8.5, 18);
+        c.fillStyle = '#52525b';
+        c.fillRect(61, -49, 4.5, 2);
+        c.fillRect(61, -44, 4.5, 2);
+        c.fillRect(61, -39, 4.5, 2);
+
+        // Brushed Aluminum Primary Motor & Belt Cover
+        c.fillStyle = '#cbd5e1';
+        c.strokeStyle = '#3f3f46';
+        c.beginPath(); c.arc(42, -26, 8.5, 0, Math.PI * 2); c.fill(); c.stroke();
+        c.fillStyle = '#52525b';
+        c.beginPath(); c.arc(42, -26, 3.5, 0, Math.PI * 2); c.fill();
 
         // Rear Fender (Full vs Shorty)
         c.fillStyle = bikeColor;
-        c.strokeStyle = 'rgba(255,255,255,0.22)';
-        c.lineWidth = 1;
+        c.strokeStyle = 'rgba(255,255,255,0.26)';
+        c.lineWidth = 1.1;
         c.beginPath();
         if (rearFender === 'short') {
-          c.moveTo(14, -55); c.lineTo(-4, -57); c.lineTo(10, -50);
+          c.moveTo(14, -56); c.lineTo(-4, -59); c.lineTo(10, -51);
         } else {
-          c.moveTo(14, -55); c.lineTo(-18, -59); c.lineTo(8, -48);
+          c.moveTo(14, -56); c.lineTo(-20, -61); c.lineTo(8, -49);
         }
         c.closePath(); c.fill(); c.stroke();
 
-        // Seat
+        // Ribbed Light Bee Seat
         c.fillStyle = seatColor || '#09090b';
-        c.strokeStyle = 'rgba(255,255,255,0.2)';
-        c.beginPath(); c.roundRect(10, -61, 34, 6.5, 3); c.fill(); c.stroke();
+        c.strokeStyle = 'rgba(255,255,255,0.22)';
+        c.beginPath(); c.roundRect(9, -62, 35, 7, 3.5); c.fill(); c.stroke();
       } else {
-        // --- STARK VARG EX / ULTRA BEE / TALARIA MX BODYWORK ---
-        c.fillStyle = '#18181b';
-        c.beginPath(); c.roundRect(35, -56, 31, 32, 4); c.fill();
-        c.fillStyle = '#71717a';
-        c.beginPath(); c.arc(43, -26, 8.5, 0, Math.PI * 2); c.fill();
+        // --- STARK VARG EX / SUR-RON ULTRA BEE / TALARIA STING R MX4 ---
+        // Carbon / Cast Aluminum Battery & Mid-Drive Motor Core
+        c.fillStyle = isTalaria ? '#27272a' : '#18181b';
+        c.strokeStyle = '#3f3f46';
+        c.lineWidth = 1.2;
+        c.beginPath(); c.roundRect(35, -58, 33, 34, 4); c.fill(); c.stroke();
 
-        // Rear Tail & Shroud Plastics
+        // Motor / Gearbox Case
+        c.fillStyle = isTalaria ? '#cbd5e1' : '#71717a';
+        c.beginPath(); c.arc(44, -27, 9.5, 0, Math.PI * 2); c.fill();
+        c.fillStyle = '#27272a';
+        c.beginPath(); c.arc(44, -27, 4.2, 0, Math.PI * 2); c.fill();
+
+        // Aluminum Perimeter Frame Spar
+        c.strokeStyle = isUltraBee ? '#a1a1aa' : '#52525b';
+        c.lineWidth = 5;
+        c.beginPath(); c.moveTo(38, -26); c.lineTo(71, -72); c.stroke();
+
+        // Skid Plate
+        c.strokeStyle = '#9ca3af';
+        c.lineWidth = 3;
+        c.beginPath(); c.moveTo(40, -21); c.lineTo(66, -23); c.lineTo(72, -31); c.stroke();
+
+        // Rear Tail & Side Number Plate Plastics
         c.fillStyle = bikeColor;
-        c.strokeStyle = 'rgba(255,255,255,0.18)';
-        c.lineWidth = 1;
+        c.strokeStyle = 'rgba(255,255,255,0.22)';
+        c.lineWidth = 1.1;
         c.beginPath();
-        const tailX = rearFender === 'short' ? -2 : -22;
-        c.moveTo(tailX, -57);
-        c.lineTo(36, -57);
-        c.lineTo(70, -70);
-        c.lineTo(68, -48);
-        c.lineTo(44, -42);
-        c.lineTo(14, -49);
+        const tailX = rearFender === 'short' ? -2 : -24;
+        c.moveTo(tailX, -59);
+        c.lineTo(38, -59);
+        c.lineTo(73, -72);
+        c.lineTo(74, -50);
+        c.lineTo(48, -42);
+        c.lineTo(14, -50);
         c.closePath();
         c.fill();
         c.stroke();
 
-        // Gripper Seat
+        // Sharp Radiator Shroud Accent Graphic
+        c.fillStyle = 'rgba(255,255,255,0.22)';
+        c.beginPath();
+        c.moveTo(46, -57); c.lineTo(70, -68); c.lineTo(68, -57); c.lineTo(48, -49);
+        c.closePath();
+        c.fill();
+
+        // Side Number Plate
+        c.fillStyle = '#f8fafc';
+        c.beginPath();
+        c.moveTo(6, -55); c.lineTo(30, -56); c.lineTo(27, -46); c.lineTo(11, -48);
+        c.closePath();
+        c.fill();
+
+        // Ribbed Gripper Seat
         c.fillStyle = seatColor || '#09090b';
-        c.beginPath(); c.roundRect(8, -62, 42, 6.5, 3); c.fill();
+        c.strokeStyle = 'rgba(255,255,255,0.18)';
+        c.beginPath();
+        c.moveTo(6, -60);
+        c.quadraticCurveTo(26, -63, 52, -66);
+        c.lineTo(50, -58);
+        c.lineTo(8, -57);
+        c.closePath();
+        c.fill();
+        c.stroke();
       }
 
-      // Inverted Front Forks (with compression)
-      const headX = bikeId === 'lightbee' ? 66 : 70;
-      const headY = bikeId === 'lightbee' ? -70 : -74;
-      c.strokeStyle = forkColor || '#b47b38';
-      c.lineWidth = 6.2;
-      c.beginPath(); c.moveTo(headX, headY + forkComp * 0.4); c.lineTo(wb, -wheelR); c.stroke();
+      // Inverted Front Forks (Upper Tube + Triple Clamp + Chrome Stanchion + Fork Guard)
+      const headX = isLightBee ? 67 : 71;
+      const headY = isLightBee ? -71 : -76;
+      const compY = forkComp * 0.45;
 
-      // Lower Chrome Stanchion
-      c.strokeStyle = '#e5e7eb';
-      c.lineWidth = 3.2;
+      // Upper anodized fork tube
+      c.strokeStyle = forkColor || '#b47b38';
+      c.lineWidth = 7;
+      c.lineCap = 'round';
+      c.beginPath(); c.moveTo(headX, headY + compY); c.lineTo(headX + (wb - headX) * 0.68, headY + (-wheelR - headY) * 0.68); c.stroke();
+
+      // Lower chrome stanchion
+      c.strokeStyle = '#f1f5f9';
+      c.lineWidth = 4;
       c.beginPath();
       c.moveTo(headX + (wb - headX) * 0.6, headY + (-wheelR - headY) * 0.6);
       c.lineTo(wb, -wheelR);
       c.stroke();
 
+      // Fork guard & front caliper
+      c.strokeStyle = '#f8fafc';
+      c.lineWidth = 3;
+      c.beginPath();
+      c.moveTo(wb - 7, -wheelR - 18); c.lineTo(wb - 3, -wheelR - 2);
+      c.stroke();
+      c.fillStyle = '#52525b';
+      c.fillRect(wb - 11, -wheelR - 5, 7, 8);
+
+      // Triple Clamps
+      c.fillStyle = '#18181b';
+      c.fillRect(headX - 4, headY - 2, 10, 5);
+      c.fillRect(headX, headY + 10, 10, 4.5);
+
       // Front MX Fender (Optional)
       if (frontFender) {
         c.fillStyle = bikeColor;
-        c.strokeStyle = 'rgba(255,255,255,0.22)';
-        c.lineWidth = 1;
+        c.strokeStyle = 'rgba(255,255,255,0.24)';
+        c.lineWidth = 1.1;
         c.beginPath();
-        c.moveTo(headX + 4, headY + 10);
-        c.quadraticCurveTo(headX + 24, headY + 4, wb + 10, headY + 18);
-        c.lineTo(headX + 6, headY + 16);
+        c.moveTo(headX + 4, headY + 12);
+        c.quadraticCurveTo(headX + 26, headY + 4, wb + 13, headY + 19);
+        c.lineTo(headX + 6, headY + 18);
         c.closePath();
         c.fill();
         c.stroke();
       }
 
-      // Baja LED Headlight Pod
+      // Front Number Plate & Baja LED Headlight Pod
       c.fillStyle = '#18181b';
-      c.fillRect(headX + 1, headY - 2, 7, 11);
+      c.beginPath(); c.roundRect(headX + 2, headY - 4, 8, 14, 2); c.fill();
       c.fillStyle = headlightColor || '#fef08a';
-      c.fillRect(headX + 6, headY, 3.5, 7);
+      c.fillRect(headX + 7, headY - 1, 4, 8);
 
-      // Handlebars & Grips
-      c.strokeStyle = '#27272a';
-      c.lineWidth = 4;
-      c.beginPath(); c.moveTo(headX, headY); c.lineTo(headX - 4, headY - 13); c.stroke();
-      c.fillStyle = '#111111';
-      c.beginPath(); c.arc(headX - 4, headY - 13, 3.2, 0, Math.PI * 2); c.fill();
+      // ProTaper Handlebars, Crossbar Pad & Grips
+      c.strokeStyle = '#18181b';
+      c.lineWidth = 4.2;
+      c.beginPath(); c.moveTo(headX, headY); c.lineTo(headX - 5, headY - 14); c.stroke();
+      c.fillStyle = bikeColor;
+      c.beginPath(); c.arc(headX - 5, headY - 14, 4, 0, Math.PI * 2); c.fill();
+      c.fillStyle = '#09090b';
+      c.beginPath(); c.arc(headX - 5, headY - 14, 2.2, 0, Math.PI * 2); c.fill();
     }
 
     function drawRiderOnBike(c, opts) {
       const { rider, activeStunt = 'none', stuntBlend = 0, pitchDeg = 0, bikeId = 'varg' } = opts;
-      const headX = bikeId === 'lightbee' ? 62 : 66;
-      const headY = bikeId === 'lightbee' ? -83 : -87;
+      const barX = bikeId === 'lightbee' ? 62 : 66;
+      const barY = bikeId === 'lightbee' ? -85 : -90;
 
       const s = stuntBlend;
       const isSeatStand = activeStunt === 'seatstand';
@@ -4205,115 +4441,267 @@
       const isKneeKnock = activeStunt === 'kneeknocker';
       const isLegSwag = activeStunt === 'legswag';
 
-      const hipX = 22 + (isSeatStand ? 6 * s : 0);
-      const hipY = -62 - (isSeatStand ? 24 * s : 0);
-      const shX = 34 + (isSeatStand ? 4 * s : isNoHander ? -4 * s : 0);
-      const shY = hipY - 27;
+      const hipX = 23 + (isSeatStand ? 7 * s : 0);
+      const hipY = -63 - (isSeatStand ? 26 * s : 0);
+      const shX = 35 + (isSeatStand ? 4 * s : isNoHander ? -6 * s : 0);
+      const shY = hipY - 29;
 
-      let footX = 40;
+      let footX = 41;
       let footY = -22;
-      let kneeX = 48;
-      let kneeY = -42;
+      let kneeX = 50;
+      let kneeY = -43;
 
       if (isSeatStand) {
-        footX = 40 - 14 * s;
-        footY = -22 - 38 * s;
-        kneeX = 48 - 16 * s;
-        kneeY = -42 - 30 * s;
+        footX = 41 - 15 * s;
+        footY = -22 - 40 * s;
+        kneeX = 50 - 18 * s;
+        kneeY = -43 - 32 * s;
       } else if (isKneeKnock) {
-        kneeX = 48 - 22 * s;
-        kneeY = -42 - 19 * s;
-        footX = 40 - 20 * s;
-        footY = -22 - 30 * s;
+        kneeX = 50 - 24 * s;
+        kneeY = -43 - 21 * s;
+        footX = 41 - 22 * s;
+        footY = -22 - 32 * s;
       } else if (isLegSwag) {
-        kneeX = 48 + 14 * s;
-        kneeY = -42 - 4 * s;
-        footX = 40 + 26 * s;
-        footY = -22 - 12 * s;
+        kneeX = 50 + 16 * s;
+        kneeY = -43 - 5 * s;
+        footX = 41 + 28 * s;
+        footY = -22 - 13 * s;
       }
 
-      // Pants / Shorts
-      const pantsCol = rider.type === 'santa' ? '#dc2626' : (rider.pantsColor || '#98c3f0');
+      const isSanta = rider.type === 'santa';
+      const topCol = isSanta ? '#dc2626' : (rider.topColor || '#ffffff');
+      const printCol = isSanta ? '#ffffff' : (rider.printColor || '#ff94fb');
+      const pantsCol = isSanta ? '#dc2626' : (rider.pantsColor || '#98c3f0');
+      const longSleeve = isSanta || rider.top === 'hoodie' || rider.top === 'techfleece' || rider.top === 'trackjacket';
+
+      // --- BACK ARM (for realistic 2-arm depth on One-Hander & No-Hander) ---
+      let backHandX = barX;
+      let backHandY = barY;
+      if (isNoHander) {
+        backHandX = barX + (shX - 20 - barX) * s;
+        backHandY = barY + (shY - 10 - barY) * s;
+      }
+      c.strokeStyle = longSleeve ? topCol : '#c69363';
+      c.lineWidth = 6.2;
+      c.lineCap = 'round';
+      c.beginPath();
+      c.moveTo(shX + 2, shY + 1);
+      c.lineTo((shX + backHandX) * 0.5 + 3, (shY + backHandY) * 0.5 + 4);
+      c.lineTo(backHandX, backHandY);
+      c.stroke();
+
+      // --- PANTS / SHORTS / STACKED FLARES ---
       const isShorts = rider.pants === 'jorts' || rider.pants === 'shorts';
-      const legWidth = rider.pants === 'baggy' || rider.pants === 'flares' ? 12 : 9.5;
+      const isBaggy = rider.pants === 'baggy' || rider.pants === 'flares';
+      const thighW = isBaggy ? 13 : 10.5;
 
       c.strokeStyle = pantsCol;
-      c.lineWidth = legWidth;
+      c.lineWidth = thighW;
       c.lineCap = 'round';
       c.beginPath(); c.moveTo(hipX, hipY); c.lineTo(kneeX, kneeY); c.stroke();
 
-      c.strokeStyle = isShorts ? '#d4a373' : pantsCol;
-      c.lineWidth = isShorts ? 6.8 : (rider.pants === 'flares' ? 11.5 : 8.5);
-      c.beginPath(); c.moveTo(kneeX, kneeY); c.lineTo(footX, footY); c.stroke();
-
-      // Sneaker
-      c.fillStyle = '#111111';
-      c.fillRect(footX - 5, footY - 3, 14, 6);
-      c.fillStyle = '#ffffff';
-      c.fillRect(footX - 5, footY + 1, 14, 2);
-
-      // Top / Hoodie / Jacket
-      const topCol = rider.type === 'santa' ? '#dc2626' : (rider.topColor || '#ffffff');
-      c.strokeStyle = topCol;
-      c.lineWidth = rider.top === 'hoodie' || rider.top === 'oversized' ? 16 : 14;
-      c.beginPath(); c.moveTo(hipX, hipY); c.lineTo(shX, shY); c.stroke();
-
-      // Print accent
-      c.fillStyle = rider.type === 'santa' ? '#ffffff' : (rider.printColor || '#ff94fb');
-      c.beginPath();
-      c.arc((hipX + shX) * 0.5 - 2, (hipY + shY) * 0.5, 3.4, 0, Math.PI * 2);
-      c.fill();
-
-      // Arms
-      let handX = headX;
-      let handY = headY;
-      if (isNoHander) {
-        handX = headX + (shX - 18 - headX) * s;
-        handY = headY + (shY - 12 - headY) * s;
-      } else if (isOneHander) {
-        handX = headX + (shX - 10 - headX) * s;
-        handY = headY + (shY - 22 - headY) * s;
+      if (isShorts) {
+        // Bare lower leg + white crew sock
+        c.strokeStyle = '#d4a373';
+        c.lineWidth = 7;
+        c.beginPath(); c.moveTo(kneeX, kneeY); c.lineTo(footX, footY); c.stroke();
+        c.strokeStyle = '#ffffff';
+        c.lineWidth = 7.4;
+        c.beginPath();
+        c.moveTo(kneeX + (footX - kneeX) * 0.62, kneeY + (footY - kneeY) * 0.62);
+        c.lineTo(footX, footY);
+        c.stroke();
+      } else {
+        c.strokeStyle = pantsCol;
+        c.lineWidth = rider.pants === 'flares' ? 12.5 : isBaggy ? 11.5 : 9;
+        c.beginPath(); c.moveTo(kneeX, kneeY); c.lineTo(footX, footY); c.stroke();
+        if (rider.pants === 'flares') {
+          // Wide stacked flare cuff over sneaker
+          c.fillStyle = pantsCol;
+          c.beginPath();
+          c.moveTo(footX - 7, footY - 10);
+          c.lineTo(footX + 7, footY - 10);
+          c.lineTo(footX + 9, footY + 1);
+          c.lineTo(footX - 9, footY + 1);
+          c.closePath();
+          c.fill();
+        }
       }
 
-      const longSleeve = rider.top === 'hoodie' || rider.top === 'techfleece' || rider.top === 'trackjacket' || rider.type === 'santa';
+      // Detailed Skate Sneaker
+      c.fillStyle = '#111111';
+      c.beginPath(); c.roundRect(footX - 6, footY - 4, 16, 7, 2.5); c.fill();
+      c.fillStyle = '#ffffff';
+      c.fillRect(footX - 6, footY + 1.2, 16, 2.2);
+      c.fillRect(footX - 1, footY - 2.5, 5, 1.8);
+
+      // --- TORSO & LAYERED TOP STYLES ---
+      const torsoW = (rider.top === 'oversized' || rider.top === 'hoodie') ? 17.5 : 15;
+      c.strokeStyle = topCol;
+      c.lineWidth = torsoW;
+      c.lineCap = 'round';
+      c.beginPath(); c.moveTo(hipX, hipY); c.lineTo(shX, shY); c.stroke();
+
+      // Subtle torso outline for white/light tops
+      c.strokeStyle = 'rgba(0,0,0,0.22)';
+      c.lineWidth = 1;
+      c.beginPath(); c.moveTo(hipX - 6, hipY + 3); c.lineTo(shX - 7, shY); c.stroke();
+
+      // Hoodie hood behind neck
+      if (rider.top === 'hoodie' || isSanta) {
+        c.fillStyle = topCol;
+        c.beginPath(); c.arc(shX - 7, shY - 3, 6.5, 0, Math.PI * 2); c.fill();
+      }
+
+      // Top Print / Seam Details
+      const midX = (hipX + shX) * 0.5;
+      const midY = (hipY + shY) * 0.5;
+      if (isSanta) {
+        c.fillStyle = '#111111';
+        c.fillRect(hipX - 7, hipY - 5, 16, 4.5);
+        c.fillStyle = '#fbbf24';
+        c.fillRect(hipX + 1, hipY - 5, 5, 4.5);
+      } else if (rider.top === 'hearttee') {
+        c.fillStyle = printCol;
+        c.beginPath();
+        c.arc(midX - 2, midY - 1, 2.6, 0, Math.PI * 2);
+        c.arc(midX + 2, midY - 1, 2.6, 0, Math.PI * 2);
+        c.lineTo(midX, midY + 4.5);
+        c.closePath();
+        c.fill();
+      } else if (rider.top === 'worldbadge') {
+        c.fillStyle = printCol;
+        c.beginPath(); c.arc(midX, midY, 4.2, 0, Math.PI * 2); c.fill();
+        c.strokeStyle = '#ffffff';
+        c.lineWidth = 0.9;
+        c.beginPath(); c.arc(midX, midY, 4.2, 0, Math.PI * 2); c.stroke();
+      } else if (rider.top === 'techfleece') {
+        c.strokeStyle = '#18181b';
+        c.lineWidth = 2;
+        c.beginPath(); c.moveTo(shX - 5, shY + 5); c.lineTo(midX + 4, midY); c.lineTo(hipX + 4, hipY); c.stroke();
+      } else if (rider.top === 'trackjacket') {
+        c.strokeStyle = printCol;
+        c.lineWidth = 2.4;
+        c.beginPath(); c.moveTo(shX - 4, shY); c.lineTo(hipX - 4, hipY); c.stroke();
+      } else {
+        c.fillStyle = printCol;
+        c.beginPath(); c.roundRect(midX - 4, midY - 3, 8, 6, 2); c.fill();
+      }
+
+      // --- FRONT ARM & GLOVE ---
+      let handX = barX;
+      let handY = barY;
+      if (isNoHander) {
+        handX = barX + (shX - 18 - barX) * s;
+        handY = barY + (shY - 14 - barY) * s;
+      } else if (isOneHander) {
+        handX = barX + (shX - 12 - barX) * s;
+        handY = barY + (shY - 26 - barY) * s;
+      }
+
+      const elbX = (shX + handX) * 0.5 - (isOneHander || isNoHander ? 2 : 3);
+      const elbY = (shY + handY) * 0.5 + 5;
+
+      // Upper sleeve
+      c.strokeStyle = topCol;
+      c.lineWidth = 8.2;
+      c.beginPath(); c.moveTo(shX, shY); c.lineTo(shX + (elbX - shX) * 0.65, shY + (elbY - shY) * 0.65); c.stroke();
+      // Forearm
       c.strokeStyle = longSleeve ? topCol : '#d4a373';
       c.lineWidth = 6.5;
-      c.beginPath(); c.moveTo(shX, shY); c.lineTo(handX, handY); c.stroke();
+      c.beginPath();
+      c.moveTo(shX + (elbX - shX) * 0.55, shY + (elbY - shY) * 0.55);
+      c.lineTo(elbX, elbY);
+      c.lineTo(handX, handY);
+      c.stroke();
 
-      // Level Forward-Facing Head (counter-rotated against bike wheelie pitch)
+      // Track jacket sleeve stripe
+      if (rider.top === 'trackjacket') {
+        c.strokeStyle = printCol;
+        c.lineWidth = 1.6;
+        c.beginPath(); c.moveTo(shX, shY - 2); c.lineTo(elbX, elbY - 2); c.lineTo(handX, handY - 2); c.stroke();
+      }
+
+      // Moto Glove
+      c.fillStyle = '#18181b';
+      c.beginPath(); c.arc(handX, handY, 3.6, 0, Math.PI * 2); c.fill();
+
+      // --- LEVEL FORWARD-FACING HEAD (counter-rotated against bike wheelie pitch) ---
       c.save();
-      c.translate(shX + 4, shY - 13);
+      c.translate(shX + 4, shY - 14);
       c.rotate((pitchDeg * Math.PI) / 180);
 
-      // Base head / skin / balaclava
+      // Neck & Base Head / Balaclava
       c.fillStyle = rider.skiMask === 'balaclava' ? (rider.skiMaskColor || '#000000') : '#d4a373';
-      c.beginPath(); c.arc(0, 0, 9.5, 0, Math.PI * 2); c.fill();
+      c.fillRect(-3.5, 4, 7, 7);
+      c.beginPath(); c.arc(0, 0, 9.8, 0, Math.PI * 2); c.fill();
 
       if (rider.skiMask === 'balaclava') {
         c.fillStyle = '#d4a373';
-        c.fillRect(2, -3, 6.5, 3);
+        c.beginPath(); c.roundRect(1.5, -3.5, 7.5, 3.6, 1.5); c.fill();
       }
 
-      // Helmet
-      const hCol = rider.type === 'santa' ? '#dc2626' : (rider.helmetColor || '#000000');
-      c.fillStyle = hCol;
-      if (rider.helmet === 'fullface') {
-        c.beginPath(); c.arc(0, -1, 10.8, 0, Math.PI * 2); c.fill();
-        // Peak & Visor
-        c.fillStyle = hCol;
-        c.beginPath(); c.moveTo(4, -9); c.lineTo(15, -6); c.lineTo(6, -4); c.closePath(); c.fill();
-        c.fillStyle = rider.visorColor || '#ffffff';
-        c.fillRect(3, -5, 7.5, 4.2);
-      } else {
-        c.beginPath(); c.arc(0, -2, 10.6, Math.PI, 0); c.fill();
-        c.fillStyle = rider.visorColor || '#ffffff';
-        c.fillRect(2, -4, 7, 3.2);
-      }
-
-      if (rider.type === 'santa') {
+      // Santa Beard
+      if (isSanta) {
         c.fillStyle = '#ffffff';
-        c.beginPath(); c.arc(-10, -8, 3.5, 0, Math.PI * 2); c.fill();
-        c.fillRect(-10, -3, 20, 3);
+        c.beginPath();
+        c.moveTo(1, 1); c.lineTo(10, 2); c.lineTo(7, 11); c.lineTo(-1, 8);
+        c.closePath();
+        c.fill();
+      }
+
+      // Helmet Styles (Full Face, Half Shell, Skate Lid, German Half)
+      const hCol = isSanta ? '#dc2626' : (rider.helmetColor || '#000000');
+      const vCol = rider.visorColor || '#ffffff';
+
+      if (isSanta) {
+        // Santa Hat
+        c.fillStyle = '#dc2626';
+        c.beginPath();
+        c.moveTo(-10, -4); c.quadraticCurveTo(0, -18, 10, -4);
+        c.lineTo(-14, -12);
+        c.closePath();
+        c.fill();
+        c.fillStyle = '#ffffff';
+        c.beginPath(); c.roundRect(-11, -6, 22, 4.5, 2.2); c.fill();
+        c.beginPath(); c.arc(-14, -11, 3.8, 0, Math.PI * 2); c.fill();
+      } else if (rider.helmet === 'fullface') {
+        // Full-Face MX Helmet + Chin Bar + Peak + Goggles
+        c.fillStyle = hCol;
+        c.strokeStyle = 'rgba(255,255,255,0.22)';
+        c.lineWidth = 1;
+        c.beginPath(); c.arc(-0.5, -1, 11.2, 0, Math.PI * 2); c.fill(); c.stroke();
+        // Chin bar jutting forward
+        c.beginPath();
+        c.moveTo(4, 1); c.lineTo(13.5, 2.5); c.lineTo(11.5, 8.5); c.lineTo(2, 9);
+        c.closePath();
+        c.fill();
+        // MX Visor Peak
+        c.beginPath();
+        c.moveTo(3, -10.5); c.lineTo(16.5, -6.5); c.lineTo(7, -4.5);
+        c.closePath();
+        c.fill();
+        // Mirrored Goggles / Visor
+        c.fillStyle = vCol;
+        c.beginPath(); c.roundRect(2.5, -5.5, 8.8, 5.2, 1.8); c.fill();
+      } else if (rider.helmet === 'halfshell') {
+        c.fillStyle = hCol;
+        c.beginPath(); c.arc(0, -1.5, 11, Math.PI * 0.92, Math.PI * 0.08); c.closePath(); c.fill();
+        c.fillStyle = vCol;
+        c.beginPath(); c.roundRect(2, -4.5, 8, 4.2, 1.5); c.fill();
+      } else if (rider.helmet === 'skatelid') {
+        c.fillStyle = hCol;
+        c.beginPath(); c.arc(0, -2, 11.2, Math.PI * 0.95, 0); c.lineTo(10, -2); c.closePath(); c.fill();
+        c.fillStyle = 'rgba(255,255,255,0.25)';
+        c.fillRect(-3, -10, 4, 2);
+      } else {
+        // German half helmet
+        c.fillStyle = hCol;
+        c.beginPath();
+        c.moveTo(-12, 0); c.quadraticCurveTo(-11, -12, 0, -12); c.quadraticCurveTo(10, -12, 12, -2);
+        c.lineTo(13, -1); c.lineTo(-13, 1);
+        c.closePath();
+        c.fill();
       }
       c.restore();
     }
@@ -4367,36 +4755,47 @@
     function drawWalkingRider(x, groundY) {
       const swing = Math.sin(state.walker.walkCycle) * 10;
       const r = state.rider;
+      const isSanta = r.type === 'santa';
+      const topCol = isSanta ? '#dc2626' : (r.topColor || '#ffffff');
+      const pantsCol = isSanta ? '#dc2626' : (r.pantsColor || '#98c3f0');
+      const longSleeve = isSanta || r.top === 'hoodie' || r.top === 'techfleece' || r.top === 'trackjacket';
+
       ctx.save();
       ctx.translate(x, groundY);
       ctx.scale(state.walker.facing, 1);
 
       // Shadow
-      ctx.fillStyle = 'rgba(0,0,0,0.32)';
-      ctx.beginPath(); ctx.ellipse(0, 2, 16, 4.5, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = 'rgba(0,0,0,0.34)';
+      ctx.beginPath(); ctx.ellipse(0, 2, 17, 4.5, 0, 0, Math.PI * 2); ctx.fill();
 
-      // Legs
-      ctx.strokeStyle = r.pantsColor || '#98c3f0';
-      ctx.lineWidth = 8.5;
+      // Legs + Sneakers
+      ctx.strokeStyle = pantsCol;
+      ctx.lineWidth = 9.5;
       ctx.lineCap = 'round';
       ctx.beginPath(); ctx.moveTo(0, -34); ctx.lineTo(swing, -4); ctx.stroke();
       ctx.beginPath(); ctx.moveTo(0, -34); ctx.lineTo(-swing, -4); ctx.stroke();
 
+      ctx.fillStyle = '#111111';
+      ctx.fillRect(swing - 5, -5, 13, 5.5);
+      ctx.fillRect(-swing - 5, -5, 13, 5.5);
+
       // Torso
-      ctx.strokeStyle = r.topColor || '#ffffff';
-      ctx.lineWidth = 14;
+      ctx.strokeStyle = topCol;
+      ctx.lineWidth = 15;
       ctx.beginPath(); ctx.moveTo(0, -36); ctx.lineTo(0, -64); ctx.stroke();
 
       // Arms
-      ctx.strokeStyle = '#d4a373';
-      ctx.lineWidth = 6;
+      ctx.strokeStyle = longSleeve ? topCol : '#d4a373';
+      ctx.lineWidth = 6.5;
       ctx.beginPath(); ctx.moveTo(0, -60); ctx.lineTo(-swing * 0.9, -40); ctx.stroke();
 
       // Head & Helmet
-      ctx.fillStyle = r.helmetColor || '#000000';
-      ctx.beginPath(); ctx.arc(0, -76, 10, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = r.skiMask === 'balaclava' ? (r.skiMaskColor || '#000000') : '#d4a373';
+      ctx.beginPath(); ctx.arc(0, -76, 9.5, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = isSanta ? '#dc2626' : (r.helmetColor || '#000000');
+      ctx.beginPath(); ctx.arc(0, -77, 10.8, 0, Math.PI * 2); ctx.fill();
       ctx.fillStyle = r.visorColor || '#ffffff';
-      ctx.fillRect(3, -79, 7, 4);
+      ctx.fillRect(3, -80, 7.5, 4.2);
       ctx.restore();
     }
 
