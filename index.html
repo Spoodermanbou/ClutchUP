@@ -511,6 +511,23 @@
               </button>
             </div>
           </div>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <div class="text-[10px] font-extrabold uppercase tracking-widest text-white/40 mb-2">FRONT FENDER</div>
+              <div class="grid grid-cols-2 gap-1.5" id="frontFenderPicker">
+                <button data-front-fender="on" class="front-fender-opt py-2 rounded-xl border border-red-500 bg-white/[0.08] font-bold text-[11px]">MX On</button>
+                <button data-front-fender="off" class="front-fender-opt py-2 rounded-xl border border-white/15 bg-white/[0.03] font-bold text-[11px]">None</button>
+              </div>
+            </div>
+            <div>
+              <div class="text-[10px] font-extrabold uppercase tracking-widest text-white/40 mb-2">REAR FENDER</div>
+              <div class="grid grid-cols-2 gap-1.5" id="rearFenderPicker">
+                <button data-rear-fender="full" class="rear-fender-opt py-2 rounded-xl border border-red-500 bg-white/[0.08] font-bold text-[11px]">Full</button>
+                <button data-rear-fender="short" class="rear-fender-opt py-2 rounded-xl border border-white/15 bg-white/[0.03] font-bold text-[11px]">Shorty</button>
+              </div>
+            </div>
+          </div>
         </div>
 
         <!-- TAB 3: PAINT -->
@@ -951,7 +968,9 @@
         defaultColor: '#dc2626',
         defaultFork: '#b47b38',
         defaultRim: '#3f3f46',
-        defaultPowerIdx: 2
+        defaultPowerIdx: 2,
+        defaultFrontFender: true,
+        defaultRearFender: 'full'
       },
       lightbee: {
         title: 'SUR-RON LIGHT BEE X',
@@ -960,7 +979,9 @@
         defaultColor: '#18181b',
         defaultFork: '#27272a',
         defaultRim: '#3f3f46',
-        defaultPowerIdx: 0
+        defaultPowerIdx: 0,
+        defaultFrontFender: false,
+        defaultRearFender: 'short'
       },
       ultrabee: {
         title: 'SUR-RON ULTRA BEE',
@@ -969,7 +990,9 @@
         defaultColor: '#65a30d',
         defaultFork: '#b47b38',
         defaultRim: '#eab308',
-        defaultPowerIdx: 1
+        defaultPowerIdx: 1,
+        defaultFrontFender: true,
+        defaultRearFender: 'full'
       },
       talaria: {
         title: 'TALARIA STING R MX4',
@@ -978,7 +1001,9 @@
         defaultColor: '#0284c7',
         defaultFork: '#cbd5e1',
         defaultRim: '#38bdf8',
-        defaultPowerIdx: 1
+        defaultPowerIdx: 1,
+        defaultFrontFender: true,
+        defaultRearFender: 'full'
       }
     };
 
@@ -1041,6 +1066,8 @@
       rimColor: '#3f3f46',
       seatColor: '#09090b',
       headlightColor: '#fef08a',
+      frontFender: true,
+      rearFender: 'full',
       rider: {
         type: 'default',
         helmet: 'halfshell',
@@ -1060,7 +1087,7 @@
       buildSlots: [
         {
           label: '1 • Varg', bikeModel: 'varg', bikeColor: '#dc2626', forkColor: '#b47b38', rimColor: '#3f3f46',
-          seatColor: '#09090b', headlightColor: '#fef08a', powerModeIdx: 2,
+          seatColor: '#09090b', headlightColor: '#fef08a', frontFender: true, rearFender: 'full', powerModeIdx: 2,
           rider: {
             type: 'default', helmet: 'halfshell', helmetColor: '#0c0c0e', visorColor: '#ffffff',
             skiMask: 'balaclava', skiMaskColor: '#0c0c0e', top: 'hearttee', topColor: '#ffffff',
@@ -1653,6 +1680,20 @@
           : 'fork-opt py-2.5 px-3 rounded-xl border border-white/15 bg-white/[0.03] font-bold text-xs flex items-center gap-2';
       });
 
+      document.querySelectorAll('.front-fender-opt').forEach((btn) => {
+        const active = (btn.dataset.frontFender === 'on') === state.frontFender;
+        btn.className = active
+          ? 'front-fender-opt py-2 rounded-xl border border-red-500 bg-white/[0.08] font-bold text-[11px]'
+          : 'front-fender-opt py-2 rounded-xl border border-white/15 bg-white/[0.03] font-bold text-[11px]';
+      });
+
+      document.querySelectorAll('.rear-fender-opt').forEach((btn) => {
+        const active = btn.dataset.rearFender === state.rearFender;
+        btn.className = active
+          ? 'rear-fender-opt py-2 rounded-xl border border-red-500 bg-white/[0.08] font-bold text-[11px]'
+          : 'rear-fender-opt py-2 rounded-xl border border-white/15 bg-white/[0.03] font-bold text-[11px]';
+      });
+
       document.querySelectorAll('.color-opt').forEach((btn) => {
         const active = btn.dataset.color === state.bikeColor;
         btn.classList.toggle('border-red-500', active);
@@ -1735,6 +1776,8 @@
         state.forkColor = meta.defaultFork;
         state.rimColor = meta.defaultRim;
         state.powerModeIdx = meta.defaultPowerIdx;
+        state.frontFender = meta.defaultFrontFender !== undefined ? meta.defaultFrontFender : true;
+        state.rearFender = meta.defaultRearFender || 'full';
         updatePowerModeUI();
         syncGarageUI();
       });
@@ -1758,6 +1801,8 @@
         rimColor: state.rimColor,
         seatColor: state.seatColor,
         headlightColor: state.headlightColor,
+        frontFender: state.frontFender,
+        rearFender: state.rearFender,
         rider: { ...state.rider },
         powerModeIdx: state.powerModeIdx
       };
@@ -1773,6 +1818,8 @@
       state.rimColor = slot.rimColor;
       state.seatColor = slot.seatColor;
       state.headlightColor = slot.headlightColor;
+      state.frontFender = slot.frontFender !== undefined ? slot.frontFender : true;
+      state.rearFender = slot.rearFender || 'full';
       if (slot.rider) state.rider = { ...slot.rider };
       state.powerModeIdx = slot.powerModeIdx;
       updatePowerModeUI();
@@ -1789,6 +1836,8 @@
         rimColor: state.rimColor,
         seatColor: state.seatColor,
         headlightColor: state.headlightColor,
+        frontFender: state.frontFender,
+        rearFender: state.rearFender,
         rider: { ...state.rider },
         powerModeIdx: state.powerModeIdx
       };
@@ -1806,6 +1855,12 @@
     });
     document.querySelectorAll('.fork-opt').forEach((btn) => {
       btn.addEventListener('click', () => { state.forkColor = btn.dataset.fork; syncGarageUI(); });
+    });
+    document.querySelectorAll('.front-fender-opt').forEach((btn) => {
+      btn.addEventListener('click', () => { state.frontFender = btn.dataset.frontFender === 'on'; syncGarageUI(); });
+    });
+    document.querySelectorAll('.rear-fender-opt').forEach((btn) => {
+      btn.addEventListener('click', () => { state.rearFender = btn.dataset.rearFender; syncGarageUI(); });
     });
     document.querySelectorAll('.color-opt').forEach((btn) => {
       btn.addEventListener('click', () => { state.bikeColor = btn.dataset.color; syncGarageUI(); });
@@ -2465,6 +2520,8 @@
         bikeColor = '#dc2626', forkColor = '#b47b38', rimColor = '#3f3f46',
         seatColor = '#09090b', headlightColor = '#fef08a',
         rider = state.rider, bikeModel = 'varg',
+        frontFender = (bikeModel !== 'lightbee'),
+        rearFender = (bikeModel === 'lightbee' ? 'short' : 'full'),
         activeStunt = 'none', stuntBlend = 0, stuntTimer = 0,
         leanInput = 0, pitchLag = 0, landingSquash = 0,
         airY = 0, showRider = true, layFlatBlend = 0, scale = 1, nameTag = null
@@ -2571,16 +2628,16 @@
         c.moveTo(23, sp.seatY + 12);
         c.lineTo(39, sp.seatY + 12);
         c.stroke();
-
-        // 2. Upright 60V Battery Pack tucked cleanly inside the twin spars
-        c.fillStyle = '#27272a';
-        c.strokeStyle = '#52525b';
-        c.lineWidth = 1.2;
+        // Rear Light Bee Fender + Mini Side Plate (Shorty or Full)
+        const lbRearTip = rearFender === 'short' ? 1 : -16;
+        const lbRearBot = rearFender === 'short' ? 4 : -10;
         c.beginPath();
-        c.moveTo(pegX + 4, pegY - 9);
-        c.lineTo(pegX + 19, pegY - 9);
-        c.lineTo(sp.headX - 3, sp.headY + 9);
-        c.lineTo(sp.headX - 18, sp.headY + 9);
+        c.moveTo(lbRearTip, sp.seatY + 3.5);
+        c.quadraticCurveTo((lbRearTip + 16) * 0.5, sp.seatY + 1.5, 16, sp.seatY + 2);
+        c.lineTo(30, sp.seatY + 5);
+        c.lineTo(24, sp.seatY + 11);
+        c.lineTo(10, sp.seatY + 7);
+        c.lineTo(lbRearBot, sp.seatY + 6.5);
         c.closePath();
         c.fill();
         c.stroke();
@@ -2718,12 +2775,13 @@
         c.stroke();
 
         // Rear Enduro Fender + Front Tank Shroud
+        const ubRearTip = rearFender === 'short' ? -7 : -20;
         c.fillStyle = bikeColor;
         c.beginPath();
-        c.moveTo(-20, sp.seatY + 2);
+        c.moveTo(ubRearTip, sp.seatY + 2);
         c.lineTo(14, sp.seatY + 2);
         c.lineTo(10, sp.seatY + 7);
-        c.lineTo(-14, sp.seatY + 6);
+        c.lineTo(ubRearTip + 6, sp.seatY + 6);
         c.closePath();
         c.fill();
 
@@ -2788,9 +2846,10 @@
         c.beginPath(); c.arc(pegX + 4, pegY - 5, 3.4, 0, Math.PI * 2); c.fill();
 
         // Talaria Tail & Compact Shroud
+        const talRearTip = rearFender === 'short' ? -5 : -17;
         c.fillStyle = bikeColor;
         c.beginPath();
-        c.moveTo(-17, sp.seatY + 3);
+        c.moveTo(talRearTip, sp.seatY + 3);
         c.lineTo(30, sp.seatY + 2);
         c.lineTo(sp.headX - 2, sp.headY + 7);
         c.lineTo(sp.headX - 5, sp.headY + 21);
@@ -2849,9 +2908,10 @@
         c.beginPath(); c.moveTo(pegX + 6, pegY - 12); c.quadraticCurveTo(pegX + 14, pegY - 17, pegX + 11, pegY - 25); c.stroke();
 
         // Clean Varg Tail Fender + Side Plate + Sweeping Radiator Shroud
+        const vargRearTip = rearFender === 'short' ? -8 : -22;
         c.fillStyle = bikeColor;
         c.beginPath();
-        c.moveTo(-22, sp.seatY + 2);
+        c.moveTo(vargRearTip, sp.seatY + 2);
         c.lineTo(36, sp.seatY + 2);
         c.lineTo(sp.headX - 2, sp.headY + 6);
         c.lineTo(sp.headX - 1, sp.headY + 23);
@@ -2907,18 +2967,20 @@
       c.fillRect(sp.headX - 3, sp.headY - 1, 8, 3.5);
       c.fillRect(sp.headX + 1, sp.headY + 10, 8, 3.5);
 
-      // High MX Front Fender (anchored cleanly to lower triple clamp)
-      const fenderY = sp.headY + 12;
-      c.fillStyle = bikeColor;
-      c.strokeStyle = 'rgba(255,255,255,0.16)';
-      c.lineWidth = 1;
-      c.beginPath();
-      c.moveTo(sp.headX + 5, fenderY);
-      c.quadraticCurveTo(sp.headX + 26, fenderY - 4, sp.headX + 43, fenderY + 9);
-      c.quadraticCurveTo(sp.headX + 24, fenderY + 2, sp.headX + 5, fenderY + 5);
-      c.closePath();
-      c.fill();
-      c.stroke();
+      // High MX Front Fender (optional — removed by default on Light Bee)
+      if (frontFender) {
+        const fenderY = sp.headY + 12;
+        c.fillStyle = bikeColor;
+        c.strokeStyle = 'rgba(255,255,255,0.16)';
+        c.lineWidth = 1;
+        c.beginPath();
+        c.moveTo(sp.headX + 5, fenderY);
+        c.quadraticCurveTo(sp.headX + 26, fenderY - 4, sp.headX + 43, fenderY + 9);
+        c.quadraticCurveTo(sp.headX + 24, fenderY + 2, sp.headX + 5, fenderY + 5);
+        c.closePath();
+        c.fill();
+        c.stroke();
+      }
 
       // Handlebars & Grips
       c.strokeStyle = '#27272a';
@@ -3535,6 +3597,8 @@
         rimColor: state.rimColor,
         seatColor: state.seatColor,
         headlightColor: state.headlightColor,
+        frontFender: state.frontFender,
+        rearFender: state.rearFender,
         rider: state.rider,
         bikeModel: state.bikeModel,
         showRider: isRiderTab,
@@ -3551,6 +3615,8 @@
         rimColor: state.rimColor,
         seatColor: state.seatColor,
         headlightColor: state.headlightColor,
+        frontFender: state.frontFender,
+        rearFender: state.rearFender,
         rider: state.rider,
         bikeModel: state.bikeModel,
         showRider: isRiderTab,
@@ -4392,6 +4458,8 @@
           rimColor: state.rimColor,
           seatColor: state.seatColor,
           headlightColor: state.headlightColor,
+          frontFender: state.frontFender,
+          rearFender: state.rearFender,
           rider: state.rider,
           bikeModel: state.bikeModel,
           showRider: false,
@@ -4411,6 +4479,8 @@
           rimColor: state.rimColor,
           seatColor: state.seatColor,
           headlightColor: state.headlightColor,
+          frontFender: state.frontFender,
+          rearFender: state.rearFender,
           rider: state.rider,
           bikeModel: state.bikeModel,
           activeStunt: b.activeStunt,
