@@ -58,42 +58,52 @@
     <div class="relative z-10 w-full max-w-xl px-7 sm:px-14 flex flex-col items-start pointer-events-auto">
       <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-500/20 border border-orange-400/40 text-orange-300 text-xs font-extrabold uppercase tracking-widest mb-3 backdrop-blur-md">
         <span class="w-2 h-2 rounded-full bg-orange-400 animate-pulse"></span>
-        Beach Blvd Ride-Out • Live
+        <span id="menuMapBadge">Beach Blvd Ride-Out • Live</span>
       </div>
 
       <h1 class="text-5xl sm:text-7xl font-black italic tracking-tighter leading-none text-white drop-shadow-[0_6px_24px_rgba(0,0,0,0.85)]">
         CLUTCH<span class="text-transparent bg-clip-text bg-gradient-to-r from-orange-400 via-amber-400 to-yellow-300">UP</span>
       </h1>
       <p class="mt-2.5 text-xs sm:text-sm font-semibold text-white/80 max-w-md hud-shadow">
-        Master realistic electric motor torque, hit the 12 o'clock balance point, and throw stunts down Beach Boulevard.
+        Master realistic electric motor torque, hit the 12 o'clock balance point, launch off street kickers, and throw stunts.
       </p>
 
-      <div class="mt-7 w-full max-w-xs flex flex-col gap-3">
-        <button id="btnMenuPlay" class="group w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-orange-500 via-amber-500 to-yellow-400 hover:brightness-110 text-gray-950 font-black text-base sm:text-lg uppercase tracking-wider shadow-[0_10px_28px_rgba(249,115,22,0.45)] flex items-center justify-between transition active:scale-95">
-          <span>Play</span>
-          <svg class="w-5 h-5 transform group-hover:translate-x-1 transition" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 5l7 7-7 7"/>
-          </svg>
+      <!-- MAP SELECTOR BAR -->
+      <div class="mt-5 w-full max-w-md">
+        <div class="text-[10px] font-extrabold uppercase tracking-widest text-white/55 mb-1.5 hud-shadow">SELECT SPOT</div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5" id="menuMapPicker">
+          <button data-map="beach" class="map-opt px-2.5 py-2 rounded-xl border border-orange-400 bg-orange-500/25 text-white font-extrabold text-[11px] text-left transition active:scale-95 backdrop-blur-md">
+            <div>Beach Blvd</div>
+            <div class="text-[9px] text-orange-200/80 font-semibold">Sunset Coast</div>
+          </button>
+          <button data-map="city" class="map-opt px-2.5 py-2 rounded-xl border border-white/15 bg-black/45 hover:bg-white/10 text-white/80 font-extrabold text-[11px] text-left transition active:scale-95 backdrop-blur-md">
+            <div>Midnight City</div>
+            <div class="text-[9px] text-white/55 font-semibold">Neon Highway</div>
+          </button>
+          <button data-map="canyon" class="map-opt px-2.5 py-2 rounded-xl border border-white/15 bg-black/45 hover:bg-white/10 text-white/80 font-extrabold text-[11px] text-left transition active:scale-95 backdrop-blur-md">
+            <div>SoCal Canyon</div>
+            <div class="text-[9px] text-white/55 font-semibold">Red Rock Pass</div>
+          </button>
+          <button data-map="stuntlot" class="map-opt px-2.5 py-2 rounded-xl border border-white/15 bg-black/45 hover:bg-white/10 text-white/80 font-extrabold text-[11px] text-left transition active:scale-95 backdrop-blur-md">
+            <div>Stunt Lot</div>
+            <div class="text-[9px] text-white/55 font-semibold">Industrial Yard</div>
+          </button>
+        </div>
+      </div>
+
+      <div class="mt-5 w-full max-w-xs flex flex-col gap-3">
+        <button id="btnMenuPlay" class="group w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-orange-500 to-amber-400 hover:from-orange-400 hover:to-amber-300 text-gray-950 font-black text-base uppercase tracking-wider shadow-[0_10px_30px_rgba(249,115,22,0.45)] flex items-center justify-between transition active:scale-95">
+          <span>Play Ride-Out</span>
+          <span class="text-xs font-extrabold bg-black/15 px-2.5 py-1 rounded-lg group-hover:translate-x-0.5 transition">GO →</span>
         </button>
 
-        <button id="btnMenuGarage" class="group w-full py-3.5 px-6 rounded-2xl glass-panel hover:bg-white/15 text-white font-extrabold text-sm sm:text-base uppercase tracking-wider shadow-xl flex items-center justify-between transition active:scale-95">
-          <span class="flex items-center gap-2.5">
-            <svg class="w-5 h-5 text-amber-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
-              <circle cx="12" cy="12" r="3"/>
-            </svg>
-            <span>Garage</span>
-          </span>
-          <span class="text-xs font-bold text-amber-300/90">Customize →</span>
+        <button id="btnMenuGarage" class="w-full py-3 px-5 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/20 backdrop-blur-md text-white font-extrabold text-sm uppercase tracking-wider flex items-center justify-between transition active:scale-95">
+          <span>Garage</span>
+          <span class="text-xs font-bold text-amber-300">Bikes &amp; Rider →</span>
         </button>
 
-        <button id="btnMenuSettings" class="group w-full py-3.5 px-6 rounded-2xl glass-panel hover:bg-white/15 text-white font-extrabold text-sm sm:text-base uppercase tracking-wider shadow-xl flex items-center justify-between transition active:scale-95">
-          <span class="flex items-center gap-2.5">
-            <svg class="w-5 h-5 text-sky-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/>
-            </svg>
-            <span>Settings</span>
-          </span>
+        <button id="btnMenuSettings" class="w-full py-3 px-5 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/20 backdrop-blur-md text-white font-extrabold text-sm uppercase tracking-wider flex items-center justify-between transition active:scale-95">
+          <span>Settings</span>
           <span class="text-xs font-bold text-white/60">Physics &amp; Controls →</span>
         </button>
       </div>
@@ -123,7 +133,7 @@
 
       <div class="mt-2.5 flex flex-col gap-0.5 text-xs sm:text-sm font-bold leading-snug hud-shadow">
         <div class="text-white/95">Joined a ride out: <span id="hudRiderCount">12</span> riders</div>
-        <div class="text-white/90">Beach Boulevard</div>
+        <div id="hudMapName" class="text-white/90">Beach Boulevard</div>
         <div id="hudTrickStatus" class="text-amber-300 font-extrabold transition-opacity duration-150">Ready to wheelie</div>
       </div>
     </div>
@@ -290,13 +300,18 @@
     <div id="pauseOverlay" class="hidden fixed inset-0 z-30 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
       <div class="glass-panel max-w-sm w-full rounded-3xl p-6 text-center shadow-2xl">
         <h2 class="text-2xl font-black tracking-tight">RIDE PAUSED</h2>
-        <p class="text-xs text-white/70 mt-1">Beach Boulevard Ride-Out • 12 Riders</p>
-        <div class="mt-5 grid grid-cols-1 gap-2.5 text-left text-xs bg-white/5 p-3.5 rounded-2xl border border-white/10">
-          <div><span class="font-bold text-emerald-300">W / ↑ / RT (R2)</span> — Gas / Analog Throttle</div>
-          <div><span class="font-bold text-amber-300">Space / A (✕) / RB</span> — Pop &amp; Hold Wheelie</div>
-          <div><span class="font-bold text-red-300">S / ↓ / LT (L2)</span> — Rear Brake (Drop Front End)</div>
-          <div><span class="font-bold text-sky-300">A / D / Left Stick</span> — Lean / Walk to Bike</div>
-          <div><span class="font-bold text-purple-300">1-5 / X, Y, B, LB</span> — Stunt Combos • <span class="font-bold text-orange-300">D-Pad ↑/↓</span> — HP Mode</div>
+        <p id="pauseMapSubtitle" class="text-xs text-white/70 mt-1">Beach Boulevard Ride-Out • 12 Riders</p>
+        <div class="mt-3 grid grid-cols-2 gap-1.5" id="pauseMapPicker">
+          <button data-map="beach" class="pause-map-opt py-1.5 px-2 rounded-xl border border-orange-400 bg-orange-500/20 text-[11px] font-bold">Beach Blvd</button>
+          <button data-map="city" class="pause-map-opt py-1.5 px-2 rounded-xl border border-white/15 bg-white/5 text-[11px] font-bold">Midnight City</button>
+          <button data-map="canyon" class="pause-map-opt py-1.5 px-2 rounded-xl border border-white/15 bg-white/5 text-[11px] font-bold">SoCal Canyon</button>
+          <button data-map="stuntlot" class="pause-map-opt py-1.5 px-2 rounded-xl border border-white/15 bg-white/5 text-[11px] font-bold">Stunt Lot</button>
+        </div>
+        <div class="mt-4 grid grid-cols-1 gap-1.5 text-left text-xs bg-white/5 p-3.5 rounded-2xl border border-white/10">
+          <div><span class="text-emerald-300 font-extrabold">[W / ↑ / RT]</span> Gas &amp; Cruise</div>
+          <div><span class="text-amber-300 font-extrabold">[Space / A / RB]</span> Clutch-Up Wheelie</div>
+          <div><span class="text-red-400 font-extrabold">[S / ↓ / LT]</span> Rear Brake (Tap to save!)</div>
+          <div><span class="text-sky-300 font-extrabold">[1 - 5]</span> Throw Stunts &amp; Chain Combos</div>
         </div>
         <div id="pauseGamepadStatus" class="mt-2.5 text-[11px] font-bold text-white/55">No controller connected — plug in or press any button</div>
         <div class="mt-5 flex flex-col gap-2.5">
@@ -699,6 +714,14 @@
           <button id="btnSettingCrew" class="px-3.5 py-1.5 rounded-xl bg-emerald-500 text-gray-950 font-black text-xs uppercase">ON</button>
         </div>
 
+        <div class="flex items-center justify-between bg-white/5 px-4 py-3 rounded-2xl border border-white/10">
+          <div>
+            <div class="font-bold text-white">Street Kicker Ramps</div>
+            <div class="text-[11px] text-white/60">Hit ramps for big air &amp; mid-air stunt combos</div>
+          </div>
+          <button id="btnSettingRamps" class="px-3.5 py-1.5 rounded-xl bg-emerald-500 text-gray-950 font-black text-xs uppercase">ON</button>
+        </div>
+
         <div class="bg-white/5 px-4 py-3 rounded-2xl border border-white/10">
           <div class="flex items-center justify-between mb-2">
             <span class="font-bold text-white">Camera Zoom Distance</span>
@@ -948,8 +971,33 @@
       }
     };
 
+    const MAPS = {
+      beach: {
+        name: 'Beach Boulevard',
+        badge: 'Beach Blvd Ride-Out • Live',
+        rampAccent: '#f97316'
+      },
+      city: {
+        name: 'Downtown Midnight',
+        badge: 'Midnight City Run • Live',
+        rampAccent: '#38bdf8'
+      },
+      canyon: {
+        name: 'SoCal Red Rock Canyon',
+        badge: 'SoCal Canyon Pass • Live',
+        rampAccent: '#f59e0b'
+      },
+      stuntlot: {
+        name: 'Industrial Stunt Lot',
+        badge: 'Industrial Stunt Yard • Live',
+        rampAccent: '#ef4444'
+      }
+    };
+
     const state = {
       screen: 'menu',
+      mapId: 'beach',
+      rampsEnabled: true,
       paused: false,
       crashed: false,
       onFoot: false,
@@ -1011,6 +1059,12 @@
         speedMs: 0,
         pitchDeg: 0,
         pitchVelDeg: 0,
+        yOffset: 0,
+        velY: 0,
+        inAir: false,
+        airTime: 0,
+        maxAirHeight: 0,
+        lastRampId: -1,
         rearWheelRot: 0,
         frontWheelRot: 0,
         frontForkComp: 0,
@@ -1071,6 +1125,50 @@
         x: i * 240 + (Math.random() * 80 - 40),
         height: 155 + Math.random() * 65,
         lean: 0.14 + Math.random() * 0.14
+      });
+    }
+
+    // Procedural Kicker Ramps (World-Space Meters)
+    const ramps = [];
+    let nextRampX = 55;
+    let rampIdSeq = 1;
+    function ensureRampsAhead(worldX) {
+      while (nextRampX < worldX + 320) {
+        const isBig = (rampIdSeq % 3 === 0);
+        ramps.push({
+          id: rampIdSeq++,
+          x: nextRampX,
+          len: isBig ? 4.4 : 3.2,
+          height: isBig ? 1.55 : 1.05,
+          label: isBig ? 'BIG KICKER' : 'KICKER'
+        });
+        nextRampX += 68 + Math.random() * 48;
+      }
+      while (ramps.length > 0 && ramps[0].x + ramps[0].len < worldX - 60) {
+        ramps.shift();
+      }
+    }
+    ensureRampsAhead(0);
+
+    // Deterministic Building & Canyon Props for New Maps
+    const cityBuildings = [];
+    for (let i = 0; i < 28; i++) {
+      cityBuildings.push({
+        x: i * 115 + (i % 3) * 14,
+        w: 64 + ((i * 37) % 58),
+        h: 110 + ((i * 73) % 175),
+        layer: i % 2,
+        neon: ['#38bdf8', '#f43f5e', '#a855f7', '#fbbf24', '#22d3ee'][i % 5],
+        seed: i * 17 + 5
+      });
+    }
+
+    const desertCacti = [];
+    for (let i = 0; i < 20; i++) {
+      desertCacti.push({
+        x: i * 210 + ((i * 53) % 90),
+        h: 34 + ((i * 29) % 36),
+        type: i % 3
       });
     }
 
@@ -1257,6 +1355,11 @@
       state.bike.speedMs = 6;
       state.bike.pitchDeg = 0;
       state.bike.pitchVelDeg = 0;
+      state.bike.yOffset = 0;
+      state.bike.velY = 0;
+      state.bike.inAir = false;
+      state.bike.airTime = 0;
+      state.bike.lastRampId = -1;
       state.bike.activeStunt = 'none';
       state.bike.stuntBlend = 0;
       state.bike.layFlatBlend = 0;
@@ -1269,7 +1372,8 @@
       stuntButtonsRow.classList.toggle('hidden', !state.showTouchControls);
       walkControlsRow.classList.add('hidden');
       updateStuntButtonsUI();
-      showBanner('BEACH BOULEVARD', 'Hold [W] Gas • Hold [Space] to Wheelie!', 'text-amber-300');
+      const mapMeta = MAPS[state.mapId] || MAPS.beach;
+      showBanner(mapMeta.name.toUpperCase(), 'Hold [W] Gas • [Space] Wheelie • Hit Ramps for Air!', 'text-amber-300');
     }
 
     function returnToMainMenu() {
@@ -1404,6 +1508,50 @@
       btn.className = state.showCrew
         ? 'px-3.5 py-1.5 rounded-xl bg-emerald-500 text-gray-950 font-black text-xs uppercase'
         : 'px-3.5 py-1.5 rounded-xl bg-zinc-700 text-white font-black text-xs uppercase';
+    });
+
+    document.getElementById('btnSettingRamps').addEventListener('click', () => {
+      state.rampsEnabled = !state.rampsEnabled;
+      const btn = document.getElementById('btnSettingRamps');
+      btn.textContent = state.rampsEnabled ? 'ON' : 'OFF';
+      btn.className = state.rampsEnabled
+        ? 'px-3.5 py-1.5 rounded-xl bg-emerald-500 text-gray-950 font-black text-xs uppercase'
+        : 'px-3.5 py-1.5 rounded-xl bg-zinc-700 text-white font-black text-xs uppercase';
+    });
+
+    function selectMap(mapId) {
+      if (!MAPS[mapId]) return;
+      state.mapId = mapId;
+      const meta = MAPS[mapId];
+      const badge = document.getElementById('menuMapBadge');
+      const hudMap = document.getElementById('hudMapName');
+      const pauseSub = document.getElementById('pauseMapSubtitle');
+      if (badge) badge.textContent = meta.badge;
+      if (hudMap) hudMap.textContent = meta.name;
+      if (pauseSub) pauseSub.textContent = `${meta.name} Ride-Out • 12 Riders`;
+
+      document.querySelectorAll('.map-opt').forEach((btn) => {
+        const active = btn.dataset.map === mapId;
+        btn.className = active
+          ? 'map-opt px-2.5 py-2 rounded-xl border border-orange-400 bg-orange-500/25 text-white font-extrabold text-[11px] text-left transition active:scale-95 backdrop-blur-md'
+          : 'map-opt px-2.5 py-2 rounded-xl border border-white/15 bg-black/45 hover:bg-white/10 text-white/80 font-extrabold text-[11px] text-left transition active:scale-95 backdrop-blur-md';
+      });
+      document.querySelectorAll('.pause-map-opt').forEach((btn) => {
+        const active = btn.dataset.map === mapId;
+        btn.className = active
+          ? 'pause-map-opt py-1.5 px-2 rounded-xl border border-orange-400 bg-orange-500/20 text-[11px] font-bold'
+          : 'pause-map-opt py-1.5 px-2 rounded-xl border border-white/15 bg-white/5 text-[11px] font-bold';
+      });
+    }
+
+    document.querySelectorAll('.map-opt, .pause-map-opt').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        audio.resume();
+        selectMap(btn.dataset.map);
+        if (state.screen === 'play') {
+          showBanner(MAPS[state.mapId].name.toUpperCase(), 'Location Switched!', 'text-amber-300');
+        }
+      });
     });
 
     document.querySelectorAll('.zoom-opt').forEach((btn) => {
@@ -1844,27 +1992,32 @@
     function updateSimulation(dt) {
       pollGamepad();
 
+      if (state.bannerTimer > 0) {
+        state.bannerTimer -= dt;
+        if (state.bannerTimer <= 0) centerBanner.style.opacity = '0';
+      }
+      if (state.cameraShake > 0) {
+        state.cameraShake = Math.max(0, state.cameraShake - dt * 28);
+      }
+
       // Main Menu Live Wheelie Showcase
       if (state.screen === 'menu') {
         state.menuDemoTimer += dt;
         const b = state.bike;
         b.speedMs = 15.5;
         state.worldX += b.speedMs * dt;
-        b.rearWheelRot += (b.speedMs / 0.32) * dt;
-        b.frontWheelRot += (b.speedMs / 0.32) * dt * 0.35;
-        const wave = Math.sin(state.menuDemoTimer * 1.4) * 5.5 + Math.sin(state.menuDemoTimer * 3.1) * 2;
-        b.pitchDeg = 63 + wave;
-        const demoStunts = ['none', 'nohander', 'seatstand', 'kneeknocker', 'onehander', 'legswag'];
-        const stuntPhase = Math.floor(state.menuDemoTimer / 3.8) % demoStunts.length;
-        const nextDemo = demoStunts[stuntPhase];
-        if (b.activeStunt !== nextDemo) {
-          b.activeStunt = nextDemo;
-          b.stuntTimer = 0;
-        }
-        b.stuntTimer += dt;
-        b.stuntBlend += ((b.activeStunt !== 'none' ? 1 : 0) - b.stuntBlend) * Math.min(1, dt * 6.5);
-        state.cameraZoom += (1.72 - state.cameraZoom) * Math.min(1, dt * 5);
-        state.cameraOffsetX += (width * 0.19 - state.cameraOffsetX) * Math.min(1, dt * 5);
+        ensureRampsAhead(state.worldX);
+        b.rearWheelRot += (b.speedMs / 0.31) * dt;
+        b.frontWheelRot += (b.speedMs / 0.31) * dt * 0.2;
+        b.yOffset = 0;
+        b.velY = 0;
+        b.inAir = false;
+        b.pitchDeg = 61 + Math.sin(state.menuDemoTimer * 1.4) * 5.5;
+        b.activeStunt = Math.floor(state.menuDemoTimer / 4.5) % 2 === 0 ? 'onehander' : 'nohander';
+        b.stuntTimer = state.menuDemoTimer;
+        b.stuntBlend += (1 - b.stuntBlend) * Math.min(1, dt * 4);
+        state.cameraZoom = state.baseZoom;
+        state.cameraOffsetX = Math.min(220, width * 0.14);
         updateAIRiders(dt, b.speedMs);
         audio.update(0, 0, 0, false, true, false);
         return;
@@ -1875,16 +2028,8 @@
         return;
       }
 
-      // Smooth gameplay camera centering
-      state.cameraZoom += (state.baseZoom - state.cameraZoom) * Math.min(1, dt * 6);
       state.cameraOffsetX += (0 - state.cameraOffsetX) * Math.min(1, dt * 8);
-      if (state.cameraShake > 0) state.cameraShake = Math.max(0, state.cameraShake - dt * 32);
-
-      // Banner fade
-      if (state.bannerTimer > 0) {
-        state.bannerTimer -= dt;
-        if (state.bannerTimer <= 0) centerBanner.style.opacity = '0';
-      }
+      state.cameraZoom += (state.baseZoom - state.cameraZoom) * Math.min(1, dt * 6);
 
       const b = state.bike;
       const pm = POWER_MODES[state.powerModeIdx];
@@ -1892,90 +2037,150 @@
       // ON-FOOT LOOP-OUT RECOVERY MODE
       if (state.onFoot) {
         const w = state.walker;
-        // Bike skids ahead and lays flat
         if (b.downedVelMs > 0.05) {
           b.downedWorldX += b.downedVelMs * dt;
-          b.downedVelMs = Math.max(0, b.downedVelMs - 14 * dt);
-          b.rearWheelRot += b.downedVelMs * dt * 2.4;
-          b.frontWheelRot += b.downedVelMs * dt * 2.4;
+          b.downedVelMs = Math.max(0, b.downedVelMs - 7.5 * dt);
+          b.rearWheelRot += (b.downedVelMs / 0.31) * dt;
         }
-        b.layFlatBlend = Math.min(1, b.layFlatBlend + dt * 3.4);
+        b.layFlatBlend = Math.min(1, b.layFlatBlend + dt * 2.6);
 
-        // Rider tumble then walk
         if (w.tumbleTimer > 0) {
           w.tumbleTimer = Math.max(0, w.tumbleTimer - dt);
           w.worldX += w.velX * dt;
-          w.velX *= Math.pow(0.25, dt);
-          w.yOffset += w.velY * dt * 16;
+          w.velX *= Math.pow(0.08, dt);
           w.velY -= 16 * dt;
-          if (w.yOffset < 0) { w.yOffset = 0; w.velY = 0; }
+          w.yOffset = Math.max(0, w.yOffset + w.velY * dt);
         } else {
-          const moveDir = (input.walkRight || gamepadState.leanAxis > 0.25 ? 1 : 0) -
-                          (input.walkLeft || gamepadState.leanAxis < -0.25 ? 1 : 0);
+          w.yOffset = 0;
+          const moveDir = (input.walkRight ? 1 : 0) - (input.walkLeft ? 1 : 0) ||
+            (Math.abs(gamepadState.leanAxis) > 0.25 ? Math.sign(gamepadState.leanAxis) : 0);
           w.isMoving = moveDir !== 0;
           if (moveDir !== 0) {
-            w.facing = moveDir;
+            w.facing = moveDir > 0 ? 1 : -1;
             w.worldX += moveDir * 4.4 * dt;
-            w.walkCycle += dt * 12;
+            w.walkCycle += dt * 11;
           }
         }
 
-        // Camera follows walker
+        // Smooth camera follows walking rider
         state.worldX += (w.worldX - state.worldX) * Math.min(1, dt * 6);
         const gapFt = Math.max(0, Math.round(Math.abs(b.downedWorldX - w.worldX) * 3.28084));
-        document.getElementById('onFootBikeGap').textContent = gapFt + ' ft';
+        const gapEl = document.getElementById('onFootBikeGap');
+        if (gapEl) gapEl.textContent = gapFt + ' ft';
+
         updateAIRiders(dt, 0);
         audio.update(0, 0, 0, false, false, true);
         return;
       }
 
-      // NORMAL RIDING & WHEELIE PHYSICS
+      // GAMEPLAY INPUTS (Keyboard + Touch + Analog Gamepad)
       const throttleVal = Math.max(input.throttle ? 1 : 0, gamepadState.throttleAnalog);
       const brakeVal = Math.max(input.brake ? 1 : 0, gamepadState.brakeAnalog);
       const wheelieVal = (input.wheeliePop || gamepadState.wheelieBtn) ? 1 : 0;
-      const leanRaw = (input.leanForward ? 1 : 0) - (input.leanBack ? 1 : 0) + gamepadState.leanAxis;
-      b.leanInput += (Math.max(-1, Math.min(1, leanRaw)) - b.leanInput) * Math.min(1, dt * 10);
+      const keyLean = (input.leanForward ? 1 : 0) - (input.leanBack ? 1 : 0);
+      b.leanInput = keyLean !== 0 ? keyLean : gamepadState.leanAxis;
 
-      const maxSpeedMs = pm.maxSpeedMph * 0.44704;
-
-      // Longitudinal acceleration & drag
-      const driveInput = Math.max(throttleVal, wheelieVal * 0.65);
-      const accel = driveInput * pm.accelForce * (1 - (b.speedMs / maxSpeedMs) * 0.72);
-      const brakeDecel = brakeVal * 26.0;
-      const aeroDrag = 0.015 * b.speedMs * b.speedMs + 0.45 * b.speedMs;
-
-      b.speedMs += (accel - brakeDecel - aeroDrag * 0.14) * dt;
-      if (b.speedMs < 0) b.speedMs = 0;
-      if (b.speedMs > maxSpeedMs) b.speedMs = maxSpeedMs;
+      // Forward Acceleration & Drag
+      const maxSpeedMs = pm.maxSpeedMph / 2.23694;
+      const driveThrottle = Math.max(throttleVal, wheelieVal * 0.65);
+      if (driveThrottle > 0 && !b.inAir) {
+        const accel = pm.accelForce * driveThrottle * Math.max(0.15, 1 - (b.speedMs / maxSpeedMs) * 0.68);
+        b.speedMs = Math.min(maxSpeedMs, b.speedMs + accel * dt);
+      } else if (!b.inAir) {
+        b.speedMs = Math.max(0, b.speedMs - (1.8 + b.speedMs * 0.06) * dt);
+      }
+      if (brakeVal > 0 && !b.inAir) {
+        b.speedMs = Math.max(0, b.speedMs - 14.5 * brakeVal * dt);
+      }
 
       state.worldX += b.speedMs * dt;
+      ensureRampsAhead(state.worldX);
       b.rearWheelRot += (b.speedMs / 0.31) * dt;
-      if (b.pitchDeg < 2) {
+      if (b.pitchDeg < 2 && !b.inAir) {
         b.frontWheelRot += (b.speedMs / 0.31) * dt;
       } else {
         b.frontWheelRot += (b.speedMs / 0.31) * dt * 0.18;
       }
 
+      // KICKER RAMP & AIR-TIME PHYSICS
+      let onRampSurface = false;
+      if (state.rampsEnabled) {
+        for (const r of ramps) {
+          if (state.worldX >= r.x && state.worldX <= r.x + r.len) {
+            const t = (state.worldX - r.x) / r.len;
+            const rampSurfaceY = t * r.height;
+            if (b.yOffset <= rampSurfaceY + 0.25 && b.velY <= 1.5) {
+              onRampSurface = true;
+              b.yOffset = rampSurfaceY;
+              const slopeDeg = Math.atan2(r.height, r.len) * (180 / Math.PI);
+              if (b.pitchDeg < slopeDeg) {
+                b.pitchDeg += (slopeDeg - b.pitchDeg) * Math.min(1, dt * 16);
+              }
+              if (t >= 0.86 && b.lastRampId !== r.id && b.speedMs > 3.2) {
+                b.lastRampId = r.id;
+                const boost = wheelieVal > 0 ? 2.5 : 0.6;
+                const slopeSin = r.height / Math.hypot(r.len, r.height);
+                b.velY = Math.max(4.6, b.speedMs * slopeSin * 1.18 + boost);
+                b.inAir = true;
+                b.airTime = 0;
+                b.maxAirHeight = b.yOffset;
+                b.pitchVelDeg += 34 + (wheelieVal > 0 ? 38 : 0);
+                spawnFloatingText(r.label + '!', 'SEND IT!', '#38bdf8');
+              }
+            }
+          }
+        }
+      }
+
+      if (!onRampSurface) {
+        if (b.yOffset > 0 || b.velY > 0) {
+          b.inAir = true;
+          b.airTime += dt;
+          b.velY -= 17.5 * dt;
+          b.yOffset += b.velY * dt;
+          if (b.yOffset > b.maxAirHeight) b.maxAirHeight = b.yOffset;
+
+          if (b.yOffset <= 0) {
+            b.yOffset = 0;
+            const impactSpeed = Math.abs(b.velY);
+            b.velY = 0;
+            b.inAir = false;
+            b.frontForkComp = Math.min(14, impactSpeed * 1.1);
+            b.landingSquash = Math.min(1, impactSpeed / 9.5);
+            audio.playThud(Math.min(1, impactSpeed / 10));
+
+            if (b.airTime >= 0.35) {
+              const airBonus = Math.round(b.airTime * 260 * state.flowMult * (b.activeStunt !== 'none' ? 2 : 1));
+              state.score += airBonus;
+              state.flowProgress = Math.min(100, state.flowProgress + 35);
+              const airFt = Math.round(b.maxAirHeight * 3.28);
+              spawnFloatingText(
+                b.activeStunt !== 'none' ? 'AIR STUNT LANDED!' : `CLEAN AIR (${airFt} ft)`,
+                `+${airBonus} pts`,
+                '#34d399'
+              );
+            }
+            b.airTime = 0;
+          }
+        }
+      }
+
       // Wheelie Rotational Physics around Rear Axle
-      // Balance Point is ~68 deg; gravity pulls bike down below 68 deg and pulls it over backwards above 68 deg
       const balanceAngle = 68 - b.leanInput * 5;
       const radFromBP = (b.pitchDeg - balanceAngle) * Math.PI / 180;
-      const gravityTorque = Math.sin(radFromBP) * 280; // pulls down (<68) or back (>68)
+      const gravityTorque = b.inAir ? (Math.sin(radFromBP) * 45) : (Math.sin(radFromBP) * 280);
 
-      // Electric motor pop torque ONLY lifts when Wheelie [Space/A/RB] is held
       let wheelieLiftTorque = 0;
       if (wheelieVal > 0) {
         const speedFactor = Math.max(0.45, 1.15 - (b.speedMs / maxSpeedMs) * 0.45);
-        wheelieLiftTorque = pm.wheelieTorque * 24.5 * speedFactor;
+        wheelieLiftTorque = pm.wheelieTorque * (b.inAir ? 13.5 : 24.5) * speedFactor;
       } else if (throttleVal > 0 && b.pitchDeg > 14) {
-        // Gentle throttle feathering while already in a wheelie
-        wheelieLiftTorque = pm.wheelieTorque * 14.2 * throttleVal;
+        wheelieLiftTorque = pm.wheelieTorque * (b.inAir ? 7.5 : 14.2) * throttleVal;
       }
 
-      // Rear brake sharply pulls the front wheel down
-      const brakePitchTorque = brakeVal * (b.pitchDeg > 2 ? 420 : 0);
+      const brakePitchTorque = brakeVal * (b.pitchDeg > 2 ? (b.inAir ? 240 : 420) : 0);
       const leanTorque = -b.leanInput * 72;
-      const angularDamp = -b.pitchVelDeg * 3.1;
+      const angularDamp = -b.pitchVelDeg * (b.inAir ? 2.4 : 3.1);
 
       const netPitchAccel = wheelieLiftTorque + gravityTorque - brakePitchTorque + leanTorque + angularDamp;
       b.pitchVelDeg += netPitchAccel * dt;
@@ -1985,20 +2190,23 @@
       const targetLag = Math.max(-1, Math.min(1, -b.pitchVelDeg / 140));
       b.pitchLag += (targetLag - b.pitchLag) * Math.min(1, dt * 9);
 
-      // Ground collision for front wheel
-      if (b.pitchDeg <= 0) {
-        if (b.pitchVelDeg < -35) {
+      // Ground collision for front wheel (allow slight nose-down dip in air)
+      const minPitch = b.inAir ? -16 : 0;
+      if (b.pitchDeg <= minPitch) {
+        if (!b.inAir && b.pitchVelDeg < -35) {
           b.frontForkComp = Math.min(12, Math.abs(b.pitchVelDeg) * 0.08);
           b.landingSquash = Math.min(1, Math.abs(b.pitchVelDeg) / 135);
           audio.playThud(Math.min(1, Math.abs(b.pitchVelDeg) / 140));
         }
-        b.pitchDeg = 0;
+        b.pitchDeg = minPitch;
         b.pitchVelDeg = 0;
-        b.trickCombo = 0;
-        b.lastComboStunt = 'none';
-        if (b.activeStunt !== 'none') {
-          b.activeStunt = 'none';
-          updateStuntButtonsUI();
+        if (!b.inAir) {
+          b.trickCombo = 0;
+          b.lastComboStunt = 'none';
+          if (b.activeStunt !== 'none') {
+            b.activeStunt = 'none';
+            updateStuntButtonsUI();
+          }
         }
       }
       b.frontForkComp *= Math.pow(0.01, dt);
@@ -2009,20 +2217,24 @@
       const targetBlend = b.activeStunt !== 'none' ? 1 : 0;
       b.stuntBlend += (targetBlend - b.stuntBlend) * Math.min(1, dt * 9.5);
 
-      // Scrape & Loop-out detection
-      b.isScraping = b.pitchDeg >= 81 && b.pitchDeg < 91 && b.speedMs > 2;
+      // Scrape & Loop-out detection (only on ground)
+      b.isScraping = !b.inAir && b.pitchDeg >= 81 && b.pitchDeg < 91 && b.speedMs > 2;
       if (b.isScraping && Math.random() < 0.75) {
         spawnSpark(0, 0);
       }
 
-      if (b.pitchDeg >= 92) {
+      if (!b.inAir && b.pitchDeg >= 92) {
         triggerLoopOut();
         return;
+      }
+      if (b.inAir && b.pitchDeg > 88) {
+        b.pitchDeg = 88;
+        b.pitchVelDeg = Math.min(0, b.pitchVelDeg);
       }
 
       // Scoring, Distance & Flow Multiplier
       b.inBalancePoint = b.pitchDeg >= 54 && b.pitchDeg <= 78;
-      if (b.pitchDeg >= 18 && b.speedMs > 1.5) {
+      if ((b.pitchDeg >= 18 || b.inAir) && b.speedMs > 1.5) {
         const distStepFt = b.speedMs * dt * 3.28084;
         state.currentWheelieFt += distStepFt;
         if (state.currentWheelieFt > state.bestDistFt) {
@@ -2221,7 +2433,7 @@
         rider = state.rider, bikeModel = 'varg',
         activeStunt = 'none', stuntBlend = 0, stuntTimer = 0,
         leanInput = 0, pitchLag = 0, landingSquash = 0,
-        showRider = true, layFlatBlend = 0, scale = 1, nameTag = null
+        airY = 0, showRider = true, layFlatBlend = 0, scale = 1, nameTag = null
       } = opts;
 
       const specs = {
@@ -2237,11 +2449,17 @@
       c.translate(x, groundY);
       c.scale(scale, scale * (1 - flat * 0.55));
 
-      // Ground Shadow
-      c.fillStyle = 'rgba(0, 0, 0, 0.34)';
+      // Ground Shadow (shrinks & softens dynamically when airborne)
+      const shadowScale = Math.max(0.38, 1 - airY / 160);
+      c.fillStyle = `rgba(0, 0, 0, ${(0.34 * shadowScale).toFixed(2)})`;
       c.beginPath();
-      c.ellipse(sp.wheelbase * 0.45, 2, sp.wheelbase * 0.62, 6.5, 0, 0, Math.PI * 2);
+      c.ellipse(sp.wheelbase * 0.45, 2, sp.wheelbase * 0.62 * shadowScale, 6.5 * shadowScale, 0, 0, Math.PI * 2);
       c.fill();
+
+      // Elevate bike off asphalt when hitting a ramp or airborne
+      if (airY > 0) {
+        c.translate(0, -airY);
+      }
 
       // Rotate entire bike around rear axle contact patch (0, -wheelR)
       const rearAxleY = -sp.wheelR;
@@ -3234,11 +3452,11 @@
     }
 
     // ============================================================================
-    // SUNSET BEACH BOULEVARD ENVIRONMENT RENDERER
+    // MULTI-MAP ENVIRONMENT & KICKER RAMP RENDERER
     // ============================================================================
-    function drawSunsetClouds(skyBottomY) {
+    function drawSunsetClouds(skyBottomY, tint = 'rgba(255, 224, 185, 0.28)') {
       const scroll = (state.worldX * 5.5) % (width + 600);
-      ctx.fillStyle = 'rgba(255, 224, 185, 0.28)';
+      ctx.fillStyle = tint;
       const clouds = [
         { x: 180, y: skyBottomY * 0.32, w: 190, h: 28 },
         { x: 520, y: skyBottomY * 0.22, w: 230, h: 32 },
@@ -3279,71 +3497,123 @@
         ctx.stroke();
       }
 
-      const fronds = [-2.7, -2.2, -1.7, -1.0, -0.5, 0.15];
+      // Coconuts cluster
+      ctx.fillStyle = '#4a2e1b';
+      ctx.beginPath();
+      ctx.arc(topX - 3, topY + 5, 3.2, 0, Math.PI * 2);
+      ctx.arc(topX + 3, topY + 6, 3.2, 0, Math.PI * 2);
+      ctx.arc(topX, topY + 8, 3.0, 0, Math.PI * 2);
+      ctx.fill();
+
+      const fronds = [-2.85, -2.4, -1.9, -1.35, -0.75, -0.25, 0.25];
       for (const ang of fronds) {
-        const fLen = 52 + (Math.abs(ang) < 1.2 ? 8 : 0);
+        const fLen = 54 + (Math.abs(ang) < 1.2 ? 9 : 0);
         const endX = topX + Math.cos(ang) * fLen;
-        const endY = topY + Math.sin(ang) * fLen + 18;
-        ctx.strokeStyle = '#2d4f3c';
-        ctx.lineWidth = 4.5;
+        const endY = topY + Math.sin(ang) * fLen + 19;
+        ctx.strokeStyle = ang < -1.5 ? '#264635' : '#315943';
+        ctx.lineWidth = 4.6;
         ctx.lineCap = 'round';
         ctx.beginPath();
         ctx.moveTo(topX, topY);
-        ctx.quadraticCurveTo((topX + endX) * 0.5, Math.min(topY, endY) - 14, endX, endY);
+        ctx.quadraticCurveTo((topX + endX) * 0.5, Math.min(topY, endY) - 15, endX, endY);
         ctx.stroke();
       }
     }
 
-    function drawEnvironment(roadY) {
+    function drawBeachMap(roadY) {
       const horizonY = roadY - 120;
       const oceanBottomY = roadY - 76;
       const beachBottomY = roadY - 22;
 
       // 1. Golden-Hour Sunset Sky
       const skyGrad = ctx.createLinearGradient(0, -height, 0, horizonY);
-      skyGrad.addColorStop(0, '#223144');
+      skyGrad.addColorStop(0, '#1e2c3f');
       skyGrad.addColorStop(0.45, '#596d7e');
-      skyGrad.addColorStop(0.78, '#d9a477');
-      skyGrad.addColorStop(1, '#f4c78c');
+      skyGrad.addColorStop(0.78, '#d99a6c');
+      skyGrad.addColorStop(1, '#f7cc8f');
       ctx.fillStyle = skyGrad;
       ctx.fillRect(-width, -height, width * 3, horizonY + height);
 
       // Setting Sun & Glow
       const sunX = width * 0.24;
       const sunY = horizonY - 68;
-      ctx.fillStyle = 'rgba(255, 240, 200, 0.22)';
-      ctx.beginPath(); ctx.arc(sunX, sunY, 54, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = '#fff3d6';
-      ctx.beginPath(); ctx.arc(sunX, sunY, 34, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = 'rgba(255, 232, 180, 0.16)';
+      ctx.beginPath(); ctx.arc(sunX, sunY, 74, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = 'rgba(255, 240, 200, 0.28)';
+      ctx.beginPath(); ctx.arc(sunX, sunY, 50, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#fff5db';
+      ctx.beginPath(); ctx.arc(sunX, sunY, 32, 0, Math.PI * 2); ctx.fill();
 
       drawSunsetClouds(horizonY);
 
-      // 2. Ocean & Shimmer
+      // Distant Pier Silhouette on Horizon
+      const pierScroll = (state.worldX * 6) % 2400;
+      const pierX = ((900 - pierScroll) % 2400 + 2400) % 2400 - 400;
+      ctx.fillStyle = 'rgba(42, 54, 68, 0.45)';
+      ctx.fillRect(pierX, horizonY - 6, 180, 5);
+      for (let i = 0; i < 8; i++) {
+        ctx.fillRect(pierX + 10 + i * 22, horizonY - 2, 4, 14);
+      }
+
+      // 2. Ocean, Sailboats & Shimmer
       const oceanGrad = ctx.createLinearGradient(0, horizonY, 0, oceanBottomY);
-      oceanGrad.addColorStop(0, '#247f86');
-      oceanGrad.addColorStop(1, '#3da19d');
+      oceanGrad.addColorStop(0, '#1f747b');
+      oceanGrad.addColorStop(1, '#3ca39e');
       ctx.fillStyle = oceanGrad;
       ctx.fillRect(-width, horizonY, width * 3, oceanBottomY - horizonY);
 
+      // Distant Sailboats
+      const boatScroll = (state.worldX * 8) % 1900;
+      for (let i = 0; i < 3; i++) {
+        const bx = ((i * 640 + 300 - boatScroll) % 1900 + 1900) % 1900 - 300;
+        const by = horizonY + 11 + (i % 2) * 5;
+        ctx.fillStyle = '#fef3c7';
+        ctx.beginPath(); ctx.moveTo(bx, by - 14); ctx.lineTo(bx + 9, by - 2); ctx.lineTo(bx, by - 2); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = '#334155';
+        ctx.fillRect(bx - 5, by - 2, 16, 3);
+      }
+
       ctx.fillStyle = 'rgba(255, 244, 214, 0.55)';
       for (let i = 0; i < 6; i++) {
-        const sw = 44 - i * 5;
+        const sw = 46 - i * 5;
         ctx.fillRect(sunX - sw * 0.5 + Math.sin(i * 2.1) * 6, horizonY + 5 + i * 6, sw, 2.2);
       }
 
-      // Shoreline foam
-      ctx.fillStyle = 'rgba(255, 255, 255, 0.7)';
+      // Shoreline foam waves
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.78)';
       ctx.fillRect(-width, oceanBottomY - 3, width * 3, 3);
 
-      // 3. Sandy Beach & Beach Umbrellas
+      // 3. Sandy Beach, Lifeguard Towers & Beach Umbrellas
       ctx.fillStyle = '#e7cfa5';
       ctx.fillRect(-width, oceanBottomY, width * 3, beachBottomY - oceanBottomY);
 
+      // Lifeguard Towers
+      const towerScroll = (state.worldX * 20) % 1800;
+      for (let i = 0; i < 2; i++) {
+        const tx = ((i * 920 + 260 - towerScroll) % 1800 + 1800) % 1800 - 300;
+        const ty = oceanBottomY + 26;
+        ctx.strokeStyle = '#78716c';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.moveTo(tx - 12, ty + 6); ctx.lineTo(tx - 9, ty - 14);
+        ctx.moveTo(tx + 12, ty + 6); ctx.lineTo(tx + 9, ty - 14);
+        ctx.stroke();
+        ctx.fillStyle = '#0284c7';
+        ctx.fillRect(tx - 14, ty - 30, 28, 17);
+        ctx.fillStyle = '#bae6fd';
+        ctx.fillRect(tx - 10, ty - 26, 20, 7);
+        ctx.fillStyle = '#f8fafc';
+        ctx.fillRect(tx - 17, ty - 33, 34, 4);
+      }
+
+      // Beach Umbrellas & Towels
       const umbrellaScroll = (state.worldX * 22) % 1600;
       const umbrellaColors = ['#ef4444', '#f472b6', '#fbbf24', '#38bdf8'];
       for (let i = 0; i < 8; i++) {
-        let ux = ((i * 210 - umbrellaScroll) % 1600 + 1600) % 1600 - 300;
+        const ux = ((i * 210 - umbrellaScroll) % 1600 + 1600) % 1600 - 300;
         const uy = oceanBottomY + 26 + (i % 2) * 8;
+        ctx.fillStyle = 'rgba(255,255,255,0.55)';
+        ctx.fillRect(ux - 11, uy - 1, 22, 4);
         ctx.strokeStyle = '#78716c';
         ctx.lineWidth = 2;
         ctx.beginPath(); ctx.moveTo(ux, uy); ctx.lineTo(ux, uy - 14); ctx.stroke();
@@ -3351,7 +3621,7 @@
         ctx.beginPath(); ctx.arc(ux, uy - 12, 13, Math.PI, 0); ctx.fill();
       }
 
-      // 4. Concrete Boardwalk Curb & Seams
+      // 4. Concrete Boardwalk Curb, Railing & Warm Streetlights
       ctx.fillStyle = '#d6cfc2';
       ctx.fillRect(-width, beachBottomY, width * 3, 22);
       ctx.fillStyle = '#b9b0a1';
@@ -3367,19 +3637,300 @@
         ctx.stroke();
       }
 
+      // Boardwalk Low Rail
+      ctx.strokeStyle = 'rgba(120, 113, 108, 0.55)';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(-width, beachBottomY - 6);
+      ctx.lineTo(width * 2, beachBottomY - 6);
+      ctx.stroke();
+
       // 5. Parallax Palm Trees
       const palmSpan = 18 * 240;
       const palmScroll = (state.worldX * 32) % palmSpan;
       for (const tree of palmTrees) {
-        let px = ((tree.x - palmScroll) % palmSpan + palmSpan) % palmSpan - 400;
+        const px = ((tree.x - palmScroll) % palmSpan + palmSpan) % palmSpan - 400;
         if (px > -width && px < width * 2) {
           drawPalmTree(px, beachBottomY + 4, tree.height, tree.lean);
         }
       }
 
-      // 6. Multi-Lane Asphalt Road
+      // 6. Multi-Lane Asphalt Road & Grass Median
+      drawStandardRoad(roadY, '#55524e', '#facc15', '#6e7c44', '#4b572e');
+    }
+
+    function drawCityMap(roadY) {
+      const horizonY = roadY - 120;
+      const curbY = roadY - 22;
+
+      // 1. Midnight Neon Sky
+      const skyGrad = ctx.createLinearGradient(0, -height, 0, roadY);
+      skyGrad.addColorStop(0, '#090d1a');
+      skyGrad.addColorStop(0.55, '#131b33');
+      skyGrad.addColorStop(1, '#261e47');
+      ctx.fillStyle = skyGrad;
+      ctx.fillRect(-width, -height, width * 3, roadY + height);
+
+      // Crescent Moon & Stars
+      ctx.fillStyle = 'rgba(255,255,255,0.65)';
+      for (let i = 0; i < 36; i++) {
+        const sx = ((i * 197) % (width * 1.6)) - width * 0.2;
+        const sy = horizonY - 30 - ((i * 89) % 210);
+        ctx.fillRect(sx, sy, 1.8, 1.8);
+      }
+      const moonX = width * 0.76;
+      const moonY = horizonY - 115;
+      ctx.fillStyle = '#fef9c3';
+      ctx.beginPath(); ctx.arc(moonX, moonY, 22, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#10172b';
+      ctx.beginPath(); ctx.arc(moonX + 8, moonY - 4, 19, 0, Math.PI * 2); ctx.fill();
+
+      // 2. Parallax Skyscrapers (2 depth layers)
+      const citySpan = 28 * 115;
+      for (let layer = 0; layer < 2; layer++) {
+        const speed = layer === 0 ? 9 : 19;
+        const scroll = (state.worldX * speed) % citySpan;
+        for (const b of cityBuildings) {
+          if (b.layer !== layer) continue;
+          const bx = ((b.x - scroll) % citySpan + citySpan) % citySpan - 400;
+          if (bx < -width || bx > width * 2) continue;
+          const bh = layer === 0 ? b.h * 1.15 : b.h * 0.78;
+          const by = curbY - bh;
+
+          ctx.fillStyle = layer === 0 ? '#111827' : '#1e293b';
+          ctx.fillRect(bx, by, b.w, bh);
+
+          // Neon Roof Trim
+          ctx.fillStyle = b.neon;
+          ctx.globalAlpha = layer === 0 ? 0.55 : 0.85;
+          ctx.fillRect(bx, by, b.w, 3);
+          ctx.globalAlpha = 1;
+
+          // Lit Windows Grid
+          ctx.fillStyle = layer === 0 ? 'rgba(148, 163, 184, 0.25)' : 'rgba(254, 240, 138, 0.52)';
+          for (let wy = by + 12; wy < curbY - 12; wy += 14) {
+            for (let wx = bx + 8; wx < bx + b.w - 10; wx += 12) {
+              if (((wx + wy + b.seed) % 3) !== 0) {
+                ctx.fillRect(wx, wy, 5, 7);
+              }
+            }
+          }
+        }
+      }
+
+      // 3. Urban Sidewalk & Glowing Streetlamps
+      ctx.fillStyle = '#334155';
+      ctx.fillRect(-width, curbY, width * 3, 22);
+      ctx.fillStyle = '#1e293b';
+      ctx.fillRect(-width, curbY + 18, width * 3, 4);
+
+      const lampScroll = (state.worldX * 42) % 320;
+      for (let x = -width - lampScroll; x < width * 2; x += 320) {
+        ctx.strokeStyle = '#64748b';
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.moveTo(x, curbY + 4);
+        ctx.lineTo(x, curbY - 115);
+        ctx.lineTo(x + 26, curbY - 115);
+        ctx.stroke();
+
+        // Warm-cyan light pool
+        const coneGrad = ctx.createRadialGradient(x + 24, curbY - 112, 3, x + 24, curbY + 25, 135);
+        coneGrad.addColorStop(0, 'rgba(56, 189, 248, 0.35)');
+        coneGrad.addColorStop(1, 'rgba(56, 189, 248, 0)');
+        ctx.fillStyle = coneGrad;
+        ctx.beginPath();
+        ctx.moveTo(x + 18, curbY - 112);
+        ctx.lineTo(x + 88, roadY + 70);
+        ctx.lineTo(x - 42, roadY + 70);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = '#e0f2fe';
+        ctx.fillRect(x + 18, curbY - 114, 12, 4);
+      }
+
+      // 4. Wet Dark Midnight Asphalt
+      drawStandardRoad(roadY, '#272b36', '#38bdf8', '#1e293b', '#0f172a');
+    }
+
+    function drawCanyonMap(roadY) {
+      const horizonY = roadY - 115;
+      const shoulderY = roadY - 20;
+
+      // 1. Golden Desert Sky
+      const skyGrad = ctx.createLinearGradient(0, -height, 0, horizonY);
+      skyGrad.addColorStop(0, '#3b2645');
+      skyGrad.addColorStop(0.42, '#9a463d');
+      skyGrad.addColorStop(0.78, '#e38849');
+      skyGrad.addColorStop(1, '#fbd08b');
+      ctx.fillStyle = skyGrad;
+      ctx.fillRect(-width, -height, width * 3, horizonY + height);
+
+      // Desert Sun
+      const sunX = width * 0.68;
+      const sunY = horizonY - 58;
+      ctx.fillStyle = 'rgba(255, 224, 150, 0.25)';
+      ctx.beginPath(); ctx.arc(sunX, sunY, 58, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#fff3c4';
+      ctx.beginPath(); ctx.arc(sunX, sunY, 34, 0, Math.PI * 2); ctx.fill();
+
+      drawSunsetClouds(horizonY, 'rgba(255, 210, 160, 0.24)');
+
+      // 2. Layered Red Rock Mesas
+      const mesaScroll1 = (state.worldX * 6) % 1400;
+      ctx.fillStyle = '#7c3a32';
+      for (let i = -1; i < 4; i++) {
+        const mx = i * 700 - (mesaScroll1 % 700);
+        ctx.beginPath();
+        ctx.moveTo(mx - 120, horizonY + 12);
+        ctx.lineTo(mx + 40, horizonY - 95);
+        ctx.lineTo(mx + 220, horizonY - 95);
+        ctx.lineTo(mx + 310, horizonY - 40);
+        ctx.lineTo(mx + 480, horizonY - 78);
+        ctx.lineTo(mx + 620, horizonY + 12);
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      const mesaScroll2 = (state.worldX * 14) % 1200;
+      ctx.fillStyle = '#a44a32';
+      for (let i = -1; i < 4; i++) {
+        const mx = i * 600 - (mesaScroll2 % 600);
+        ctx.beginPath();
+        ctx.moveTo(mx - 80, shoulderY);
+        ctx.lineTo(mx + 50, horizonY - 35);
+        ctx.lineTo(mx + 190, horizonY - 38);
+        ctx.lineTo(mx + 290, shoulderY);
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      // 3. Desert Floor & Saguaro Cacti
+      ctx.fillStyle = '#d49a6a';
+      ctx.fillRect(-width, horizonY + 4, width * 3, shoulderY - horizonY);
+
+      const cactiSpan = 20 * 210;
+      const cactiScroll = (state.worldX * 28) % cactiSpan;
+      for (const c of desertCacti) {
+        const cx = ((c.x - cactiScroll) % cactiSpan + cactiSpan) % cactiSpan - 400;
+        if (cx < -width || cx > width * 2) continue;
+        const cy = shoulderY - 2;
+        ctx.strokeStyle = '#3f623c';
+        ctx.lineWidth = 6.5;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.lineTo(cx, cy - c.h);
+        if (c.type !== 2) {
+          ctx.moveTo(cx, cy - c.h * 0.55);
+          ctx.lineTo(cx - 10, cy - c.h * 0.55);
+          ctx.lineTo(cx - 10, cy - c.h * 0.8);
+        }
+        if (c.type !== 1) {
+          ctx.moveTo(cx, cy - c.h * 0.42);
+          ctx.lineTo(cx + 10, cy - c.h * 0.42);
+          ctx.lineTo(cx + 10, cy - c.h * 0.72);
+        }
+        ctx.stroke();
+      }
+
+      // 4. Steel Canyon Highway Guardrail
+      ctx.fillStyle = '#9ca3af';
+      ctx.fillRect(-width, shoulderY - 12, width * 3, 6);
+      ctx.fillStyle = '#6b7280';
+      const postScroll = (state.worldX * 42) % 90;
+      for (let x = -width - postScroll; x < width * 2; x += 90) {
+        ctx.fillRect(x, shoulderY - 13, 5, 16);
+      }
+
+      // 5. Desert Highway Asphalt & Red-Sand Shoulder
+      drawStandardRoad(roadY, '#4d4845', '#facc15', '#b97b4d', '#8c5332');
+    }
+
+    function drawStuntLotMap(roadY) {
+      const horizonY = roadY - 125;
+      const wallY = roadY - 24;
+
+      // 1. Industrial Dusk Sky
+      const skyGrad = ctx.createLinearGradient(0, -height, 0, horizonY);
+      skyGrad.addColorStop(0, '#18181b');
+      skyGrad.addColorStop(0.55, '#3f3f46');
+      skyGrad.addColorStop(1, '#71717a');
+      ctx.fillStyle = skyGrad;
+      ctx.fillRect(-width, -height, width * 3, horizonY + height);
+
+      drawSunsetClouds(horizonY, 'rgba(212, 212, 216, 0.16)');
+
+      // 2. Distant Warehouses & Water Towers
+      const whScroll = (state.worldX * 14) % 900;
+      for (let i = -1; i < 4; i++) {
+        const wx = i * 450 - (whScroll % 450);
+        ctx.fillStyle = '#27272a';
+        ctx.fillRect(wx, wallY - 92, 260, 92);
+        // Sawtooth warehouse roof
+        ctx.beginPath();
+        ctx.moveTo(wx, wallY - 92);
+        ctx.lineTo(wx + 65, wallY - 118);
+        ctx.lineTo(wx + 65, wallY - 92);
+        ctx.lineTo(wx + 130, wallY - 118);
+        ctx.lineTo(wx + 130, wallY - 92);
+        ctx.lineTo(wx + 195, wallY - 118);
+        ctx.lineTo(wx + 195, wallY - 92);
+        ctx.fill();
+
+        // Water Tower
+        const tx = wx + 330;
+        ctx.strokeStyle = '#3f3f46';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(tx - 16, wallY); ctx.lineTo(tx - 10, wallY - 78);
+        ctx.moveTo(tx + 16, wallY); ctx.lineTo(tx + 10, wallY - 78);
+        ctx.stroke();
+        ctx.fillStyle = '#52525b';
+        ctx.fillRect(tx - 20, wallY - 112, 40, 34);
+        ctx.beginPath();
+        ctx.moveTo(tx - 24, wallY - 112);
+        ctx.lineTo(tx, wallY - 128);
+        ctx.lineTo(tx + 24, wallY - 112);
+        ctx.fill();
+      }
+
+      // 3. Concrete Jersey Barriers, Graffiti Stripes & Floodlights
+      ctx.fillStyle = '#a1a1aa';
+      ctx.fillRect(-width, wallY, width * 3, 24);
+      ctx.fillStyle = '#71717a';
+      ctx.fillRect(-width, wallY + 18, width * 3, 6);
+
+      const barrierScroll = (state.worldX * 42) % 160;
+      for (let x = -width - barrierScroll; x < width * 2; x += 160) {
+        ctx.strokeStyle = 'rgba(0,0,0,0.25)';
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(x, wallY); ctx.lineTo(x, wallY + 24); ctx.stroke();
+        // Spray paint graffiti tags on barriers
+        ctx.fillStyle = (Math.abs(Math.floor(x / 160)) % 2 === 0) ? 'rgba(239, 68, 68, 0.55)' : 'rgba(250, 204, 21, 0.55)';
+        ctx.beginPath(); ctx.roundRect(x + 24, wallY + 5, 52, 8, 3); ctx.fill();
+      }
+
+      // Stadium Floodlight Towers
+      const floodScroll = (state.worldX * 30) % 480;
+      for (let x = -width - floodScroll; x < width * 2; x += 480) {
+        ctx.strokeStyle = '#52525b';
+        ctx.lineWidth = 5;
+        ctx.beginPath(); ctx.moveTo(x, wallY + 4); ctx.lineTo(x, wallY - 135); ctx.stroke();
+        ctx.fillStyle = '#27272a';
+        ctx.fillRect(x - 16, wallY - 144, 32, 12);
+        ctx.fillStyle = '#fef9c3';
+        ctx.fillRect(x - 13, wallY - 141, 26, 6);
+      }
+
+      // 4. Stunt Lot Concrete Pad
+      drawStandardRoad(roadY, '#52525b', '#f8fafc', '#3f3f46', '#27272a');
+    }
+
+    function drawStandardRoad(roadY, asphaltCol, dashCol, vergeTop, vergeBot) {
       const roadHeight = 108;
-      ctx.fillStyle = '#55524e';
+      ctx.fillStyle = asphaltCol;
       ctx.fillRect(-width, roadY, width * 3, roadHeight);
 
       // Road expansion joints
@@ -3393,26 +3944,91 @@
         ctx.stroke();
       }
 
-      // Yellow Center Dashed Line
+      // Center Dashed Line
       const dashScroll = (state.worldX * 42) % 140;
-      ctx.fillStyle = '#facc15';
+      ctx.fillStyle = dashCol;
       for (let x = -width - dashScroll; x < width * 2; x += 140) {
         ctx.beginPath();
         ctx.roundRect(x, roadY + 52, 72, 5.5, 2.5);
         ctx.fill();
       }
 
-      // Bottom White Shoulder Stripe & Grass Median
+      // Bottom White Shoulder Stripe & Verge
       ctx.fillStyle = '#f8fafc';
       ctx.fillRect(-width, roadY + roadHeight - 6, width * 3, 5);
       ctx.fillStyle = '#9ca3af';
       ctx.fillRect(-width, roadY + roadHeight - 1, width * 3, 8);
 
-      const grassGrad = ctx.createLinearGradient(0, roadY + roadHeight + 7, 0, height * 2);
-      grassGrad.addColorStop(0, '#6e7c44');
-      grassGrad.addColorStop(1, '#4b572e');
-      ctx.fillStyle = grassGrad;
+      const vergeGrad = ctx.createLinearGradient(0, roadY + roadHeight + 7, 0, height * 2);
+      vergeGrad.addColorStop(0, vergeTop);
+      vergeGrad.addColorStop(1, vergeBot);
+      ctx.fillStyle = vergeGrad;
       ctx.fillRect(-width, roadY + roadHeight + 7, width * 3, height * 2);
+    }
+
+    function drawEnvironment(roadY) {
+      if (state.mapId === 'city') drawCityMap(roadY);
+      else if (state.mapId === 'canyon') drawCanyonMap(roadY);
+      else if (state.mapId === 'stuntlot') drawStuntLotMap(roadY);
+      else drawBeachMap(roadY);
+    }
+
+    function drawRamps(playerLaneY, playerAnchorX, pxPerMeter) {
+      if (!state.rampsEnabled || state.screen === 'menu') return;
+      const accent = (MAPS[state.mapId] || MAPS.beach).rampAccent;
+      const pxPerHeightM = 34;
+
+      for (const r of ramps) {
+        const rx = playerAnchorX + (r.x - state.worldX) * pxPerMeter;
+        const rw = r.len * pxPerMeter;
+        const rh = r.height * pxPerHeightM;
+        if (rx + rw < -width || rx > width * 2) continue;
+
+        ctx.save();
+        // Ground shadow under ramp
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.32)';
+        ctx.beginPath();
+        ctx.ellipse(rx + rw * 0.52, playerLaneY + 3, rw * 0.54, 6, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Steel Side Frame & Deck
+        ctx.fillStyle = '#27272a';
+        ctx.strokeStyle = '#18181b';
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.moveTo(rx, playerLaneY);
+        ctx.lineTo(rx + rw, playerLaneY - rh);
+        ctx.lineTo(rx + rw, playerLaneY);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        // Support Struts
+        ctx.strokeStyle = '#52525b';
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.moveTo(rx + rw * 0.55, playerLaneY);
+        ctx.lineTo(rx + rw * 0.55, playerLaneY - rh * 0.55);
+        ctx.moveTo(rx + rw * 0.8, playerLaneY);
+        ctx.lineTo(rx + rw * 0.8, playerLaneY - rh * 0.8);
+        ctx.stroke();
+
+        // Bright Colored Launch Lip & Grip Deck
+        ctx.strokeStyle = accent;
+        ctx.lineWidth = 4.2;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(rx + 2, playerLaneY - 1);
+        ctx.lineTo(rx + rw, playerLaneY - rh);
+        ctx.stroke();
+
+        // Warning Chevron on Side
+        ctx.fillStyle = '#facc15';
+        ctx.font = '900 8px Inter, sans-serif';
+        ctx.textAlign = 'right';
+        ctx.fillText('▲▲', rx + rw - 6, playerLaneY - 6);
+        ctx.restore();
+      }
     }
 
     // ============================================================================
@@ -3439,6 +4055,7 @@
       drawEnvironment(roadY);
 
       const playerAnchorX = width * 0.5 - 48 + state.cameraOffsetX;
+      drawRamps(playerLaneY, playerAnchorX, pxPerMeter);
 
       // AI Crew Riders
       if (state.showCrew) {
@@ -3501,6 +4118,7 @@
           leanInput: b.leanInput,
           pitchLag: b.pitchLag,
           landingSquash: b.landingSquash,
+          airY: b.yOffset * 34,
           showRider: true
         });
       }
