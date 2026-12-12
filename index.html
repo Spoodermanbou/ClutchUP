@@ -2548,74 +2548,140 @@
 
       // 3. DISTINCT, CLEANLY JOINED E-MOTO CHASSIS & BODYWORK
       if (bikeModel === 'lightbee') {
-        // SUR-RON LIGHT BEE X: Iconic open forged twin-spar frame, vertical 60V battery, Baja square headlight
-        // Skid plate & motor belly
-        c.fillStyle = '#18181b';
+        // SUR-RON LIGHT BEE X: Forged twin-spar frame, triangulated subframe, upright 60V battery, front controller & Baja LED
+        const frameMain = '#3f3f46';
+        const frameHi = '#71717a';
+
+        // 1. Rear Triangulated Subframe (firmly connects seat to swingarm pivot & shock mount)
+        c.strokeStyle = frameMain;
+        c.lineWidth = 3.8;
+        c.lineCap = 'round';
+        c.lineJoin = 'round';
+        c.beginPath();
+        // Upper seat rail
+        c.moveTo(13, sp.seatY + 3);
+        c.lineTo(44, sp.seatY + 3);
+        // Rear diagonal strut from pivot to tail of seat
+        c.moveTo(pegX - 2, pegY - 5);
+        c.lineTo(17, sp.seatY + 4);
+        // Front vertical seat-post strut
+        c.moveTo(pegX + 1, pegY - 10);
+        c.lineTo(42, sp.seatY + 4);
+        // Mid cross-brace for rear shock top mount
+        c.moveTo(23, sp.seatY + 12);
+        c.lineTo(39, sp.seatY + 12);
+        c.stroke();
+
+        // 2. Upright 60V Battery Pack tucked cleanly inside the twin spars
+        c.fillStyle = '#27272a';
+        c.strokeStyle = '#52525b';
+        c.lineWidth = 1.2;
+        c.beginPath();
+        c.moveTo(pegX + 4, pegY - 9);
+        c.lineTo(pegX + 19, pegY - 9);
+        c.lineTo(sp.headX - 3, sp.headY + 9);
+        c.lineTo(sp.headX - 18, sp.headY + 9);
+        c.closePath();
+        c.fill();
+        c.stroke();
+
+        // Battery side decal stripe
+        c.strokeStyle = bikeColor === '#18181b' ? '#f97316' : bikeColor;
+        c.lineWidth = 2.0;
+        c.beginPath();
+        c.moveTo(pegX + 10, pegY - 14);
+        c.lineTo(sp.headX - 11, sp.headY + 15);
+        c.stroke();
+
+        // 3. Forged Aluminum Twin-Spar Main Frame & Lower Skid Cradle
+        c.strokeStyle = frameMain;
+        c.lineWidth = 5.4;
+        c.lineCap = 'round';
+        c.lineJoin = 'round';
+        c.beginPath();
+        // Upper forged spar (pivot -> headtube)
+        c.moveTo(pegX - 2, pegY - 5);
+        c.lineTo(sp.headX - 1, sp.headY + 4);
+        // Lower downtube & belly cradle (headtube -> front motor -> pivot)
+        c.moveTo(sp.headX + 1, sp.headY + 12);
+        c.lineTo(pegX + 22, pegY + 1);
+        c.lineTo(pegX - 1, pegY + 1);
+        c.stroke();
+
+        // Crisp metallic highlight along upper forged spar
+        c.strokeStyle = frameHi;
+        c.lineWidth = 1.4;
+        c.beginPath();
+        c.moveTo(pegX, pegY - 6);
+        c.lineTo(sp.headX - 2, sp.headY + 3);
+        c.stroke();
+
+        // 4. Exposed Finned Controller (front of downtube) & Brushless Motor + Belt Cover
+        c.fillStyle = '#52525b';
+        c.strokeStyle = '#27272a';
+        c.lineWidth = 1;
+        c.beginPath();
+        c.moveTo(sp.headX - 1, sp.headY + 21);
+        c.lineTo(sp.headX + 5, sp.headY + 23);
+        c.lineTo(pegX + 26, pegY - 6);
+        c.lineTo(pegX + 20, pegY - 8);
+        c.closePath();
+        c.fill();
+        c.stroke();
+
+        // Brushless Motor Housing & Primary Belt Drive Cover
+        c.fillStyle = '#a1a1aa';
         c.strokeStyle = '#3f3f46';
         c.lineWidth = 1.2;
-        c.beginPath();
-        c.roundRect(pegX - 4, pegY - 14, 24, 16, 4);
-        c.fill();
-        c.stroke();
-
-        // Vertical 60V Battery Pack
+        c.beginPath(); c.arc(pegX + 11, pegY - 6, 7.2, 0, Math.PI * 2); c.fill(); c.stroke();
         c.fillStyle = '#27272a';
-        c.strokeStyle = '#18181b';
-        c.lineWidth = 1.2;
         c.beginPath();
-        c.moveTo(pegX + 4, pegY - 8);
-        c.lineTo(pegX + 18, pegY - 8);
-        c.lineTo(sp.headX - 8, sp.seatY + 6);
-        c.lineTo(sp.headX - 22, sp.seatY + 6);
+        c.roundRect(pegX - 2, pegY - 9, 14, 7.5, 3.5);
+        c.fill();
+        c.stroke();
+
+        // 5. Colored Bodywork: Battery Lid, Side Shroud & Sweeping Rear Fender
+        c.fillStyle = bikeColor;
+        c.strokeStyle = 'rgba(255,255,255,0.18)';
+        c.lineWidth = 1;
+        // Battery top lid connecting seat smoothly to headtube
+        c.beginPath();
+        c.moveTo(43, sp.seatY + 3);
+        c.lineTo(sp.headX - 1, sp.headY + 4);
+        c.lineTo(sp.headX - 3, sp.headY + 11);
+        c.lineTo(43, sp.seatY + 9);
         c.closePath();
         c.fill();
         c.stroke();
 
-        // Colored Battery Top Latch Lid
-        c.fillStyle = bikeColor;
+        // Rear Light Bee Fender + Mini Side Plate
         c.beginPath();
-        c.roundRect(sp.headX - 23, sp.seatY + 3, 17, 5, 2);
-        c.fill();
-
-        // Open Forged Twin-Spar Frame Cradle
-        c.strokeStyle = '#27272a';
-        c.lineWidth = 5.5;
-        c.lineCap = 'round';
-        c.beginPath();
-        c.moveTo(pegX - 3, pegY - 4);
-        c.lineTo(sp.headX - 3, sp.headY + 7);
-        c.moveTo(pegX + 14, pegY - 1);
-        c.lineTo(sp.headX - 2, sp.headY + 15);
-        c.stroke();
-
-        // Slim Light Bee Rear Subframe & Short Tail Fender
-        c.strokeStyle = '#18181b';
-        c.lineWidth = 3.8;
-        c.beginPath();
-        c.moveTo(pegX - 3, pegY - 6);
-        c.lineTo(12, sp.seatY + 5);
-        c.stroke();
-
-        c.fillStyle = bikeColor;
-        c.beginPath();
-        c.moveTo(-15, sp.seatY + 4);
-        c.lineTo(14, sp.seatY + 2);
-        c.lineTo(24, sp.seatY + 9);
-        c.lineTo(-2, sp.seatY + 7);
+        c.moveTo(-16, sp.seatY + 4);
+        c.quadraticCurveTo(0, sp.seatY + 1, 16, sp.seatY + 2);
+        c.lineTo(30, sp.seatY + 5);
+        c.lineTo(24, sp.seatY + 11);
+        c.lineTo(10, sp.seatY + 7);
+        c.lineTo(-10, sp.seatY + 7);
         c.closePath();
         c.fill();
+        c.stroke();
 
-        // Slim Flat E-Moto Saddle
+        // 6. Slim Flat E-Moto Saddle (anchored flush onto subframe)
         c.fillStyle = seatColor;
+        c.strokeStyle = 'rgba(255,255,255,0.16)';
+        c.lineWidth = 1;
         c.beginPath();
-        c.roundRect(9, sp.seatY - 2, 35, 7, 3);
+        c.roundRect(11, sp.seatY - 2, 34, 6.5, 3);
         c.fill();
+        c.stroke();
 
-        // Baja Square LED Pod
+        // 7. Number Plate & Baja Square LED Headlight Pod
+        c.fillStyle = bikeColor;
+        c.beginPath(); c.roundRect(sp.headX + 1, sp.headY - 2, 7.5, 13, 2); c.fill(); c.stroke();
         c.fillStyle = '#18181b';
-        c.beginPath(); c.roundRect(sp.headX + 2, sp.headY + 2, 9, 9, 2); c.fill();
+        c.beginPath(); c.roundRect(sp.headX + 5, sp.headY + 1, 7, 8, 1.5); c.fill();
         c.fillStyle = headlightColor;
-        c.fillRect(sp.headX + 8.5, sp.headY + 3.5, 2.8, 6);
+        c.fillRect(sp.headX + 9.5, sp.headY + 2.2, 2.8, 5.6);
 
       } else if (bikeModel === 'ultrabee') {
         // SUR-RON ULTRA BEE: Brushed aluminum perimeter spars, chunky white side plates, dual-sport cowl
@@ -2844,12 +2910,15 @@
       // High MX Front Fender (anchored cleanly to lower triple clamp)
       const fenderY = sp.headY + 12;
       c.fillStyle = bikeColor;
+      c.strokeStyle = 'rgba(255,255,255,0.16)';
+      c.lineWidth = 1;
       c.beginPath();
       c.moveTo(sp.headX + 5, fenderY);
       c.quadraticCurveTo(sp.headX + 26, fenderY - 4, sp.headX + 43, fenderY + 9);
       c.quadraticCurveTo(sp.headX + 24, fenderY + 2, sp.headX + 5, fenderY + 5);
       c.closePath();
       c.fill();
+      c.stroke();
 
       // Handlebars & Grips
       c.strokeStyle = '#27272a';
