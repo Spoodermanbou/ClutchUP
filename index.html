@@ -157,6 +157,9 @@
           <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
           <span id="hudOnlineCount">ONLINE: 1 RIDER</span>
         </div>
+        <button id="btnWarpToPack" class="hidden pointer-events-auto mt-1 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-500/25 hover:bg-amber-500/40 border border-amber-400/50 text-amber-200 text-[10px] font-black uppercase tracking-wider transition active:scale-95">
+          ⚡ Warp to Pack [T]
+        </button>
         <div id="hudMapName" class="text-white/85">Beach Boulevard</div>
         <div id="hudTrickStatus" class="text-amber-300">Hold [Space] to Clutch Up</div>
       </div>
@@ -867,7 +870,7 @@
       <!-- Header -->
       <div class="p-5 sm:p-6 border-b border-white/10 flex items-center justify-between bg-black/30">
         <div>
-          <div class="text-[10px] font-extrabold uppercase tracking-widest text-amber-300">Global Rankings • Live</div>
+          <div id="lbStatusBadge" class="text-[10px] font-extrabold uppercase tracking-widest text-amber-300">Global Rankings • Live</div>
           <h2 class="text-2xl sm:text-3xl font-black italic tracking-tight text-white">TOP 100 LEADERBOARD</h2>
         </div>
         <button id="btnCloseLeaderboard" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white font-bold transition">✕</button>
@@ -929,6 +932,8 @@
     let unsubOnlineRoom = null;
     let onlineRoomMapId = null;
     let lastOnlineBroadcast = 0;
+    let lastLeaderboardSubmit = 0;
+    let hasAutoSpawnedWithPack = false;
     let saveDebounceTimer = null;
 
     const onlinePlayers = new Map();
@@ -1432,6 +1437,7 @@
     const hudRideModeLine = document.getElementById('hudRideModeLine');
     const hudOnlinePill = document.getElementById('hudOnlinePill');
     const hudOnlineCount = document.getElementById('hudOnlineCount');
+    const btnWarpToPack = document.getElementById('btnWarpToPack');
     const hudSpeed = document.getElementById('hudSpeed');
     const hudPowerLabel = document.getElementById('hudPowerLabel');
     const powerDots = document.getElementById('powerDots');
@@ -1537,27 +1543,66 @@
       }, 450);
     }
 
-    async function submitLeaderboardEntry() {
-      if (!fbReady || !fbUser || !fbDb || !state.username) return;
+    async function submitLeaderboardEntry(force = false) {
+      if (!state.username) return;
+      const now = Date.now();
+      if (!force && now - lastLeaderboardSubmit < 1500) return;
+      lastLeaderboardSubmit = now;
+
+      const myUid = fbUser ? fbUser.uid : 'local_player';
+      const entry = {
+        uid: myUid,
+        username: state.username,
+        highScore: Math.floor(state.highScore),
+        bestDistFt: Math.floor(state.bestDistFt),
+        bikeModel: state.bikeModel,
+        updatedAt: now
+      };
+
+      // Update local in-memory leaderboard immediately so your score always shows up right away
+      const idx = leaderboardEntries.findIndex((e) => e.uid === myUid);
+      if (idx >= 0) leaderboardEntries[idx] = entry;
+      else if (entry.highScore > 0 || entry.bestDistFt > 0) leaderboardEntries.push(entry);
+
+      if (!fbReady || !fbUser || !fbDb) return;
       try {
         const ref = doc(fbDb, 'artifacts', appId, 'public', 'data', 'leaderboard', fbUser.uid);
-        await setDoc(ref, {
-          uid: fbUser.uid,
-          username: state.username,
-          highScore: Math.floor(state.highScore),
-          bestDistFt: Math.floor(state.bestDistFt),
-          bikeModel: state.bikeModel,
-          updatedAt: Date.now()
-        }, { merge: true });
+        await setDoc(ref, entry, { merge: true });
       } catch (e) {
         console.warn('Leaderboard submit failed:', e);
       }
     }
 
     function renderLeaderboardModal() {
-      const sorted = [...leaderboardEntries].sort((a, b) => (b.highScore || 0) - (a.highScore || 0));
+      const statusEl = document.getElementById('lbStatusBadge');
+      if (statusEl) {
+        statusEl.textContent = fbReady
+          ? 'Global Rankings • Live Cloud'
+          : 'Local Rankings • Cloud Sync Inactive on This Host';
+      }
+
+      const myUid = fbUser ? fbUser.uid : 'local_player';
+      const merged = [...leaderboardEntries];
+      if (state.username && (state.highScore > 0 || state.bestDistFt > 0)) {
+        const existingIdx = merged.findIndex((e) => e.uid === myUid);
+        const liveSelf = {
+          uid: myUid,
+          username: state.username,
+          highScore: Math.floor(state.highScore),
+          bestDistFt: Math.floor(state.bestDistFt),
+          bikeModel: state.bikeModel
+        };
+        if (existingIdx >= 0) {
+          if (liveSelf.highScore >= (merged[existingIdx].highScore || 0)) {
+            merged[existingIdx] = liveSelf;
+          }
+        } else {
+          merged.push(liveSelf);
+        }
+      }
+
+      const sorted = merged.sort((a, b) => (b.highScore || 0) - (a.highScore || 0));
       const top100 = sorted.slice(0, 100);
-      const myUid = fbUser ? fbUser.uid : null;
       const myIdx = sorted.findIndex((e) => e.uid === myUid);
 
       // Update Sticky Footer
@@ -1620,25 +1665,48 @@
         deleteDoc(myRef).catch(() => {});
       }
       onlineRoomMapId = null;
+      hasAutoSpawnedWithPack = false;
       onlinePlayers.clear();
       hudOnlinePill.classList.add('hidden');
+      if (btnWarpToPack) btnWarpToPack.classList.add('hidden');
+    }
+
+    function warpToOnlinePack() {
+      if (state.rideMode !== 'online' || onlinePlayers.size === 0 || state.onFoot) return;
+      let target = null;
+      for (const op of onlinePlayers.values()) {
+        if (!target || op.worldX > target.worldX) target = op;
+      }
+      if (!target) return;
+      state.worldX = target.worldX - 3.2;
+      state.bike.speedMs = Math.max(state.bike.speedMs, Math.min(18, target.speedMs * 0.9));
+      ramps.length = 0;
+      nextRampX = state.worldX + 55;
+      ensureRampsAhead(state.worldX);
+      showBanner(`WARPED TO @${target.username.toUpperCase()}`, 'Back in the ride-out pack!', 'text-emerald-300');
     }
 
     function joinOnlineRoom(mapId) {
       leaveOnlineRoom();
-      if (!fbReady || !fbUser || !fbDb) return;
-      onlineRoomMapId = mapId;
       hudOnlinePill.classList.remove('hidden');
+      if (!fbReady || !fbUser || !fbDb) {
+        hudOnlineCount.textContent = 'ONLINE: LOCAL MODE';
+        return;
+      }
+      onlineRoomMapId = mapId;
+      hasAutoSpawnedWithPack = false;
       hudOnlineCount.textContent = 'ONLINE: 1 RIDER';
 
       const roomCol = collection(fbDb, 'artifacts', appId, 'public', 'data', `online_${mapId}`);
       unsubOnlineRoom = onSnapshot(roomCol, (snap) => {
         const now = Date.now();
         const seen = new Set();
+        let firstActivePlayer = null;
+
         snap.forEach((docSnap) => {
           const d = docSnap.data();
           if (!d || docSnap.id === fbUser.uid) return;
-          if (now - (d.updatedAt || 0) > 10000) return; // Clean up stale >10s players
+          if (now - (d.updatedAt || 0) > 15000) return; // Clean up stale >15s players
           seen.add(docSnap.id);
 
           const existing = onlinePlayers.get(docSnap.id);
@@ -1659,8 +1727,9 @@
             existing.rider = d.rider || state.rider;
             existing.username = d.username || 'Rider';
             existing.updatedAt = d.updatedAt || now;
+            if (!firstActivePlayer) firstActivePlayer = existing;
           } else {
-            onlinePlayers.set(docSnap.id, {
+            const newOp = {
               uid: docSnap.id,
               username: d.username || 'Rider',
               worldX: d.worldX || 0,
@@ -1685,18 +1754,35 @@
               rearFender: d.rearFender || 'full',
               rider: d.rider || state.rider,
               updatedAt: d.updatedAt || now
-            });
+            };
+            onlinePlayers.set(docSnap.id, newOp);
+            if (!firstActivePlayer) firstActivePlayer = newOp;
           }
         });
 
         for (const uid of onlinePlayers.keys()) {
           if (!seen.has(uid)) onlinePlayers.delete(uid);
         }
+
+        // Auto-spawn right next to the active rider pack when joining!
+        if (!hasAutoSpawnedWithPack && firstActivePlayer && state.screen === 'play') {
+          hasAutoSpawnedWithPack = true;
+          state.worldX = firstActivePlayer.targetWorldX - 3.2;
+          ramps.length = 0;
+          nextRampX = state.worldX + 55;
+          ensureRampsAhead(state.worldX);
+          showBanner(`JOINED @${firstActivePlayer.username.toUpperCase()}`, 'Spawned right next to the pack!', 'text-emerald-300');
+        }
+
         const totalOnline = onlinePlayers.size + 1;
         hudOnlineCount.textContent = `ONLINE: ${totalOnline} ${totalOnline === 1 ? 'RIDER' : 'RIDERS'}`;
       }, (err) => {
         console.warn('Online room listener error:', err);
       });
+
+      // Immediately announce our presence so other players see us right away
+      lastOnlineBroadcast = 0;
+      broadcastOnlineState();
     }
 
     function broadcastOnlineState() {
@@ -1933,6 +2019,10 @@
       state.currentWheelieFt = 0;
       state.flowMult = 1;
       state.flowProgress = 0;
+      state.worldX = 0;
+      ramps.length = 0;
+      nextRampX = 55;
+      ensureRampsAhead(0);
       state.cameraOffsetX = 0;
       state.cameraZoom = state.baseZoom;
 
@@ -2002,8 +2092,8 @@
       b.activeStunt = 'none';
       b.stuntBlend = 0;
       updateStuntButtonsUI();
-
-      state.walker.worldX = state.worldX - 1.2;
+      saveProfileNow();
+      submitLeaderboardEntry(true);
       state.walker.velX = Math.max(1.5, b.speedMs * 0.25);
       state.walker.yOffset = 10;
       state.walker.velY = 3.2;
@@ -2061,7 +2151,7 @@
     document.getElementById('btnModeSolo').addEventListener('click', () => enterGame('solo'));
     document.getElementById('btnModeAI').addEventListener('click', () => enterGame('ai'));
     document.getElementById('btnModeOnline').addEventListener('click', () => enterGame('online'));
-
+    if (btnWarpToPack) btnWarpToPack.addEventListener('click', warpToOnlinePack);
     // First-Time Username Modal & Rider Tag Edit
     function submitUsername() {
       const raw = (inputUsername.value || '').trim();
@@ -2573,6 +2663,7 @@
       if (k === '5') toggleStunt('legswag');
       if (k === 'q') stepPowerMode(-1);
       if (k === 'r') stepPowerMode(1);
+      if (k === 't' && state.rideMode === 'online') warpToOnlinePack();
     });
 
     window.addEventListener('keyup', (e) => {
@@ -2755,6 +2846,7 @@
         if (gapEl) gapEl.textContent = gapFt + ' ft';
 
         updateAIRiders(dt, 0);
+        if (state.rideMode === 'online') broadcastOnlineState();
         audio.update(0, 0, 0, false, false, true);
         return;
       }
@@ -2954,6 +3046,8 @@
       } else {
         if (state.currentWheelieFt > 10) {
           state.currentWheelieFt = 0;
+          saveProfileNow();
+          submitLeaderboardEntry(true);
         }
         state.flowProgress = Math.max(0, state.flowProgress - 28 * dt);
         if (state.flowProgress <= 0 && state.flowMult > 1) {
@@ -5069,10 +5163,22 @@
       }
 
       // Online Rideout Players (smoothly interpolated real players)
+      const offscreenRiders = [];
+      let anyFarOnline = false;
       if (state.screen === 'play' && state.rideMode === 'online') {
         for (const op of onlinePlayers.values()) {
-          const opScreenX = playerAnchorX + (op.worldX - state.worldX) * pxPerMeter;
-          if (opScreenX < -width || opScreenX > width * 2) continue;
+          const distMeters = op.worldX - state.worldX;
+          if (Math.abs(distMeters) > 14) anyFarOnline = true;
+          const opScreenX = playerAnchorX + distMeters * pxPerMeter;
+          const screenFromCenter = (opScreenX - width * 0.5) * state.cameraZoom + width * 0.5;
+          if (screenFromCenter < 20 || screenFromCenter > width - 20) {
+            offscreenRiders.push({
+              name: op.username,
+              dir: distMeters >= 0 ? 1 : -1,
+              distFt: Math.round(Math.abs(distMeters) * 3.28084)
+            });
+            continue;
+          }
           drawEMotoAndRider(ctx, opScreenX, playerLaneY + op.laneOffset, {
             pitchDeg: op.pitchDeg,
             rearWheelRot: op.wheelRot,
@@ -5094,6 +5200,9 @@
             nameTag: op.username
           });
         }
+      }
+      if (btnWarpToPack) {
+        btnWarpToPack.classList.toggle('hidden', !(state.screen === 'play' && state.rideMode === 'online' && anyFarOnline && !state.onFoot));
       }
 
       // Player Bike & Rider
@@ -5154,6 +5263,31 @@
 
       ctx.globalAlpha = 1;
       ctx.restore();
+
+      // Render Off-Screen Online Rider Radar Pills (Screen Space)
+      if (offscreenRiders.length > 0) {
+        let leftIdx = 0;
+        let rightIdx = 0;
+        for (const r of offscreenRiders) {
+          const label = r.dir < 0 ? `← @${r.name} (${r.distFt} ft)` : `@${r.name} (${r.distFt} ft) →`;
+          ctx.save();
+          ctx.font = '800 11px Inter, sans-serif';
+          const tw = ctx.measureText(label).width + 18;
+          const py = height * 0.48 + (r.dir < 0 ? leftIdx++ : rightIdx++) * 28;
+          const px = r.dir < 0 ? 16 : (width - tw - 16);
+          ctx.fillStyle = 'rgba(16, 185, 129, 0.25)';
+          ctx.strokeStyle = 'rgba(52, 211, 153, 0.75)';
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.roundRect(px, py, tw, 22, 11);
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillStyle = '#ffffff';
+          ctx.textAlign = 'center';
+          ctx.fillText(label, px + tw * 0.5, py + 15);
+          ctx.restore();
+        }
+      }
 
       // Render Big Top-Center Points & Trick Combo Popups (Screen Space)
       for (const ft of floatingTexts) {
