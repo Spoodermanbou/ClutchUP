@@ -56,9 +56,15 @@
     <div class="absolute inset-0 bg-gradient-to-r from-black/80 via-black/45 to-transparent"></div>
 
     <div class="relative z-10 w-full max-w-xl px-7 sm:px-14 flex flex-col items-start pointer-events-auto">
-      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-500/20 border border-orange-400/40 text-orange-300 text-xs font-extrabold uppercase tracking-widest mb-3 backdrop-blur-md">
-        <span class="w-2 h-2 rounded-full bg-orange-400 animate-pulse"></span>
-        <span id="menuMapBadge">Beach Blvd Ride-Out • Live</span>
+      <div class="flex flex-wrap items-center gap-2 mb-3">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-500/20 border border-orange-400/40 text-orange-300 text-xs font-extrabold uppercase tracking-widest backdrop-blur-md">
+          <span class="w-2 h-2 rounded-full bg-orange-400 animate-pulse"></span>
+          <span id="menuMapBadge">Beach Blvd Ride-Out • Live</span>
+        </div>
+        <button id="menuRiderBadge" title="Change Rider Tag" class="hidden inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white text-xs font-extrabold tracking-wide backdrop-blur-md transition active:scale-95">
+          <span class="text-amber-300">@</span>
+          <span id="menuRiderName">Rider</span>
+        </button>
       </div>
 
       <h1 class="text-5xl sm:text-7xl font-black italic tracking-tighter leading-none text-white drop-shadow-[0_6px_24px_rgba(0,0,0,0.85)]">
@@ -96,12 +102,12 @@
               </div>
               <div class="text-[9px] text-amber-100/80 font-semibold">Coronado Bridge • Bayfront Skyline • Mission Beach</div>
             </div>
-            <span class="text-sm">☀️</span>
+            <span class="text-base">☀️</span>
           </button>
         </div>
       </div>
 
-      <!-- 3 MAIN MENU BUTTONS -->
+      <!-- MAIN MENU BUTTONS -->
       <div class="mt-5 w-full max-w-xs flex flex-col gap-2.5">
         <button id="btnMenuPlay" class="group w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-orange-500 via-amber-500 to-yellow-400 hover:brightness-110 text-gray-950 font-black text-base uppercase tracking-wider shadow-[0_8px_28px_rgba(249,115,22,0.45)] flex items-center justify-between transition active:scale-95">
           <span>Play Ride-Out</span>
@@ -113,16 +119,21 @@
           <span class="text-xs text-amber-300 font-bold">Customize</span>
         </button>
 
+        <button id="btnMenuLeaderboard" class="w-full py-3 px-6 rounded-2xl bg-white/10 hover:bg-white/20 border border-amber-400/35 backdrop-blur-md text-white font-extrabold text-sm uppercase tracking-wider flex items-center justify-between transition active:scale-95">
+          <span>Leaderboard</span>
+          <span class="text-xs text-amber-300 font-bold">Top 100 🏆</span>
+        </button>
+
         <button id="btnMenuSettings" class="w-full py-3 px-6 rounded-2xl bg-black/50 hover:bg-black/70 border border-white/15 backdrop-blur-md text-white/90 font-extrabold text-sm uppercase tracking-wider flex items-center justify-between transition active:scale-95">
           <span>Settings</span>
           <span class="text-xs text-white/55 font-bold">Audio • Cam</span>
         </button>
       </div>
 
-      <div class="mt-4 flex items-center gap-3 text-xs font-bold text-white/65 hud-shadow">
-        <span>Best Wheelie: <strong id="menuBestDist" class="text-amber-300">0 ft</strong></span>
+      <div class="mt-4 flex flex-wrap items-center gap-3 text-xs font-bold text-white/65 hud-shadow">
+        <span>Best Score: <strong id="menuBestScore" class="text-emerald-300">0</strong></span>
         <span>•</span>
-        <span>[W] Gas • [Space] Wheelie</span>
+        <span>Best Wheelie: <strong id="menuBestDist" class="text-amber-300">0 ft</strong></span>
       </div>
     </div>
   </div>
@@ -141,7 +152,11 @@
         <span class="text-[11px] font-bold text-white/75">Flow</span>
       </div>
       <div class="mt-2 space-y-0.5 text-[11px] sm:text-xs font-bold leading-snug text-white/95">
-        <div>Joined a ride out: 12 riders</div>
+        <div id="hudRideModeLine">Joined a ride out: 12 riders</div>
+        <div id="hudOnlinePill" class="hidden inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/25 border border-emerald-400/50 text-emerald-300 text-[10px] font-black uppercase tracking-wider">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span id="hudOnlineCount">ONLINE: 1 RIDER</span>
+        </div>
         <div id="hudMapName" class="text-white/85">Beach Boulevard</div>
         <div id="hudTrickStatus" class="text-amber-300">Hold [Space] to Clutch Up</div>
       </div>
@@ -769,7 +784,156 @@
     </div>
   </div>
 
-  <script>
+  <!-- FIRST-TIME USERNAME POPUP MODAL -->
+  <div id="usernameOverlay" class="hidden fixed inset-0 z-[60] bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="glass-panel max-w-md w-full rounded-3xl p-6 sm:p-7 shadow-2xl border border-orange-400/35">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-500/20 border border-orange-400/40 text-orange-300 text-[10px] font-extrabold uppercase tracking-widest mb-3">
+        Welcome to ClutchUP
+      </div>
+      <h2 class="text-2xl sm:text-3xl font-black italic tracking-tight text-white">CREATE YOUR RIDER TAG</h2>
+      <p class="text-xs text-white/70 mt-1.5">
+        Pick a username for the Top 100 Leaderboard and Online Ride-Outs. Your bike builds, rider outfit, and stats auto-save to your profile.
+      </p>
+
+      <div class="mt-5">
+        <label for="inputUsername" class="block text-[10px] font-extrabold uppercase tracking-widest text-white/55 mb-1.5">Username (2–18 characters)</label>
+        <input id="inputUsername" type="text" maxlength="18" autocomplete="off" placeholder="e.g. VargKing_80"
+          class="w-full px-4 py-3 rounded-2xl bg-black/60 border border-white/20 focus:border-orange-400 focus:outline-none text-white font-bold text-sm tracking-wide placeholder:text-white/30" />
+        <div id="usernameError" class="hidden mt-1.5 text-xs font-bold text-red-400"></div>
+      </div>
+
+      <button id="btnSaveUsername" class="mt-5 w-full py-3.5 rounded-2xl bg-gradient-to-r from-orange-500 via-amber-500 to-yellow-400 hover:brightness-110 text-gray-950 font-black text-sm uppercase tracking-wider shadow-lg transition active:scale-95">
+        Lock In Rider Tag →
+      </button>
+    </div>
+  </div>
+
+  <!-- PLAY MODE SELECTION POPUP MODAL -->
+  <div id="playModeOverlay" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="glass-panel max-w-lg w-full rounded-3xl p-6 shadow-2xl border border-white/15">
+      <div class="flex items-center justify-between mb-4">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-black italic tracking-tight uppercase">SELECT RIDE MODE</h2>
+          <p id="playModeMapLabel" class="text-xs text-white/65">Spot: Beach Boulevard</p>
+        </div>
+        <button id="btnClosePlayMode" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white font-bold">✕</button>
+      </div>
+
+      <div class="space-y-3">
+        <!-- Mode 1: Solo -->
+        <button id="btnModeSolo" class="w-full text-left p-4 rounded-2xl bg-white/[0.05] hover:bg-white/[0.12] border border-white/15 hover:border-sky-400/60 transition active:scale-[0.99] flex items-center justify-between gap-4">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="text-base font-black text-white uppercase tracking-tight">Solo Run</span>
+              <span class="px-2 py-0.5 rounded-md bg-sky-500/20 text-sky-300 text-[10px] font-extrabold uppercase">Clean Road</span>
+            </div>
+            <p class="text-xs text-white/65 mt-1">Open road with just you—no AI crew riders. Ideal for high-score grinding.</p>
+          </div>
+          <span class="text-xl text-sky-300 font-black">→</span>
+        </button>
+
+        <!-- Mode 2: AI Rideout -->
+        <button id="btnModeAI" class="w-full text-left p-4 rounded-2xl bg-white/[0.05] hover:bg-white/[0.12] border border-white/15 hover:border-amber-400/60 transition active:scale-[0.99] flex items-center justify-between gap-4">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="text-base font-black text-white uppercase tracking-tight">AI Rideout</span>
+              <span class="px-2 py-0.5 rounded-md bg-amber-500/20 text-amber-300 text-[10px] font-extrabold uppercase">12 Riders</span>
+            </div>
+            <p class="text-xs text-white/65 mt-1">Ride out with a full crew of AI stunters throwing wheelies and tricks beside you.</p>
+          </div>
+          <span class="text-xl text-amber-300 font-black">→</span>
+        </button>
+
+        <!-- Mode 3: Online Rideout -->
+        <button id="btnModeOnline" class="w-full text-left p-4 rounded-2xl bg-gradient-to-r from-emerald-500/15 via-teal-500/10 to-transparent hover:from-emerald-500/25 border border-emerald-400/40 hover:border-emerald-300 transition active:scale-[0.99] flex items-center justify-between gap-4">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="text-base font-black text-white uppercase tracking-tight">Online Rideout</span>
+              <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-emerald-500/25 text-emerald-300 text-[10px] font-extrabold uppercase">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> Live
+              </span>
+            </div>
+            <p class="text-xs text-white/75 mt-1">Join the live multiplayer lobby for this map and wheelie with real players in real time.</p>
+          </div>
+          <span class="text-xl text-emerald-300 font-black">→</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOP 100 LEADERBOARD MODAL -->
+  <div id="leaderboardOverlay" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="glass-panel max-w-2xl w-full max-h-[86vh] rounded-3xl shadow-2xl border border-white/15 flex flex-col overflow-hidden">
+      <!-- Header -->
+      <div class="p-5 sm:p-6 border-b border-white/10 flex items-center justify-between bg-black/30">
+        <div>
+          <div class="text-[10px] font-extrabold uppercase tracking-widest text-amber-300">Global Rankings • Live</div>
+          <h2 class="text-2xl sm:text-3xl font-black italic tracking-tight text-white">TOP 100 LEADERBOARD</h2>
+        </div>
+        <button id="btnCloseLeaderboard" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white font-bold transition">✕</button>
+      </div>
+
+      <!-- Column Headers -->
+      <div class="grid grid-cols-12 gap-2 px-5 py-2.5 text-[10px] font-extrabold uppercase tracking-widest text-white/45 border-b border-white/10 bg-black/20">
+        <div class="col-span-2">Rank</div>
+        <div class="col-span-4">Rider</div>
+        <div class="col-span-2 hidden sm:block">Bike</div>
+        <div class="col-span-3 sm:col-span-2 text-right">Best Wheelie</div>
+        <div class="col-span-3 sm:col-span-2 text-right">High Score</div>
+      </div>
+
+      <!-- Scrollable Top 100 Rows -->
+      <div id="leaderboardList" class="flex-1 overflow-y-auto divide-y divide-white/[0.06] px-3 py-2 space-y-1">
+        <div class="py-10 text-center text-xs font-bold text-white/50">Loading global rankings...</div>
+      </div>
+
+      <!-- Sticky Footer: Current Player Rank & Stats -->
+      <div id="leaderboardSelfBar" class="p-4 bg-[#0b0d12] border-t border-white/15 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <span id="lbSelfRank" class="px-2.5 py-1 rounded-lg bg-amber-500/20 border border-amber-400/40 text-amber-300 font-black text-xs">#--</span>
+          <div>
+            <div id="lbSelfName" class="text-sm font-black text-white">You</div>
+            <div id="lbSelfBike" class="text-[10px] font-bold text-white/55">Stark Varg EX</div>
+          </div>
+        </div>
+        <div class="flex items-center gap-5 text-right">
+          <div>
+            <div class="text-[9px] font-extrabold uppercase text-white/45">Best Wheelie</div>
+            <div id="lbSelfDist" class="text-xs font-black text-amber-300">0 ft</div>
+          </div>
+          <div>
+            <div class="text-[9px] font-extrabold uppercase text-white/45">High Score</div>
+            <div id="lbSelfScore" class="text-sm font-black text-emerald-300">0</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, getDoc, setDoc, deleteDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // ============================================================================
+    // FIREBASE CLOUD SAVE, LEADERBOARD & ONLINE RIDEOUT ENGINE
+    // ============================================================================
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'clutchup-emoto-app';
+    let fbApp = null;
+    let fbAuth = null;
+    let fbDb = null;
+    let fbUser = null;
+    let fbReady = false;
+
+    let unsubLeaderboard = null;
+    let unsubOnlineRoom = null;
+    let onlineRoomMapId = null;
+    let lastOnlineBroadcast = 0;
+    let saveDebounceTimer = null;
+
+    const onlinePlayers = new Map();
+    let leaderboardEntries = [];
+
     // ============================================================================
     // CANVAS SETUP & RESPONSIVE RESIZING
     // ============================================================================
@@ -1037,14 +1201,19 @@
 
     const state = {
       screen: 'menu',
+      rideMode: 'ai', // 'solo' | 'ai' | 'online'
       mapId: 'beach',
       rampsEnabled: true,
       paused: false,
       crashed: false,
       onFoot: false,
       crashReason: 'LOOPED OUT!',
+      username: '',
       score: 0,
-      bestDistFt: parseInt(localStorage.getItem('beachBlvdBestFt') || '0', 10),
+      highScore: 0,
+      bestDistFt: 0,
+      totalDistFt: 0,
+      totalTricks: 0,
       currentWheelieFt: 0,
       flowMult: 1,
       flowProgress: 0,
@@ -1257,6 +1426,12 @@
     const hudDist = document.getElementById('hudDist');
     const hudBest = document.getElementById('hudBest');
     const menuBestDist = document.getElementById('menuBestDist');
+    const menuBestScore = document.getElementById('menuBestScore');
+    const menuRiderBadge = document.getElementById('menuRiderBadge');
+    const menuRiderName = document.getElementById('menuRiderName');
+    const hudRideModeLine = document.getElementById('hudRideModeLine');
+    const hudOnlinePill = document.getElementById('hudOnlinePill');
+    const hudOnlineCount = document.getElementById('hudOnlineCount');
     const hudSpeed = document.getElementById('hudSpeed');
     const hudPowerLabel = document.getElementById('hudPowerLabel');
     const powerDots = document.getElementById('powerDots');
@@ -1268,9 +1443,359 @@
     const walkControlsRow = document.getElementById('walkControlsRow');
     const stuntButtonsRow = document.getElementById('stuntButtonsRow');
 
-    hudBest.textContent = state.bestDistFt.toLocaleString();
-    menuBestDist.textContent = state.bestDistFt.toLocaleString() + ' ft';
+    const usernameOverlay = document.getElementById('usernameOverlay');
+    const inputUsername = document.getElementById('inputUsername');
+    const usernameError = document.getElementById('usernameError');
+    const playModeOverlay = document.getElementById('playModeOverlay');
+    const leaderboardOverlay = document.getElementById('leaderboardOverlay');
+    const leaderboardList = document.getElementById('leaderboardList');
 
+    function syncMenuStatsUI() {
+      hudBest.textContent = Math.floor(state.bestDistFt).toLocaleString();
+      menuBestDist.textContent = Math.floor(state.bestDistFt).toLocaleString() + ' ft';
+      if (menuBestScore) menuBestScore.textContent = Math.floor(state.highScore).toLocaleString();
+      if (state.username) {
+        menuRiderName.textContent = state.username;
+        menuRiderBadge.classList.remove('hidden');
+      }
+    }
+    syncMenuStatsUI();
+
+    // ============================================================================
+    // CLOUD SAVE, LEADERBOARD & ONLINE MULTIPLAYER FUNCTIONS
+    // ============================================================================
+    function buildSavePayload() {
+      return {
+        username: state.username,
+        highScore: Math.floor(state.highScore),
+        bestDistFt: Math.floor(state.bestDistFt),
+        totalDistFt: Math.floor(state.totalDistFt),
+        totalTricks: Math.floor(state.totalTricks),
+        bikeModel: state.bikeModel,
+        bikeColor: state.bikeColor,
+        forkColor: state.forkColor,
+        rimColor: state.rimColor,
+        seatColor: state.seatColor,
+        headlightColor: state.headlightColor,
+        frontFender: state.frontFender,
+        rearFender: state.rearFender,
+        powerModeIdx: state.powerModeIdx,
+        activeBuildSlot: state.activeBuildSlot,
+        rider: { ...state.rider },
+        buildSlotsJson: JSON.stringify(state.buildSlots),
+        updatedAt: Date.now()
+      };
+    }
+
+    function applySavePayload(data) {
+      if (!data) return;
+      if (typeof data.username === 'string') state.username = data.username;
+      if (typeof data.highScore === 'number') state.highScore = Math.max(state.highScore, data.highScore);
+      if (typeof data.bestDistFt === 'number') state.bestDistFt = Math.max(state.bestDistFt, data.bestDistFt);
+      if (typeof data.totalDistFt === 'number') state.totalDistFt = Math.max(state.totalDistFt, data.totalDistFt);
+      if (typeof data.totalTricks === 'number') state.totalTricks = Math.max(state.totalTricks, data.totalTricks);
+      if (data.bikeModel && BIKE_CATALOG[data.bikeModel]) state.bikeModel = data.bikeModel;
+      if (data.bikeColor) state.bikeColor = data.bikeColor;
+      if (data.forkColor) state.forkColor = data.forkColor;
+      if (data.rimColor) state.rimColor = data.rimColor;
+      if (data.seatColor) state.seatColor = data.seatColor;
+      if (data.headlightColor) state.headlightColor = data.headlightColor;
+      if (typeof data.frontFender === 'boolean') state.frontFender = data.frontFender;
+      if (data.rearFender) state.rearFender = data.rearFender;
+      if (typeof data.powerModeIdx === 'number') state.powerModeIdx = Math.max(0, Math.min(2, data.powerModeIdx));
+      if (typeof data.activeBuildSlot === 'number') state.activeBuildSlot = data.activeBuildSlot;
+      if (data.rider && typeof data.rider === 'object') state.rider = { ...state.rider, ...data.rider };
+      if (data.buildSlotsJson) {
+        try {
+          const parsed = JSON.parse(data.buildSlotsJson);
+          if (Array.isArray(parsed) && parsed.length === 3) state.buildSlots = parsed;
+        } catch (e) { /* ignore malformed slots */ }
+      }
+      updatePowerModeUI();
+      syncGarageUI();
+      syncMenuStatsUI();
+    }
+
+    async function saveProfileNow() {
+      const payload = buildSavePayload();
+      try {
+        localStorage.setItem('clutchup_profile_v1', JSON.stringify(payload));
+      } catch (e) { /* ignore storage quota errors */ }
+      if (!fbReady || !fbUser || !fbDb) return;
+      try {
+        const ref = doc(fbDb, 'artifacts', appId, 'users', fbUser.uid, 'profile', 'save');
+        await setDoc(ref, payload, { merge: true });
+      } catch (e) {
+        console.warn('Cloud save failed:', e);
+      }
+    }
+
+    function scheduleProfileSave() {
+      if (saveDebounceTimer) clearTimeout(saveDebounceTimer);
+      saveDebounceTimer = setTimeout(() => {
+        saveProfileNow();
+      }, 450);
+    }
+
+    async function submitLeaderboardEntry() {
+      if (!fbReady || !fbUser || !fbDb || !state.username) return;
+      try {
+        const ref = doc(fbDb, 'artifacts', appId, 'public', 'data', 'leaderboard', fbUser.uid);
+        await setDoc(ref, {
+          uid: fbUser.uid,
+          username: state.username,
+          highScore: Math.floor(state.highScore),
+          bestDistFt: Math.floor(state.bestDistFt),
+          bikeModel: state.bikeModel,
+          updatedAt: Date.now()
+        }, { merge: true });
+      } catch (e) {
+        console.warn('Leaderboard submit failed:', e);
+      }
+    }
+
+    function renderLeaderboardModal() {
+      const sorted = [...leaderboardEntries].sort((a, b) => (b.highScore || 0) - (a.highScore || 0));
+      const top100 = sorted.slice(0, 100);
+      const myUid = fbUser ? fbUser.uid : null;
+      const myIdx = sorted.findIndex((e) => e.uid === myUid);
+
+      // Update Sticky Footer
+      const myRankEl = document.getElementById('lbSelfRank');
+      const myNameEl = document.getElementById('lbSelfName');
+      const myBikeEl = document.getElementById('lbSelfBike');
+      const myDistEl = document.getElementById('lbSelfDist');
+      const myScoreEl = document.getElementById('lbSelfScore');
+      if (myRankEl) myRankEl.textContent = myIdx >= 0 ? `#${myIdx + 1}` : '#--';
+      if (myNameEl) myNameEl.textContent = state.username || 'You';
+      if (myBikeEl) myBikeEl.textContent = (BIKE_CATALOG[state.bikeModel] || BIKE_CATALOG.varg).title;
+      if (myDistEl) myDistEl.textContent = `${Math.floor(state.bestDistFt).toLocaleString()} ft`;
+      if (myScoreEl) myScoreEl.textContent = Math.floor(state.highScore).toLocaleString();
+
+      if (top100.length === 0) {
+        leaderboardList.innerHTML = '<div class="py-12 text-center text-xs font-bold text-white/50">No scores yet—pop a wheelie to claim #1!</div>';
+        return;
+      }
+
+      leaderboardList.innerHTML = top100.map((entry, idx) => {
+        const rank = idx + 1;
+        const isMe = myUid && entry.uid === myUid;
+        const bikeName = (BIKE_CATALOG[entry.bikeModel] || BIKE_CATALOG.varg).short;
+
+        let rankBadge = `<span class="text-white/60 font-extrabold">#${rank}</span>`;
+        let rowBg = isMe ? 'bg-orange-500/20 border border-orange-400/50' : 'bg-white/[0.02] hover:bg-white/[0.05]';
+        if (rank === 1) {
+          rankBadge = '<span class="px-2 py-0.5 rounded-md bg-gradient-to-r from-amber-400 to-yellow-300 text-gray-950 font-black text-[11px] shadow">#1 👑</span>';
+          if (!isMe) rowBg = 'bg-amber-500/10 border border-amber-400/30';
+        } else if (rank === 2) {
+          rankBadge = '<span class="px-2 py-0.5 rounded-md bg-gradient-to-r from-slate-200 to-slate-400 text-gray-950 font-black text-[11px]">#2 🥈</span>';
+          if (!isMe) rowBg = 'bg-slate-400/10 border border-slate-300/20';
+        } else if (rank === 3) {
+          rankBadge = '<span class="px-2 py-0.5 rounded-md bg-gradient-to-r from-amber-700 to-orange-500 text-white font-black text-[11px]">#3 🥉</span>';
+          if (!isMe) rowBg = 'bg-orange-600/10 border border-orange-500/20';
+        }
+
+        const safeName = String(entry.username || 'Rider').replace(/[<>&"]/g, '');
+        return `
+          <div class="grid grid-cols-12 gap-2 items-center px-3 py-2.5 rounded-xl text-xs transition ${rowBg}">
+            <div class="col-span-2">${rankBadge}</div>
+            <div class="col-span-4 font-extrabold truncate ${isMe ? 'text-amber-300' : 'text-white'}">
+              ${safeName}${isMe ? ' <span class="text-[9px] text-orange-300">(YOU)</span>' : ''}
+            </div>
+            <div class="col-span-2 hidden sm:block text-[11px] font-bold text-white/60 truncate">${bikeName}</div>
+            <div class="col-span-3 sm:col-span-2 text-right font-bold text-amber-300">${Math.floor(entry.bestDistFt || 0).toLocaleString()} ft</div>
+            <div class="col-span-3 sm:col-span-2 text-right font-black text-emerald-300">${Math.floor(entry.highScore || 0).toLocaleString()}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function leaveOnlineRoom() {
+      if (unsubOnlineRoom) {
+        unsubOnlineRoom();
+        unsubOnlineRoom = null;
+      }
+      if (fbReady && fbUser && fbDb && onlineRoomMapId) {
+        const myRef = doc(fbDb, 'artifacts', appId, 'public', 'data', `online_${onlineRoomMapId}`, fbUser.uid);
+        deleteDoc(myRef).catch(() => {});
+      }
+      onlineRoomMapId = null;
+      onlinePlayers.clear();
+      hudOnlinePill.classList.add('hidden');
+    }
+
+    function joinOnlineRoom(mapId) {
+      leaveOnlineRoom();
+      if (!fbReady || !fbUser || !fbDb) return;
+      onlineRoomMapId = mapId;
+      hudOnlinePill.classList.remove('hidden');
+      hudOnlineCount.textContent = 'ONLINE: 1 RIDER';
+
+      const roomCol = collection(fbDb, 'artifacts', appId, 'public', 'data', `online_${mapId}`);
+      unsubOnlineRoom = onSnapshot(roomCol, (snap) => {
+        const now = Date.now();
+        const seen = new Set();
+        snap.forEach((docSnap) => {
+          const d = docSnap.data();
+          if (!d || docSnap.id === fbUser.uid) return;
+          if (now - (d.updatedAt || 0) > 10000) return; // Clean up stale >10s players
+          seen.add(docSnap.id);
+
+          const existing = onlinePlayers.get(docSnap.id);
+          if (existing) {
+            existing.targetWorldX = d.worldX || 0;
+            existing.targetYOffset = d.yOffset || 0;
+            existing.targetPitchDeg = d.pitchDeg || 0;
+            existing.speedMs = d.speedMs || 0;
+            existing.activeStunt = d.activeStunt || 'none';
+            existing.bikeModel = d.bikeModel || 'varg';
+            existing.bikeColor = d.bikeColor || '#dc2626';
+            existing.forkColor = d.forkColor || '#b47b38';
+            existing.rimColor = d.rimColor || '#3f3f46';
+            existing.seatColor = d.seatColor || '#09090b';
+            existing.headlightColor = d.headlightColor || '#fef08a';
+            existing.frontFender = d.frontFender !== undefined ? d.frontFender : true;
+            existing.rearFender = d.rearFender || 'full';
+            existing.rider = d.rider || state.rider;
+            existing.username = d.username || 'Rider';
+            existing.updatedAt = d.updatedAt || now;
+          } else {
+            onlinePlayers.set(docSnap.id, {
+              uid: docSnap.id,
+              username: d.username || 'Rider',
+              worldX: d.worldX || 0,
+              targetWorldX: d.worldX || 0,
+              yOffset: d.yOffset || 0,
+              targetYOffset: d.yOffset || 0,
+              pitchDeg: d.pitchDeg || 0,
+              targetPitchDeg: d.pitchDeg || 0,
+              speedMs: d.speedMs || 0,
+              wheelRot: 0,
+              laneOffset: -14 - (onlinePlayers.size % 3) * 8,
+              activeStunt: d.activeStunt || 'none',
+              stuntBlend: 0,
+              stuntTimer: 0,
+              bikeModel: d.bikeModel || 'varg',
+              bikeColor: d.bikeColor || '#dc2626',
+              forkColor: d.forkColor || '#b47b38',
+              rimColor: d.rimColor || '#3f3f46',
+              seatColor: d.seatColor || '#09090b',
+              headlightColor: d.headlightColor || '#fef08a',
+              frontFender: d.frontFender !== undefined ? d.frontFender : true,
+              rearFender: d.rearFender || 'full',
+              rider: d.rider || state.rider,
+              updatedAt: d.updatedAt || now
+            });
+          }
+        });
+
+        for (const uid of onlinePlayers.keys()) {
+          if (!seen.has(uid)) onlinePlayers.delete(uid);
+        }
+        const totalOnline = onlinePlayers.size + 1;
+        hudOnlineCount.textContent = `ONLINE: ${totalOnline} ${totalOnline === 1 ? 'RIDER' : 'RIDERS'}`;
+      }, (err) => {
+        console.warn('Online room listener error:', err);
+      });
+    }
+
+    function broadcastOnlineState() {
+      if (!fbReady || !fbUser || !fbDb || state.rideMode !== 'online' || state.screen !== 'play' || !onlineRoomMapId) return;
+      const now = Date.now();
+      if (now - lastOnlineBroadcast < 125) return;
+      lastOnlineBroadcast = now;
+
+      const b = state.bike;
+      const myRef = doc(fbDb, 'artifacts', appId, 'public', 'data', `online_${onlineRoomMapId}`, fbUser.uid);
+      setDoc(myRef, {
+        uid: fbUser.uid,
+        username: state.username || 'Rider',
+        worldX: state.worldX,
+        yOffset: b.yOffset,
+        speedMs: b.speedMs,
+        pitchDeg: b.pitchDeg,
+        activeStunt: b.activeStunt,
+        bikeModel: state.bikeModel,
+        bikeColor: state.bikeColor,
+        forkColor: state.forkColor,
+        rimColor: state.rimColor,
+        seatColor: state.seatColor,
+        headlightColor: state.headlightColor,
+        frontFender: state.frontFender,
+        rearFender: state.rearFender,
+        rider: { ...state.rider },
+        updatedAt: now
+      }, { merge: true }).catch(() => {});
+    }
+
+    async function initFirebase() {
+      // Load local fallback first so profile persists even offline / on Vercel
+      try {
+        const cached = localStorage.getItem('clutchup_profile_v1');
+        if (cached) applySavePayload(JSON.parse(cached));
+      } catch (e) { /* ignore */ }
+
+      try {
+        if (typeof __firebase_config === 'undefined') {
+          if (!state.username) usernameOverlay.classList.remove('hidden');
+          return;
+        }
+        const firebaseConfig = JSON.parse(__firebase_config);
+        fbApp = initializeApp(firebaseConfig);
+        fbAuth = getAuth(fbApp);
+        fbDb = getFirestore(fbApp);
+
+        // RULE 3: Authenticate FIRST before any Firestore queries
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          const cred = await signInWithCustomToken(fbAuth, __initial_auth_token);
+          fbUser = cred.user;
+        } else {
+          const cred = await signInAnonymously(fbAuth);
+          fbUser = cred.user;
+        }
+        fbReady = true;
+
+        // Load saved profile from Firestore
+        const profRef = doc(fbDb, 'artifacts', appId, 'users', fbUser.uid, 'profile', 'save');
+        const profSnap = await getDoc(profRef);
+        if (profSnap.exists()) {
+          applySavePayload(profSnap.data());
+        }
+
+        // First-time username popup if no saved username
+        if (!state.username) {
+          usernameOverlay.classList.remove('hidden');
+          setTimeout(() => inputUsername && inputUsername.focus(), 60);
+        }
+
+        // Subscribe to Top 100 Leaderboard (simple collection query, sorted in JS)
+        const lbCol = collection(fbDb, 'artifacts', appId, 'public', 'data', 'leaderboard');
+        unsubLeaderboard = onSnapshot(lbCol, (snap) => {
+          const list = [];
+          snap.forEach((d) => {
+            const val = d.data();
+            if (val && val.username) list.push({ ...val, uid: val.uid || d.id });
+          });
+          leaderboardEntries = list;
+          if (!leaderboardOverlay.classList.contains('hidden')) {
+            renderLeaderboardModal();
+          }
+        }, (err) => {
+          console.warn('Leaderboard snapshot error:', err);
+        });
+      } catch (e) {
+        console.warn('Firebase initialization skipped/error:', e);
+        if (!state.username) usernameOverlay.classList.remove('hidden');
+      }
+    }
+
+    window.addEventListener('beforeunload', () => {
+      leaveOnlineRoom();
+    });
+
+    // ============================================================================
+    // HUD & STUNT UI HELPERS
+    // ============================================================================
     function showBanner(title, sub, colorClass = 'text-amber-300') {
       bannerTitle.textContent = title;
       bannerTitle.className = `text-lg sm:text-2xl font-black uppercase tracking-wider hud-shadow ${colorClass}`;
@@ -1280,34 +1805,34 @@
     }
 
     function updatePowerModeUI() {
-      const pm = POWER_MODES[state.powerModeIdx];
+      const pm = POWER_MODES[state.powerModeIdx] || POWER_MODES[2];
       hudPowerLabel.textContent = pm.name;
+      const gBadge = document.getElementById('garageActivePowerBadge');
+      if (gBadge) gBadge.textContent = pm.name;
       powerDots.innerHTML = '';
       for (let i = 0; i < 3; i++) {
         const dot = document.createElement('span');
         dot.className = `w-1.5 h-1.5 rounded-full ${i < pm.dots ? 'bg-white' : 'bg-white/25'}`;
         powerDots.appendChild(dot);
       }
-      const badge = document.getElementById('garageActivePowerBadge');
-      if (badge) badge.textContent = pm.name;
     }
 
-    function stepPowerMode(dir) {
+    function stepPowerMode(delta) {
       audio.resume();
-      const next = Math.max(0, Math.min(POWER_MODES.length - 1, state.powerModeIdx + dir));
+      const next = Math.max(0, Math.min(POWER_MODES.length - 1, state.powerModeIdx + delta));
       if (next !== state.powerModeIdx) {
         state.powerModeIdx = next;
         updatePowerModeUI();
         syncGarageUI();
-        showBanner(POWER_MODES[state.powerModeIdx].name + ' MODE', dir > 0 ? 'Power Tuned Up' : 'Power Tuned Down', 'text-orange-300');
+        scheduleProfileSave();
+        showBanner(POWER_MODES[state.powerModeIdx].name + ' MODE', 'Controller Map Switched', 'text-orange-300');
       }
     }
 
     function updateStuntButtonsUI() {
-      const active = state.bike.activeStunt;
       document.querySelectorAll('[data-stunt]').forEach((btn) => {
-        const isSel = btn.dataset.stunt === active;
-        btn.className = isSel
+        const active = btn.dataset.stunt === state.bike.activeStunt;
+        btn.className = active
           ? 'px-2.5 py-1.5 rounded-xl bg-amber-400 text-gray-950 border border-white text-[11px] font-black transition active:scale-95 shadow-lg'
           : 'px-2.5 py-1.5 rounded-xl bg-black/50 hover:bg-black/70 border border-white/15 text-[11px] font-bold transition active:scale-95';
       });
@@ -1335,6 +1860,7 @@
         if (b.pitchDeg >= 16 && b.lastComboStunt !== stuntName) {
           b.trickCombo = Math.min(8, b.trickCombo + 1);
           b.lastComboStunt = stuntName;
+          state.totalTricks++;
           const bonusPts = 120 * b.trickCombo * state.flowMult;
           state.score += bonusPts;
           spawnFloatingText(
@@ -1381,13 +1907,24 @@
     function closeGarage() {
       state.isGarageOpen = false;
       garageOverlay.classList.add('hidden');
+      saveProfileNow();
       if (state.screen === 'play') {
         state.paused = false;
       }
     }
 
-    function enterGame() {
+    function openPlayModePopup() {
       audio.resume();
+      const mapMeta = MAPS[state.mapId] || MAPS.beach;
+      const lbl = document.getElementById('playModeMapLabel');
+      if (lbl) lbl.textContent = `Spot: ${mapMeta.name}`;
+      playModeOverlay.classList.remove('hidden');
+    }
+
+    function enterGame(selectedMode = 'ai') {
+      audio.resume();
+      playModeOverlay.classList.add('hidden');
+      state.rideMode = selectedMode;
       state.screen = 'play';
       state.paused = false;
       state.onFoot = false;
@@ -1419,11 +1956,27 @@
       stuntButtonsRow.classList.toggle('hidden', !state.showTouchControls);
       walkControlsRow.classList.add('hidden');
       updateStuntButtonsUI();
+
+      if (selectedMode === 'solo') {
+        leaveOnlineRoom();
+        hudRideModeLine.textContent = 'Solo Free Ride';
+      } else if (selectedMode === 'online') {
+        hudRideModeLine.textContent = 'Online Ride-Out Lobby';
+        joinOnlineRoom(state.mapId);
+      } else {
+        leaveOnlineRoom();
+        hudRideModeLine.textContent = 'Joined a ride out: 12 riders';
+      }
+
       const mapMeta = MAPS[state.mapId] || MAPS.beach;
-      showBanner(mapMeta.name.toUpperCase(), 'Hold [W] Gas • [Space] Wheelie • Hit Ramps for Air!', 'text-amber-300');
+      const modeTag = selectedMode === 'solo' ? 'SOLO' : (selectedMode === 'online' ? 'ONLINE RIDEOUT' : 'AI RIDEOUT');
+      showBanner(`${mapMeta.name.toUpperCase()} • ${modeTag}`, 'Hold [W] Gas • [Space] Wheelie • Hit Ramps for Air!', 'text-amber-300');
     }
 
     function returnToMainMenu() {
+      leaveOnlineRoom();
+      saveProfileNow();
+      submitLeaderboardEntry();
       state.screen = 'menu';
       state.paused = false;
       state.onFoot = false;
@@ -1432,7 +1985,7 @@
       gameplayHud.classList.add('hidden');
       pauseOverlay.classList.add('hidden');
       onFootBanner.classList.add('hidden');
-      menuBestDist.textContent = state.bestDistFt.toLocaleString() + ' ft';
+      syncMenuStatsUI();
     }
 
     function triggerLoopOut() {
@@ -1494,19 +2047,60 @@
     // ============================================================================
     // EVENT LISTENERS (Menu, Garage, Settings, HUD, Keyboard, Touch, Gamepad)
     // ============================================================================
-    document.getElementById('btnMenuPlay').addEventListener('click', enterGame);
+    document.getElementById('btnMenuPlay').addEventListener('click', openPlayModePopup);
     document.getElementById('btnMenuGarage').addEventListener('click', () => { audio.resume(); openGarage(); });
+    document.getElementById('btnMenuLeaderboard').addEventListener('click', () => {
+      audio.resume();
+      renderLeaderboardModal();
+      leaderboardOverlay.classList.remove('hidden');
+    });
     document.getElementById('btnMenuSettings').addEventListener('click', () => { audio.resume(); settingsOverlay.classList.remove('hidden'); });
 
-    document.getElementById('btnCloseGarage').addEventListener('click', closeGarage);
-    document.getElementById('btnGarage').addEventListener('click', openGarage);
-    document.getElementById('btnOpenGarageFromPause').addEventListener('click', openGarage);
+    document.getElementById('btnCloseLeaderboard').addEventListener('click', () => leaderboardOverlay.classList.add('hidden'));
+    document.getElementById('btnClosePlayMode').addEventListener('click', () => playModeOverlay.classList.add('hidden'));
+    document.getElementById('btnModeSolo').addEventListener('click', () => enterGame('solo'));
+    document.getElementById('btnModeAI').addEventListener('click', () => enterGame('ai'));
+    document.getElementById('btnModeOnline').addEventListener('click', () => enterGame('online'));
 
+    // First-Time Username Modal & Rider Tag Edit
+    function submitUsername() {
+      const raw = (inputUsername.value || '').trim();
+      if (raw.length < 2 || raw.length > 18 || !/^[a-zA-Z0-9_ ]+$/.test(raw)) {
+        usernameError.textContent = 'Use 2–18 characters (letters, numbers, spaces, or underscores).';
+        usernameError.classList.remove('hidden');
+        return;
+      }
+      usernameError.classList.add('hidden');
+      state.username = raw;
+      usernameOverlay.classList.add('hidden');
+      syncMenuStatsUI();
+      saveProfileNow();
+      submitLeaderboardEntry();
+    }
+    document.getElementById('btnSaveUsername').addEventListener('click', submitUsername);
+    inputUsername.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') submitUsername();
+    });
+    menuRiderBadge.addEventListener('click', () => {
+      inputUsername.value = state.username || '';
+      usernameError.classList.add('hidden');
+      usernameOverlay.classList.remove('hidden');
+      setTimeout(() => inputUsername.focus(), 50);
+    });
+
+    document.getElementById('btnGarage').addEventListener('click', () => {
+      audio.resume();
+      state.paused = true;
+      openGarage();
+    });
+    document.getElementById('btnOpenGarageFromPause').addEventListener('click', openGarage);
+    document.getElementById('btnCloseGarage').addEventListener('click', closeGarage);
     document.getElementById('btnPause').addEventListener('click', () => {
       if (state.screen !== 'play') return;
       state.paused = !state.paused;
       pauseOverlay.classList.toggle('hidden', !state.paused);
     });
+
     document.getElementById('btnResume').addEventListener('click', () => {
       state.paused = false;
       pauseOverlay.classList.add('hidden');
@@ -1610,6 +2204,9 @@
         audio.resume();
         selectMap(btn.dataset.map);
         if (state.screen === 'play') {
+          if (state.rideMode === 'online') {
+            joinOnlineRoom(state.mapId);
+          }
           showBanner(MAPS[state.mapId].name.toUpperCase(), 'Location Switched!', 'text-amber-300');
         }
       });
@@ -2326,9 +2923,11 @@
       if ((b.pitchDeg >= 18 || b.inAir) && b.speedMs > 1.5) {
         const distStepFt = b.speedMs * dt * 3.28084;
         state.currentWheelieFt += distStepFt;
+        state.totalDistFt += distStepFt;
+        let newRecord = false;
         if (state.currentWheelieFt > state.bestDistFt) {
           state.bestDistFt = Math.floor(state.currentWheelieFt);
-          localStorage.setItem('beachBlvdBestFt', String(state.bestDistFt));
+          newRecord = true;
         }
 
         const stuntBonus = b.activeStunt !== 'none' ? 2.0 : 1.0;
@@ -2336,6 +2935,15 @@
         const scrapeBonus = b.isScraping ? 2.6 : 1.0;
         const rate = 22 * state.flowMult * stuntBonus * bpBonus * scrapeBonus;
         state.score += rate * dt;
+
+        if (state.score > state.highScore) {
+          state.highScore = Math.floor(state.score);
+          newRecord = true;
+        }
+        if (newRecord) {
+          scheduleProfileSave();
+          submitLeaderboardEntry();
+        }
 
         state.flowProgress += (b.inBalancePoint ? 34 : 18) * stuntBonus * dt;
         if (state.flowProgress >= 100 && state.flowMult < 10) {
@@ -2373,6 +2981,26 @@
       }
 
       updateAIRiders(dt, b.speedMs);
+
+      // Interpolate & broadcast Online Rideout players
+      if (state.rideMode === 'online') {
+        const nowMs = Date.now();
+        for (const [uid, op] of onlinePlayers.entries()) {
+          if (nowMs - op.updatedAt > 10000) {
+            onlinePlayers.delete(uid);
+            continue;
+          }
+          op.worldX += (op.targetWorldX - op.worldX) * Math.min(1, dt * 8);
+          op.yOffset += (op.targetYOffset - op.yOffset) * Math.min(1, dt * 10);
+          op.pitchDeg += (op.targetPitchDeg - op.pitchDeg) * Math.min(1, dt * 10);
+          op.wheelRot += (Math.max(0, op.speedMs) / 0.31) * dt;
+          op.stuntTimer += dt;
+          const tBlend = op.activeStunt && op.activeStunt !== 'none' ? 1 : 0;
+          op.stuntBlend += (tBlend - op.stuntBlend) * Math.min(1, dt * 8);
+        }
+        broadcastOnlineState();
+      }
+
       audio.update(b.speedMs * 2.23694, Math.max(throttleVal, wheelieVal), brakeVal, b.isScraping, false, false);
       updateHUD();
     }
@@ -4399,33 +5027,28 @@
     }
 
     // ============================================================================
-    // MAIN RENDER PIPELINE
+    // MAIN SCENE RENDERER
     // ============================================================================
     function render() {
       ctx.clearRect(0, 0, width, height);
 
-      const roadY = height * 0.67;
+      const roadY = height * 0.65;
       const playerLaneY = roadY + 72;
       const pxPerMeter = 42;
-
-      ctx.save();
+      const playerAnchorX = width * 0.5 + state.cameraOffsetX;
       const shakeX = state.cameraShake > 0 ? (Math.random() - 0.5) * state.cameraShake : 0;
       const shakeY = state.cameraShake > 0 ? (Math.random() - 0.5) * state.cameraShake : 0;
 
-      // Apply Camera Zoom centered cleanly around the road & player
-      const camCenterX = width * 0.5;
-      const camCenterY = playerLaneY - 38;
-      ctx.translate(camCenterX + shakeX, camCenterY + shakeY);
+      ctx.save();
+      ctx.translate(width * 0.5 + shakeX, playerLaneY - 26 + shakeY);
       ctx.scale(state.cameraZoom, state.cameraZoom);
-      ctx.translate(-camCenterX, -camCenterY);
+      ctx.translate(-width * 0.5, -(playerLaneY - 26));
 
       drawEnvironment(roadY);
-
-      const playerAnchorX = width * 0.5 - 48 + state.cameraOffsetX;
       drawRamps(playerLaneY, playerAnchorX, pxPerMeter);
 
-      // AI Crew Riders
-      if (state.showCrew) {
+      // AI Crew Riders (only in AI Rideout or Main Menu showcase)
+      if (state.showCrew && (state.screen === 'menu' || state.rideMode === 'ai')) {
         for (const ai of aiRiders) {
           drawEMotoAndRider(ctx, playerAnchorX + ai.relX, playerLaneY + ai.laneOffset, {
             pitchDeg: ai.pitchDeg,
@@ -4441,6 +5064,34 @@
             stuntTimer: ai.stuntTimer || 0,
             scale: 0.92,
             nameTag: ai.name
+          });
+        }
+      }
+
+      // Online Rideout Players (smoothly interpolated real players)
+      if (state.screen === 'play' && state.rideMode === 'online') {
+        for (const op of onlinePlayers.values()) {
+          const opScreenX = playerAnchorX + (op.worldX - state.worldX) * pxPerMeter;
+          if (opScreenX < -width || opScreenX > width * 2) continue;
+          drawEMotoAndRider(ctx, opScreenX, playerLaneY + op.laneOffset, {
+            pitchDeg: op.pitchDeg,
+            rearWheelRot: op.wheelRot,
+            frontWheelRot: op.wheelRot,
+            bikeColor: op.bikeColor,
+            forkColor: op.forkColor,
+            rimColor: op.rimColor,
+            seatColor: op.seatColor,
+            headlightColor: op.headlightColor,
+            frontFender: op.frontFender,
+            rearFender: op.rearFender,
+            rider: op.rider,
+            bikeModel: op.bikeModel,
+            activeStunt: op.activeStunt,
+            stuntBlend: op.stuntBlend,
+            stuntTimer: op.stuntTimer,
+            airY: op.yOffset * 34,
+            scale: 0.94,
+            nameTag: op.username
           });
         }
       }
@@ -4558,14 +5209,16 @@
       updatePowerModeUI();
       syncGarageUI();
       syncAudioButtons();
+      initFirebase();
       lastTime = performance.now();
       requestAnimationFrame(gameLoop);
     };
   </script>
 
+  <!-- Vercel Web Analytics -->
   <script>
-  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
-</script>
-<script defer src="/_vercel/insights/script.js"></script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
