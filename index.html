@@ -1438,6 +1438,9 @@
         activeStunt: 'none',
         stuntBlend: 0,
         stuntTimer: 0,
+        stuntHoldTime: 0,
+        stuntPendingBonus: false,
+        scoredStuntsThisWheelie: new Set(),
         trickCombo: 0,
         lastComboStunt: 'none',
         leanInput: 0,
@@ -2158,8 +2161,10 @@
       const turningOff = b.activeStunt === stuntName;
       b.activeStunt = turningOff ? 'none' : stuntName;
       b.stuntTimer = 0;
+      b.stuntHoldTime = 0;
+      b.stuntPendingBonus = !turningOff;
       if (!turningOff) {
-        b.stuntBlend = Math.min(b.stuntBlend, 0.2);
+        b.stuntBlend = Math.min(b.stuntBlend, 0.15);
       }
       updateStuntButtonsUI();
 
@@ -2171,22 +2176,12 @@
           kneeknocker: 'KNEE KNOCKER!',
           legswag: 'LEG SWAG!'
         };
-        if (b.pitchDeg >= 16 && b.lastComboStunt !== stuntName) {
-          b.trickCombo = Math.min(8, b.trickCombo + 1);
-          b.lastComboStunt = stuntName;
-          state.totalTricks++;
-          const bonusPts = 120 * b.trickCombo * state.flowMult;
-          state.score += bonusPts;
-          spawnFloatingText(
-            b.trickCombo > 1 ? `${labels[stuntName]} x${b.trickCombo}` : labels[stuntName],
-            `+${bonusPts}`,
-            b.trickCombo > 1 ? '#fbbf24' : '#38bdf8'
-          );
-          showBanner(
-            b.trickCombo > 1 ? `${labels[stuntName]} (${b.trickCombo}x COMBO)` : labels[stuntName],
-            `+${bonusPts} pts • Chain stunts for bigger Flow`,
-            b.trickCombo > 1 ? 'text-amber-300' : 'text-sky-300'
-          );
+        if ((b.pitchDeg >= 18 || b.inAir) && b.speedMs > 2.0) {
+          if (b.scoredStuntsThisWheelie.has(stuntName)) {
+            showBanner(labels[stuntName], 'Already landed this wheelie — switch tricks for combo!', 'text-white/80');
+          } else {
+            showBanner(labels[stuntName], 'Hold it to lock in combo points!', 'text-sky-300');
+          }
         } else {
           showBanner(labels[stuntName], 'Pop a wheelie to score Stunt Flow!', 'text-sky-300');
         }
@@ -2265,6 +2260,10 @@
       state.bike.lastRampId = -1;
       state.bike.activeStunt = 'none';
       state.bike.stuntBlend = 0;
+      state.bike.stuntTimer = 0;
+      state.bike.stuntHoldTime = 0;
+      state.bike.stuntPendingBonus = false;
+      state.bike.scoredStuntsThisWheelie.clear();
       state.bike.layFlatBlend = 0;
 
       mainMenuOverlay.classList.add('hidden');
@@ -2320,6 +2319,9 @@
       b.layFlatBlend = 0;
       b.activeStunt = 'none';
       b.stuntBlend = 0;
+      b.stuntHoldTime = 0;
+      b.stuntPendingBonus = false;
+      b.scoredStuntsThisWheelie.clear();
       updateStuntButtonsUI();
       saveProfileNow();
       submitLeaderboardEntry(true);
@@ -2388,6 +2390,10 @@
       b.downedVelMs = 0;
       b.activeStunt = 'none';
       b.stuntBlend = 0;
+      b.stuntTimer = 0;
+      b.stuntHoldTime = 0;
+      b.stuntPendingBonus = false;
+      b.scoredStuntsThisWheelie.clear();
       b.trickCombo = 0;
       b.lastComboStunt = 'none';
       b.inBalancePoint = false;
@@ -3278,6 +3284,9 @@
         if (!b.inAir) {
           b.trickCombo = 0;
           b.lastComboStunt = 'none';
+          b.stuntHoldTime = 0;
+          b.stuntPendingBonus = false;
+          b.scoredStuntsThisWheelie.clear();
           if (b.activeStunt !== 'none') {
             b.activeStunt = 'none';
             updateStuntButtonsUI();
@@ -3287,6 +3296,54 @@
 
       b.frontForkComp = Math.max(0, b.frontForkComp - 36 * dt);
       b.landingSquash = Math.max(0, b.landingSquash - 4.2 * dt);
+
+      // Smoothly animate active stunt pose & lock in anti-spam trick combo bonus after holding
+      const targetStuntBlend = b.activeStunt !== 'none' ? 1 : 0;
+      b.stuntBlend += (targetStuntBlend - b.stuntBlend) * Math.min(1, dt * 8.5);
+      if (b.activeStunt !== 'none') {
+        b.stuntTimer += dt;
+        if ((b.pitchDeg >= 18 || b.inAir) && b.speedMs > 2.0) {
+          b.stuntHoldTime += dt;
+          if (b.stuntPendingBonus && b.stuntHoldTime >= 0.45 && !b.scoredStuntsThisWheelie.has(b.activeStunt)) {
+            b.stuntPendingBonus = false;
+            b.scoredStuntsThisWheelie.add(b.activeStunt);
+            b.trickCombo = Math.min(5, b.trickCombo + 1);
+            b.lastComboStunt = b.activeStunt;
+            state.totalTricks++;
+            const labels = {
+              nohander: 'NO-HANDER!',
+              seatstand: 'SEAT STAND!',
+              onehander: 'ONE-HANDER!',
+              kneeknocker: 'KNEE KNOCKER!',
+              legswag: 'LEG SWAG!'
+            };
+            const bonusPts = 140 * b.trickCombo * state.flowMult;
+            state.score += bonusPts;
+            if (state.score > state.highScore) {
+              state.highScore = Math.floor(state.score);
+              scheduleProfileSave();
+              submitLeaderboardEntry();
+            }
+            const lbl = labels[b.activeStunt] || 'STUNT!';
+            spawnFloatingText(
+              b.trickCombo > 1 ? `${lbl} x${b.trickCombo}` : lbl,
+              `+${bonusPts}`,
+              b.trickCombo > 1 ? '#fbbf24' : '#38bdf8'
+            );
+            showBanner(
+              b.trickCombo > 1 ? `${lbl} (${b.trickCombo}x COMBO)` : lbl,
+              `+${bonusPts} pts • Chain different tricks for bigger Flow`,
+              b.trickCombo > 1 ? 'text-amber-300' : 'text-sky-300'
+            );
+          }
+        } else {
+          b.stuntHoldTime = 0;
+        }
+      } else {
+        b.stuntHoldTime = 0;
+        b.stuntPendingBonus = false;
+      }
+
       // Scrape & Zone detection (only on ground)
       const wasInRedZone = b.inRedZone;
       b.inBalancePoint = !b.inAir && b.pitchDeg >= 52 && b.pitchDeg < 68;
